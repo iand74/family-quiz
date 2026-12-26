@@ -11,16 +11,16 @@ A quiz for the whole family. Everyone plays on their own phone, answers the same
 ## Play
 
 One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
-Keep the host's phone awake with the page open, because the other phones link to it. Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
+Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
 
 ## How it works
 
 - `questions.js`: written questions, one per line. Add new ones at the end of a subject.
 - `pics.js`: picture art, flags, map outlines and picture puzzles.
 - `clips.js`: the animated clips. `bank.js`: subjects, sums and game codes.
-- `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones; scores then travel directly between them.
+- `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones. When a network blocks direct links, scores also travel through free public MQTT relays (EMQX and HiveMQ), encrypted with a key made from the game code.
 - `app.js`, `index.html`: screens and play.
 
 ## Credits
 
-Twemoji (CC BY 4.0), flag-icons (MIT), Natural Earth via world-atlas (public domain), PeerJS (MIT), qrcode-generator (MIT).
+Twemoji (CC BY 4.0), flag-icons (MIT), Natural Earth via world-atlas (public domain), PeerJS (MIT), MQTT.js (MIT), qrcode-generator (MIT).

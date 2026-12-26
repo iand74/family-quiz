@@ -111,6 +111,7 @@ review(){show('review',`${top(back('finish'))}<h1>The answers</h1><div class="ca
 /* ---- join, start, play ---- */
 const hashCode=()=>{const g=B.decode(location.hash.slice(1));return g?.code};
 const enter=async c=>{code=c;run=null;if(mine[c]?.done&&mine[c].pid===me.id){return toast('You have already played that game. Start a new one!')}
+ const old=ls('fq.run');if(old&&old.code===c&&old.pid===me.id&&old.i>0)return act.resume();
  if(!mine[c]||mine[c].pid!==me.id){run={ids:B.list(B.decode(c)),i:0,score:0,right:0,best:0};push();run=null}
  S.lobby();const ok=await N.join(c);if(!ok&&screen==='lobby'&&code===c)toast('Cannot reach the host phone. You can still play with this code.')};
 const create=()=>{const last=games()[0],g=B.choose(setup,seen(),c=>!!N.games[c],last?B.decode(last.code).deck:undefined);code=g.code;ls('fq.setup',setup);N.put('games',code,{by:me.name,av:me.av,pid:me.id,created:Date.now(),live:0});N.host(code);enter(code)};
