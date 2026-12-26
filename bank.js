@@ -1,0 +1,70 @@
+/* Turns the written questions and the pictures into subject pools, and a game code into a fixed list of questions. */
+{
+const P=window.PICS,W=window.WRITTEN;
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=seed=>{let a=typeof seed==='string'?hash(seed):seed;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuffle=(L,r)=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=r()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}return L};
+const int=(r,a,b)=>a+(r()*(b-a+1)|0);
+const others=(L,not,n,r)=>shuffle([...new Set(L)].filter(x=>x!==not),r).slice(0,n);
+
+const SUBJECTS=[['animals','Animals','🦒'],['geo','Geography','🌕'],['science','Science and space','🚀'],['history','History','🏰'],['sport','Sport','🏆'],['music','Music','🎸'],['film','Film and TV','👻'],['food','Food and drink','🍓'],['books','Books and stories','📖'],['xmas','Christmas','🎄'],['world','Flags and maps','🗽'],['pics','Picture puzzles','🔍'],['clips','Watch the clip','🚗'],['numbers','Numbers','🔢']];
+
+const near=(right,r,step=1)=>{const s=new Set();let k=0;while(s.size<3&&k++<60){const v=right+int(r,-4,4)*step;if(v!==right&&v>=0)s.add(v)}return[...s]};
+const roman=n=>[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((o,[v,c])=>{while(n>=v){o+=c;n-=v}return o},'');
+const clock=(h,m)=>{const ha=(h%12+m/60)*30,ma=m*6;return`<svg viewBox="0 0 200 200" role="img" aria-label="A clock face"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#22123f" stroke-width="8"/>${[...Array(12)].map((_,i)=>{const a=(i+1)*Math.PI/6;return`<text x="${100+72*Math.sin(a)}" y="${107-72*Math.cos(a)}" text-anchor="middle" font-size="20" font-weight="800" fill="#22123f">${i+1}</text>`}).join('')}<path d="M100 100V56" stroke="#22123f" stroke-width="9" stroke-linecap="round" transform="rotate(${ha} 100 100)"/><path d="M100 100V32" stroke="#d91f5a" stroke-width="6" stroke-linecap="round" transform="rotate(${ma} 100 100)"/><circle cx="100" cy="100" r="7" fill="#22123f"/></svg>`};
+const t2=(h,m)=>h+':'+String(m).padStart(2,'0');
+const money=p=>p<100?p+'p':p%100?`£${(p/100).toFixed(2)}`:`£${p/100}`;
+
+const NUM=[
+ [1,r=>{const a=int(r,2,10),b=int(r,3,10);return[`What is ${a} × ${b}?`,a*b,[a*(b+1),a*(b-1),a*b+int(r,1,3)*2+1].map((x,i,L)=>L.indexOf(x)<i?x+11:x)]}],
+ [1,r=>{const a=int(r,12,60),b=int(r,5,38);return[`What is ${a} + ${b}?`,a+b,[a+b+10,a+b-10,a+b+1]]}],
+ [1,r=>{const h=int(r,1,12),m=int(r,0,3)*15;return['What time does the clock show?',t2(h,m),[t2(h%12+1,m),t2(h,(m+30)%60),t2((h+4)%12+1,(m+15)%60)],clock(h,m)]}],
+ [1,r=>{const n=int(r,7,16),pts=[];let g=0;while(pts.length<n&&g++<2000){const x=int(r,20,300),y=int(r,20,160);if(pts.every(p=>Math.hypot(p[0]-x,p[1]-y)>30))pts.push([x,y])}const k=pts.length;return['How many stars are there?',k,[k+1,k-1,k+2],`<svg viewBox="0 0 320 180" role="img" aria-label="Scattered stars">${pts.map(p=>`<svg x="${p[0]-13}" y="${p[1]-13}" width="26" height="26" viewBox="0 0 36 36">${P.em['⭐']}</svg>`).join('')}</svg>`]}],
+ [2,r=>{const p=[10,20,25,50,75][int(r,0,4)],b=int(r,2,15)*20;const v=b*p/100;return[`What is ${p}% of ${b}?`,v,[v+10,v*2,v+5]]}],
+ [2,r=>{const a=int(r,1,12),d=int(r,3,9),k=int(r,0,1);const s=k?[0,1,2,3].map(i=>(a%3+1)*2**i):[0,1,2,3].map(i=>a+d*i);const v=k?s[3]*2:s[3]+d;return[`What comes next: ${s.join(', ')}…?`,v,[v+1,v-2,v+(k?4:d)]]}],
+ [2,r=>{const c=int(r,3,95)*5+int(r,0,1)*100;const n=c<500?500:1000,v=n-c;return[`You buy something for ${money(c)} and pay with a ${money(n)} note. What change do you get?`,money(v),[money(v+10),money(v+100),money(Math.max(5,v-5)===v?v+20:Math.max(5,v-5))]]}],
+ [2,r=>{const a=int(r,6,25),h=int(r,2,6);return[`A train goes ${a*10} km every hour. How far does it go in ${h} hours?`,`${a*10*h} km`,[`${a*10*(h+1)} km`,`${a*10*h+50} km`,`${a*10+h} km`]]}],
+ [3,r=>{const n=int(r,14,99);return[`Which number is ${roman(n)} in Roman numerals?`,n,near(n,r,int(r,0,1)?1:10)]}],
+ [3,r=>{const n=int(r,11,25);return[`What is ${n} squared?`,n*n,[n*n+n,(n+1)**2-2,n*n-10]]}]];
+
+const pool={};
+for(const k in W)pool[k]=W[k].split('\n').map((l,i)=>{const[q,...o]=l.slice(1).split('|');return{id:k+':'+i,lv:+l[0],q,right:o[0],wrong:o.slice(1)}});
+pool.world=P.countries.flatMap(([cc,n,cap,lv,rg])=>{const sim=P.countries.filter(c=>c[4]===rg&&Math.abs(c[3]-lv)<2&&c[0]!==cc),r=rng(cc),three=k=>shuffle(sim,r).slice(0,3).map(c=>c[k]);
+ const L=[{id:'w:f'+cc,lv,q:'Which country has this flag?',right:n,wrong:three(1),pic:{flag:cc}},{id:'w:g'+cc,lv,q:`Which is the flag of ${/^(United|Neth|Phil|Baha)/.test(n)?'the ':''}${n}?`,right:cc,wrong:three(0),kind:'flags'}];
+ L.push({id:'w:c'+cc,lv:Math.min(3,lv+(cc==='fr'||cc==='gb'?0:lv<2&&!'es it de ie'.includes(cc)?1:0)),q:`What is the capital of ${/^(United|Neth|Phil|Baha)/.test(n)?'the ':''}${n}?`,right:cap,wrong:three(2)});
+ if(P.shapes[cc])L.push({id:'w:s'+cc,lv:lv,q:'Which country is this shape?',right:n,wrong:three(1),pic:{shape:cc}});return L});
+const things=[[P.animals,'What animal is this?'],[P.objects,'What is this?']];
+pool.pics=things.flatMap(([L,q])=>L.flatMap(([e,n,lv])=>{const r=rng(n),d=()=>others(L.map(x=>x[1]),n,3,r);return[{id:'p:s'+n,lv,q:q.replace('is this','casts this shadow').replace('What animal','Which animal').replace('What casts','What makes'),right:n,wrong:d(),pic:{shadow:e}},{id:'p:z'+n,lv,q:'What are we zooming out from?',right:n,wrong:d(),pic:{zoom:e}}]})).concat(
+ P.rebus.map(([g,lv,em,a])=>({id:'p:r'+a,lv,q:{f:'Which film do these pictures make?',s:'Which saying do these pictures make?',w:'Which word do these pictures make?'}[g],right:a,wrong:others(P.rebus.filter(x=>x[0]===g).map(x=>x[3]),a,3,rng(a)),pic:{row:em}})));
+pool.clips=[...Array(320)].map((_,i)=>({id:'c:'+i,lv:1+(i>>3)%3,clip:i}));
+pool.numbers=[...Array(300)].map((_,i)=>({id:'n:'+i,lv:NUM[i%10][0],num:i}));
+const byId={};for(const k in pool)for(const q of pool[k]){q.sub=k;byId[q.id]=q}
+
+/* full question, ready to show: clips and sums are worked out here from their number */
+const resolve=id=>{const q=byId[id];if(!q)return null;
+ if(q.num!=null&&!q.q){const r=rng('num'+q.num),[t,a,w,svg]=NUM[q.num%10][1](r);q.q=t;q.right=String(a);q.wrong=w.map(String);if(svg)q.pic={svg}}
+ if(q.clip!=null&&!q.q){const c=window.makeClip(q.clip,q.lv);q.q=c.q;q.right=c.right;q.wrong=c.wrong;q.play=c}
+ return q};
+
+/* ---- game codes: subjects, length, level, deck and block packed into seven characters ---- */
+const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LENS=[5,10,15,20];
+const pack=(n,len)=>{let s='';for(let i=0;i<len;i++){s=AB[Number(n&31n)]+s;n>>=5n}return s};
+const unpack=s=>{let n=0n;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}return n};
+const tidy=s=>s.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+const encode=g=>{const n=BigInt(g.mask)<<18n|BigInt(g.len)<<16n|BigInt(g.level)<<14n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<3n|BigInt(hash('k'+n)&7),7)};
+const decode=s=>{s=tidy(s);if(s.length!==7)return null;let n=unpack(s);if(n===null)return null;const c=Number(n&7n);n>>=3n;if((hash('k'+n)&7)!==c)return null;
+ const b=x=>Number(n>>BigInt(x)),g={block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,code:s};return g.mask&&g.level<3?g:null};
+const perms={};
+const perm=(sub,level,deck,need)=>{const key=[sub,level,deck,need>10].join();return perms[key]??=(()=>{let L=pool[sub].filter(q=>level===0?q.lv===1:level===2?q.lv>1:true);if(L.length<need)L=L.concat(pool[sub].filter(q=>!L.includes(q)));
+ /* mix the kinds evenly inside a big generated subject */return shuffle(L.map(q=>q.id),rng(key))})()};
+const list=g=>{const n=LENS[g.len],subs=shuffle(SUBJECTS.map(s=>s[0]).filter((_,i)=>g.mask>>i&1),rng('s'+g.deck)),k=subs.length,need=Math.ceil(n/k);
+ return[...Array(n)].map((_,i)=>{const x=g.block*n+i,p=perm(subs[x%k],g.level,g.deck,need);return p[(x/k|0)%p.length]})};
+/* choose the block of questions this family has met least */
+const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Math.random()*64|0,n=LENS[set.len];
+ for(let d=0;d<64&&cost;d++)for(let b=0;b<256&&cost;b++){const g={...set,deck:(d0+d)%64,block:b};const L=list(g);if(new Set(L).size<n)continue;let c=0;for(const id of L)c+=seen[id]||0;if(c<cost){const code=encode(g);if(taken(code))continue;cost=c;best={...g,code}}if(b*n>2500)break}
+ return best};
+/* short result codes for phones that are not connected */
+const resultCode=(code,score,right)=>pack(BigInt(Math.min(4095,Math.round(score/10)))<<13n|BigInt(right)<<8n|BigInt(hash(code+score+'/'+right)&255),5);
+const readResult=(s,codes)=>{s=tidy(s);if(s.length!==5)return null;const n=unpack(s);if(n===null)return null;const score=Number(n>>13n)*10,right=Number(n>>8n&31n),c=Number(n&255n);const code=codes.find(k=>(hash(k+score+'/'+right)&255)===c);return code?{code,score,right}:null};
+window.BANK={SUBJECTS,LENS,pool,resolve,encode,decode,list,choose,resultCode,readResult,tidy,rng,shuffle,int,hash,total:Object.values(pool).reduce((a,b)=>a+b.length,0)};
+}
