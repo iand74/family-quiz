@@ -18,7 +18,7 @@ Every phone keeps a copy of the scores, and the copies merge whenever phones pla
 - `questions.js`: written questions, one per line. Add new ones at the end of a subject.
 - `pics.js`: picture art, flags, map outlines and picture puzzles.
 - `clips.js`: the animated clips. `bank.js`: subjects, sums and game codes.
-- `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones. When a network blocks direct links, scores also travel through free public MQTT relays (EMQX and HiveMQ), encrypted with a key made from the game code.
+- `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones. When a network blocks direct links, scores also travel through free public MQTT relays (Eclipse, EMQX and HiveMQ), encrypted with a key made from the game code.
 - `app.js`, `index.html`: screens and play.
 
 ## Credits
