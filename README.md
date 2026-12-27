@@ -10,6 +10,8 @@ A quiz for the whole family. Everyone plays on their own phone, answers the same
 
 ## Play
 
+After each answer the phones wait for everyone, then move on together. The host can skip someone who has gone, and nobody is waited for longer than the question allows.
+
 One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
 Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
 
