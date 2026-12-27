@@ -45,7 +45,50 @@ animals:`1What is a baby kangaroo called?|Joey|Cub|Kit|Calf
 3How many stomach chambers does a cow have?|Four|Two|Three|Six
 3What colour is the blood of a horseshoe crab?|Blue|Green|Yellow|Clear
 3What is an otter's den called?|Holt|Lodge|Warren|Earth
-3What is a baby porcupine called?|Porcupette|Quillet|Pricklet|Spineling`,
+3What is a baby porcupine called?|Porcupette|Quillet|Pricklet|Spineling
+1What sound does a cow make?|Moo|Baa|Neigh|Oink
+1What is a baby dog called?|Puppy|Kitten|Cub|Foal
+1What is a baby cat called?|Kitten|Puppy|Chick|Lamb
+1Which animal has a trunk?|Elephant|Rhino|Hippo|Walrus
+1What is a baby horse called?|Foal|Calf|Kid|Pup
+1What does a rabbit live in?|A burrow|A nest|A stable|A web
+1Which animal has a hump and lives in the desert?|Camel|Llama|Horse|Goat
+1What does a spider spin?|A web|A nest|A cocoon of leaves|A rope ladder
+1How many legs does an insect have?|Six|Eight|Four|Ten
+1Which bird is famous for its big colourful tail?|Peacock|Pigeon|Robin|Crow
+1Which of these animals can hop?|Kangaroo|Elephant|Cow|Snake
+1What is a baby goat called?|Kid|Lamb|Calf|Piglet
+1Which animal croaks?|Frog|Snake|Duck|Mouse
+1What do cows give us to drink?|Milk|Juice|Tea|Honey
+1Which black and white bird waddles and cannot fly?|Penguin|Magpie|Swan|Gull
+2What is a male chicken called?|Cockerel|Drake|Gander|Stag
+2What is a female fox called?|Vixen|Sow|Hind|Mare
+2What is a female lion called?|Lioness|Tigress|Leopardess|Vixen
+2What is a beaver's home called?|Lodge|Sett|Holt|Drey
+2What is a group of wolves called?|A pack|A pride|A gaggle|A flock
+2What is a group of geese on the ground called?|A gaggle|A herd|A pod|A colony
+2What is a group of whales called?|A pod|A swarm|A pack|A litter
+2What is a male deer called?|Stag|Ram|Bull|Boar
+2Which animal is sometimes called the ship of the desert?|Camel|Elephant|Donkey|Oryx
+2What is the largest land animal?|African elephant|White rhino|Hippo|Giraffe
+2Which animals are kept in an apiary?|Bees|Apes|Birds|Rabbits
+2What is a scientist who studies birds called?|Ornithologist|Entomologist|Herpetologist|Ichthyologist
+2What do you call an animal that is active at night?|Nocturnal|Diurnal|Migratory|Aquatic
+2Which snake kills its prey by squeezing?|Python|Adder|Cobra|Rattlesnake
+2Which continent do wild lemurs come from?|Africa|Asia|South America|Australia
+2What is a female pig called?|Sow|Ewe|Doe|Mare
+2Which fish is famous for swimming upstream to lay its eggs?|Salmon|Cod|Tuna|Mackerel
+2What are animals without a backbone called?|Invertebrates|Mammals|Reptiles|Rodents
+2What is the largest species of shark?|Whale shark|Great white|Hammerhead|Tiger shark
+2What is a young eel called?|Elver|Fry|Tadpole|Smolt
+3What is a group of rhinos called?|A crash|A tower|A troop|A gang
+3What is a group of giraffes called?|A tower|A steeple|A stretch|A crash
+3Which animal has the scientific name Vulpes vulpes?|Red fox|Grey wolf|Badger|Wild cat
+3Which bird has the largest wingspan of any living bird?|Wandering albatross|Golden eagle|Mute swan|Grey heron
+3What is a scientist who studies insects called?|Entomologist|Ornithologist|Etymologist|Zoologist
+3What is a male swan called?|Cob|Pen|Drake|Tom
+3Which land animals are the closest living relatives of whales?|Hippos|Horses|Elephants|Bears
+3What is a baby platypus often called?|Puggle|Joey|Kit|Pinkie`,
 geo:`1What is the capital of France?|Paris|Lyon|Nice|London
 1Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic
 1Which river flows through London?|Thames|Severn|Trent|Mersey
@@ -87,7 +130,49 @@ geo:`1What is the capital of France?|Paris|Lyon|Nice|London
 3Which country is completely surrounded by South Africa?|Lesotho|Eswatini|Botswana|Namibia
 3In which country is the driest non-polar desert, the Atacama?|Chile|Namibia|Peru|Mexico
 3What is the southernmost capital city of a country?|Wellington|Canberra|Buenos Aires|Cape Town
-3Which of these countries is not named after a river?|Kenya|Niger|Senegal|Gambia`,
+3Which of these countries is not named after a river?|Kenya|Niger|Senegal|Gambia
+1Which country is Edinburgh in?|Scotland|Wales|England|Ireland
+1What is the capital of England?|London|Manchester|Bristol|York
+1What is the capital of Wales?|Cardiff|Swansea|Newport|Bangor
+1Which colour usually shows the sea on a map?|Blue|Red|Yellow|Purple
+1What is land with water all round it called?|An island|A valley|A desert|A forest
+1Which of these is a continent?|Africa|France|London|Brazil
+1Which continent is Brazil in?|South America|Africa|Europe|Asia
+1What is a very dry place with little rain called?|Desert|Swamp|Jungle|Beach
+1Which country is famous for tulips and windmills?|Netherlands|Spain|Greece|Egypt
+1In which country is Disneyland Paris?|France|Spain|Germany|Italy
+1In which city is Big Ben?|London|Paris|Rome|Dublin
+1Which city has the Colosseum?|Rome|Athens|London|Madrid
+1What is a book of maps called?|An atlas|A diary|A dictionary|A novel
+1Which imaginary line runs round the middle of the Earth?|The Equator|The Arctic Circle|The Prime Meridian|The Tropic of Cancer
+1Which end of the Earth is Antarctica at?|The south|The north|The east|The west
+2Which is the smallest continent by area?|Australia|Europe|Antarctica|South America
+2What is the capital of Northern Ireland?|Belfast|Derry|Dublin|Lisburn
+2Which river flows through Cairo?|Nile|Congo|Niger|Zambezi
+2Which river flows through Vienna and Budapest?|Danube|Rhine|Elbe|Po
+2Which US city is nicknamed the Big Apple?|New York|Chicago|Boston|Los Angeles
+2In which US city is the Golden Gate Bridge?|San Francisco|Los Angeles|Seattle|San Diego
+2What is the largest island in the world?|Greenland|Madagascar|Borneo|Great Britain
+2Which mountain range separates France and Spain?|Pyrenees|Alps|Apennines|Carpathians
+2What is the largest city in Australia by population?|Sydney|Canberra|Perth|Hobart
+2Which country has Lapland and Helsinki?|Finland|Denmark|Iceland|Poland
+2Which sea lies between Great Britain and Denmark?|North Sea|Irish Sea|Black Sea|Adriatic Sea
+2Which country is the island of Crete part of?|Greece|Italy|Turkey|Spain
+2Which ocean lies between Europe and North America?|Atlantic|Pacific|Indian|Southern
+2In which country is Mount Kilimanjaro?|Tanzania|Kenya|Uganda|Ethiopia
+2Which canal joins the Atlantic and Pacific Oceans?|Panama Canal|Suez Canal|Corinth Canal|Kiel Canal
+2Which canal joins the Mediterranean and the Red Sea?|Suez Canal|Panama Canal|Grand Canal|Kiel Canal
+2What is the largest lake in England?|Windermere|Ullswater|Derwentwater|Coniston Water
+2Which city is known as the City of Light?|Paris|Venice|Prague|Vienna
+2Which country is Bali part of?|Indonesia|Thailand|Philippines|Malaysia
+2Which US state is the largest by area?|Alaska|Texas|California|Montana
+3What is the lowest place on dry land on Earth?|The Dead Sea shore|Death Valley|The Caspian shore|Lake Eyre
+3Which river carries the most water in the world?|Amazon|Nile|Congo|Mississippi
+3What is the capital of the Canadian province of British Columbia?|Victoria|Vancouver|Calgary|Winnipeg
+3Which strait separates Spain from Morocco?|Gibraltar|Bosphorus|Hormuz|Messina
+3Which country has the most islands, by most counts?|Sweden|Greece|Indonesia|Philippines
+3What was Istanbul called just before it was renamed?|Constantinople|Troy|Ankara|Smyrna
+3What is the highest mountain in the Atlas Mountains?|Toubkal|Kilimanjaro|Mount Kenya|Ras Dashen`,
 science:`1Which planet do we live on?|Earth|Mars|Venus|Saturn
 1Which planet is famous for its big rings?|Saturn|Mars|Mercury|Venus
 1What force pulls things down to the ground?|Gravity|Magnetism|Friction|Electricity
@@ -130,7 +215,51 @@ science:`1Which planet do we live on?|Earth|Mars|Venus|Saturn
 3What unit is electrical resistance measured in?|Ohms|Volts|Amps|Watts
 3Who won Nobel Prizes in both physics and chemistry?|Marie Curie|Albert Einstein|Niels Bohr|Ernest Rutherford
 3What does a hygrometer measure?|Humidity|Air pressure|Wind speed|Height
-3What pH value is neutral?|7|0|5|14`,
+3What pH value is neutral?|7|0|5|14
+1What do we call a scientist who travels into space?|Astronaut|Pilot|Diver|Sailor
+1What do caterpillars, chicks and babies all do as they get older?|Grow|Melt|Rust|Freeze
+1What is steam made of?|Water|Oil|Smoke|Sand
+1Which part of your body do you think with?|Brain|Stomach|Heart|Lungs
+1What do plants need from the Sun?|Light|Sound|Salt|Wind
+1How many senses are usually listed for people?|Five|Three|Four|Ten
+1Which season comes after winter?|Spring|Summer|Autumn|Monsoon
+1How many planets are in our solar system?|Eight|Seven|Nine|Ten
+1Which body part helps you hear?|Ears|Eyes|Nose|Knees
+1What happens to ice when it gets warm?|It melts|It grows|It burns|It turns blue
+1What do your lungs help you do?|Breathe|Eat|See|Hear
+1Which of these floats on water?|Cork|Stone|Iron nail|Coin
+1What does a thermometer measure?|Temperature|Weight|Speed|Time
+1What makes a shadow?|Blocked light|Loud sound|Strong wind|Cold air
+1How long does Earth take to spin round once?|About a day|About a week|About a month|About a year
+1Which colour do you get by mixing blue and yellow paint?|Green|Purple|Orange|Brown
+2How long does Earth take to go round the Sun?|About a year|About a month|About a day|About ten years
+2What is the centre of an atom called?|Nucleus|Electron|Shell|Core shell
+2Which gas do plants take in to make food?|Carbon dioxide|Oxygen|Helium|Neon
+2What is the largest internal organ in the human body?|Liver|Heart|Stomach|Kidney
+2Which blood vessels carry blood away from the heart?|Arteries|Veins|Capillaries|Nerves
+2What is the chemical symbol for oxygen?|O|Ox|Om|Og
+2What is molten rock called when it reaches the surface?|Lava|Magma|Granite|Ash
+2What does a barometer measure?|Air pressure|Temperature|Rainfall|Distance
+2Who developed the theory of relativity?|Albert Einstein|Isaac Newton|Stephen Hawking|Galileo Galilei
+2Who is known for the theory of evolution by natural selection?|Charles Darwin|Louis Pasteur|Isaac Newton|Marie Curie
+2Which scientist discovered penicillin?|Alexander Fleming|Edward Jenner|Louis Pasteur|Joseph Lister
+2What is the common name for sodium chloride?|Table salt|Sugar|Chalk|Vinegar
+2Which part of the eye is coloured?|Iris|Pupil|Lens|Retina
+2What is a chick growing inside an egg called?|Embryo|Larva|Pupa|Seed
+2What force slows down things that rub together?|Friction|Gravity|Magnetism|Tension
+2Which planet is known for its Great Red Spot?|Jupiter|Mars|Saturn|Neptune
+2What do we call a rock from space that lands on Earth?|Meteorite|Comet|Satellite|Planet
+2What is the hottest part of the Sun?|The core|The surface|The outer edge|The sunspots
+2How many teeth does a full set of adult teeth have?|32|28|24|40
+2What does a seismograph record?|Earthquakes|Rainfall|Heartbeats|Tides
+3Which element has the symbol K?|Potassium|Krypton|Calcium|Phosphorus
+3What is the powerhouse of the cell?|Mitochondrion|Nucleus|Ribosome|Membrane
+3Which gas glows red-orange in glass advertising signs?|Neon|Argon|Helium|Xenon
+3What is the study of fungi called?|Mycology|Botany|Virology|Geology
+3What is the SI unit of force?|Newton|Joule|Pascal|Watt
+3Which part of the brain mainly controls balance?|Cerebellum|Frontal lobe|Hippocampus|Thalamus
+3How many chromosomes do most human cells have?|46|23|48|64
+3Which planet has the shortest day?|Jupiter|Mercury|Earth|Mars`,
 history:`1Who lived in castles and wore armour in battle?|Knights|Astronauts|Cowboys|Pirates
 1Which ancient people built the pyramids at Giza?|Egyptians|Romans|Vikings|Aztecs
 1Which ship sank after hitting an iceberg in 1912?|Titanic|Mary Rose|Victory|Cutty Sark
@@ -171,7 +300,50 @@ history:`1Who lived in castles and wore armour in battle?|Knights|Astronauts|Cow
 3In which year did the French Revolution begin?|1789|1776|1804|1815
 3Which king of England was found under a car park in Leicester?|Richard III|Henry V|Edward II|King John
 3How long did the Hundred Years' War last?|116 years|100 years|99 years|87 years
-3Who was the last Tsar of Russia?|Nicholas II|Alexander III|Peter the Great|Ivan the Terrible`,
+3Who was the last Tsar of Russia?|Nicholas II|Alexander III|Peter the Great|Ivan the Terrible
+1What did Vikings cross the sea in?|Longships|Submarines|Steamers|Canoes
+1What did cavemen paint on?|Cave walls|Paper|Canvas|Televisions
+1What did Romans wear that was like a long wrapped sheet?|Toga|Kilt|Kimono|Jeans
+1What was wrapped in bandages in ancient Egypt?|Mummies|Pyramids|Boats|Books
+1Which fierce robbers sailed the seas looking for treasure?|Pirates|Knights|Monks|Farmers
+1What pulled carriages before cars?|Horses|Lions|Robots|Sheep
+1What tall building is in Paris and was opened in 1889?|Eiffel Tower|Big Ben|The Shard|Leaning Tower
+1What was the water around a castle called?|A moat|A pool|A canal|A dam
+1Which queen of the UK had a Platinum Jubilee in 2022?|Elizabeth II|Victoria|Anne|Mary I
+1What did people use for light before electric bulbs?|Candles|Torches with batteries|Lasers|Neon signs
+1Which ancient people had gladiators?|Romans|Vikings|Tudors|Aztecs
+1Which boy king's golden mask is world famous?|Tutankhamun|Arthur|Charlemagne|Alfred
+1What shape are the sides of the great Egyptian pyramids?|Triangles|Circles|Hexagons|Ovals
+1Which explorer crossed the Atlantic in 1492?|Christopher Columbus|James Cook|Neil Armstrong|Marco Polo
+2Which British Prime Minister led the country for most of the Second World War?|Winston Churchill|Clement Attlee|Neville Chamberlain|David Lloyd George
+2In which year did the First World War end?|1918|1914|1921|1939
+2In which year did the Second World War begin?|1939|1914|1941|1945
+2Which king was beheaded in 1649?|Charles I|Charles II|James I|Henry VII
+2Who won the Battle of Hastings?|William of Normandy|Harold Godwinson|Harald Hardrada|Edward the Confessor
+2What was the name of the ship that took the Pilgrims to America in 1620?|Mayflower|Santa Maria|Golden Hind|Beagle
+2On which ship did Charles Darwin sail round the world?|Beagle|Endeavour|Victory|Discovery
+2Who was the first woman to fly solo across the Atlantic?|Amelia Earhart|Amy Johnson|Bessie Coleman|Harriet Quimby
+2Which US President was in office during most of the American Civil War?|Abraham Lincoln|George Washington|Andrew Jackson|Theodore Roosevelt
+2Who refused to give up her bus seat in Montgomery in 1955?|Rosa Parks|Harriet Tubman|Maya Angelou|Coretta Scott King
+2Which South African leader was released from prison in 1990?|Nelson Mandela|Desmond Tutu|Steve Biko|Thabo Mbeki
+2Which leader is linked with peaceful protest for India's independence?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Akbar
+2Which admiral died at the Battle of Trafalgar?|Nelson|Drake|Collingwood|Rodney
+2Which Tudor ship sank in 1545 and was raised in 1982?|Mary Rose|Victory|Golden Hind|Ark Royal
+2Who was Queen Victoria's husband?|Albert|George|Edward|Philip
+2Which ancient city was home to the Parthenon?|Athens|Sparta|Rome|Troy
+2Which brothers made the first powered aeroplane flight in 1903?|Wright|Montgolfier|Grimm|Lumière
+2Which French heroine led soldiers against the English in the 1400s?|Joan of Arc|Marie Antoinette|Catherine de Medici|Josephine
+2Which queen of Egypt was linked with Julius Caesar and Mark Antony?|Cleopatra|Nefertiti|Hatshepsut|Boudica
+2Which queen led the Iceni against the Romans?|Boudica|Cleopatra|Matilda|Guinevere
+3In which year did the Berlin Wall go up?|1961|1945|1953|1970
+3Who was the last Anglo-Saxon king to be crowned in England?|Harold Godwinson|Alfred the Great|Edward the Confessor|Athelstan
+3Which Greek leader's army conquered Persia?|Alexander the Great|Pericles|Leonidas|Socrates
+3Which wars were fought between the houses of York and Lancaster?|Wars of the Roses|Crusades|Hundred Years' War|English Civil War
+3Who was the first Tudor king?|Henry VII|Henry VIII|Edward VI|Richard III
+3Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Leonardo da Vinci|Botticelli
+3In which year did the Great Fire of London happen?|1666|1605|1588|1707
+3In which city was Archduke Franz Ferdinand assassinated?|Sarajevo|Vienna|Belgrade|Budapest
+3Which treaty of 1919 formally ended war with Germany?|Versailles|Utrecht|Rome|Westphalia`,
 sport:`1How many players does a football team have on the pitch?|11|9|10|15
 1In which sport do you hit a shuttlecock?|Badminton|Squash|Hockey|Golf
 1In which sport can you score a slam dunk?|Basketball|Volleyball|Cricket|Rugby
@@ -214,7 +386,50 @@ sport:`1How many players does a football team have on the pitch?|11|9|10|15
 3In which sport would you perform a triple salchow?|Figure skating|Gymnastics|Diving|Snowboarding
 3How many dimples does a typical golf ball have?|300 to 400|100 to 150|600 to 700|About 50
 3Which discipline combines cross-country skiing and rifle shooting?|Biathlon|Nordic combined|Skeleton|Pentathlon
-3In which city is the Maracanã stadium?|Rio de Janeiro|São Paulo|Buenos Aires|Lisbon`,
+3In which city is the Maracanã stadium?|Rio de Janeiro|São Paulo|Buenos Aires|Lisbon
+1What shape is a football?|Round|Square|Flat|Triangular
+1What do swimmers wear to protect their eyes?|Goggles|Helmets|Gloves|Scarves
+1Which sport uses a bat, ball and wickets?|Cricket|Tennis|Golf|Rugby
+1What do you slide down a snowy hill on with one wide board?|Snowboard|Surfboard|Skateboard|Paddleboard
+1Which medal is for third place?|Bronze|Silver|Gold|Iron
+1What do footballers try to score?|Goals|Runs|Baskets|Tries
+1Which sport has a front crawl and a backstroke?|Swimming|Running|Cycling|Rowing
+1How many people are in a tennis singles match?|Two|Four|One|Six
+1Which sport is played at Wimbledon?|Tennis|Football|Cricket|Polo
+1What do cyclists wear on their heads?|Helmets|Crowns|Caps with ears|Hoods
+1In which sport do you wear ice skates and spin?|Figure skating|Karate|Netball|Archery
+1What does a referee blow?|A whistle|A trumpet|A horn|Bubbles
+1What do boxers wear on their hands?|Gloves|Mittens|Rings|Nothing
+1Which shape is a boxing ring?|Square|Round|Triangle|Star
+2How many players are on a netball team on court?|Seven|Five|Six|Eleven
+2How many players are on a basketball team on court?|Five|Six|Seven|Nine
+2How many players are on a cricket team?|11|9|10|13
+2How many players are on a volleyball team on court?|Six|Five|Seven|Eight
+2What is two under par on a golf hole called?|Eagle|Birdie|Bogey|Albatross
+2What is one over par on a golf hole called?|Bogey|Birdie|Eagle|Slice
+2How many balls are in a cricket over?|Six|Five|Eight|Ten
+2What is three strikes in a row in bowling called?|A turkey|A chicken|A duck|A goose
+2How long is an Olympic swimming pool?|50 m|25 m|100 m|75 m
+2What is the bullseye worth in darts?|50|25|100|20
+2What is the black ball worth in snooker?|7|5|6|8
+2Which country does the martial art judo come from?|Japan|China|Korea|Thailand
+2Which country does taekwondo come from?|Korea|Japan|China|India
+2Which team sport do the All Blacks play?|Rugby union|Cricket|Football|Hockey
+2Which country do the All Blacks come from?|New Zealand|Australia|South Africa|Fiji
+2In which month does the London Marathon usually take place?|April|January|August|December
+2Which race is held at Aintree each spring?|Grand National|Derby|Gold Cup|Oaks
+2Which US sport has touchdowns?|American football|Baseball|Basketball|Ice hockey
+2Which US sport has home runs?|Baseball|American football|Basketball|Lacrosse
+2Which three sports make up a triathlon?|Swimming, cycling, running|Rowing, cycling, running|Swimming, shooting, running|Swimming, riding, fencing
+2Which Swiss tennis player won 20 Grand Slam singles titles?|Roger Federer|Rafael Nadal|Novak Djokovic|Stan Wawrinka
+2Which city hosted the 2016 Summer Olympics?|Rio de Janeiro|London|Tokyo|Athens
+3Which country won the 1966 men's football World Cup?|England|West Germany|Brazil|Portugal
+3In which town did the 1992 Winter Olympics take place?|Albertville|Grenoble|Lillehammer|Calgary
+3Which Alpine ski event is the fastest?|Downhill|Slalom|Giant slalom|Super-G
+3How many holes are played in a standard round of golf?|18|9|12|21
+3How long is a lap of a standard athletics track?|400 m|200 m|500 m|800 m
+3Which country won the first Rugby World Cup in 1987?|New Zealand|Australia|France|England
+3Which sport uses the terms épée, foil and sabre?|Fencing|Archery|Judo|Rowing`,
 music:`1How many strings does a standard guitar have?|Six|Four|Five|Eight
 1Which instrument has black and white keys?|Piano|Violin|Flute|Drum
 1Which band included John, Paul, George and Ringo?|The Beatles|The Rolling Stones|Queen|Oasis
@@ -256,7 +471,50 @@ music:`1How many strings does a standard guitar have?|Six|Four|Five|Eight
 3Which opera features the Toreador Song?|Carmen|Tosca|Aida|La Bohème
 3How many quavers are in a semibreve?|Eight|Four|Two|Sixteen
 3Which jazz trumpeter was nicknamed Satchmo?|Louis Armstrong|Miles Davis|Dizzy Gillespie|Chet Baker
-3What word means a gradual increase in loudness?|Crescendo|Staccato|Legato|Adagio`,
+3What word means a gradual increase in loudness?|Crescendo|Staccato|Legato|Adagio
+1Which instrument do you blow into?|Trumpet|Guitar|Piano|Drum
+1What do you shake to make a rattling sound?|Maracas|A flute|A harp|A cello
+1In the nursery song, what do the wheels on the bus do?|Go round and round|Go swish|Go beep|Go up and down
+1What did Old MacDonald have?|A farm|A bus|A boat|A castle
+1What twinkles in the nursery rhyme?|A little star|A big moon|A lamp|A diamond ring
+1Which animal did Mary have in the nursery rhyme?|A little lamb|A big dog|A small cat|A white horse
+1Which of these is a stringed instrument?|Harp|Drum|Flute|Trumpet
+1Which instrument is long and thin and held sideways to play?|Flute|Tuba|Drum|Piano
+1What do you call one person singing alone?|A solo|A duet|A trio|A choir
+1How many people are in a trio?|Three|Two|Four|Five
+1Which triangle-shaped instrument goes ting?|Triangle|Cymbal|Gong|Harp
+1What do you wear on your ears to listen to music alone?|Headphones|Goggles|Gloves|Earmuffs made of wool
+1What is the person who writes music called?|Composer|Author|Painter|Builder
+1Which singer recorded Let It Go for the film Frozen?|Idina Menzel|Adele|Ariana Grande|Miley Cyrus
+2Which singer recorded Thriller?|Michael Jackson|Prince|Lionel Richie|Stevie Wonder
+2Which singer recorded Shape of You?|Ed Sheeran|Sam Smith|Harry Styles|Justin Bieber
+2Which boy band did Harry Styles come from?|One Direction|Westlife|JLS|Take That
+2Which band did Gary Barlow and Robbie Williams sing in?|Take That|Boyzone|Blue|East 17
+2Which Irish band is fronted by Bono?|U2|The Cranberries|Westlife|Snow Patrol
+2Which band is fronted by Mick Jagger?|The Rolling Stones|The Who|The Kinks|The Beatles
+2Which singer is known for Rolling in the Deep?|Adele|Duffy|Amy Winehouse|Leona Lewis
+2Which singer recorded Single Ladies?|Beyoncé|Rihanna|Shakira|Alicia Keys
+2Which singer from Barbados recorded Umbrella?|Rihanna|Beyoncé|Nicki Minaj|Kelly Rowland
+2Which Australian singer recorded Can't Get You Out of My Head?|Kylie Minogue|Natalie Imbruglia|Sia|Olivia Newton-John
+2Which Colombian singer recorded Hips Don't Lie?|Shakira|Karol G|Jennifer Lopez|Gloria Estefan
+2Which instrument does a cellist play?|Cello|Celesta|Clarinet|Chimes
+2Which is the largest instrument of the violin family?|Double bass|Cello|Viola|Harp
+2What does allegro mean in music?|Fast|Slow|Loud|Soft
+2Which language does the word karaoke come from?|Japanese|Italian|Spanish|Hawaiian
+2Which country does the didgeridoo come from?|Australia|New Zealand|Fiji|South Africa
+2Which country does the band ABBA come from?|Sweden|Norway|Denmark|Finland
+2Which musical includes the character Jean Valjean?|Les Misérables|Cats|Evita|Oliver!
+2Which musical is about cats in a junkyard?|Cats|The Lion King|Grease|Chicago
+2Which musical features the Phantom under a Paris opera house?|The Phantom of the Opera|Moulin Rouge!|Hamilton|Wicked
+2Which musical tells the story of the witches of Oz?|Wicked|Matilda|Hairspray|Annie
+3Which composer wrote the 1812 Overture?|Tchaikovsky|Beethoven|Wagner|Mussorgsky
+3Which composer wrote the Messiah?|Handel|Bach|Haydn|Purcell
+3Which composer wrote The Planets?|Gustav Holst|Edward Elgar|Benjamin Britten|Ralph Vaughan Williams
+3Which composer wrote Clair de Lune?|Claude Debussy|Maurice Ravel|Frédéric Chopin|Franz Liszt
+3Which city is home to La Scala opera house?|Milan|Rome|Venice|Naples
+3What does pizzicato tell a violinist to do?|Pluck the strings|Play loudly|Slide the bow|Play faster
+3Which band recorded The Dark Side of the Moon?|Pink Floyd|Genesis|Led Zeppelin|Yes
+3Which singer's alter ego was Ziggy Stardust?|David Bowie|Marc Bolan|Elton John|Iggy Pop`,
 film:`1What is the name of the snowman in Frozen?|Olaf|Sven|Kristoff|Hans
 1What kind of fish is Nemo?|Clownfish|Goldfish|Shark|Tuna
 1What is the name of the cowboy in Toy Story?|Woody|Buzz|Rex|Andy
@@ -298,7 +556,51 @@ film:`1What is the name of the snowman in Frozen?|Olaf|Sven|Kristoff|Hans
 3Who starred with Humphrey Bogart in Casablanca?|Ingrid Bergman|Lauren Bacall|Grace Kelly|Bette Davis
 3Which South Korean film won Best Picture at the 2020 Oscars?|Parasite|Oldboy|Minari|Train to Busan
 3Which composer wrote the music for Star Wars and Jaws?|John Williams|Hans Zimmer|Danny Elfman|Ennio Morricone
-3What is the name of the pub in Coronation Street?|Rovers Return|Queen Vic|The Woolpack|The Bull`,
+3What is the name of the pub in Coronation Street?|Rovers Return|Queen Vic|The Woolpack|The Bull
+1What kind of animal is Simba?|Lion|Tiger|Bear|Monkey
+1What is the name of the space ranger in Toy Story?|Buzz Lightyear|Woody|Zurg|Rex
+1Which princess has very long magic hair?|Rapunzel|Cinderella|Belle|Ariel
+1What kind of animal is Dumbo?|Elephant|Mouse|Bear|Horse
+1Who is Mickey Mouse's girlfriend?|Minnie Mouse|Daisy Duck|Goofy|Jessica
+1What kind of animal is Donald, Mickey's friend?|Duck|Dog|Goose|Chicken
+1Which yellow bear loves honey?|Winnie-the-Pooh|Paddington|Baloo|Rupert
+1What sort of creature is Shrek?|Ogre|Giant|Troll|Dragon
+1Who is Elsa's sister in Frozen?|Anna|Olaf|Belle|Moana
+1What does Paddington wear on his head?|A red hat|A crown|A helmet|A bobble hat
+1What colour is Peppa Pig's dress?|Red|Blue|Green|Yellow
+1Which rescue pups are led by Ryder?|PAW Patrol|Bluey's family|101 Dalmatians|Hey Duggee
+1What is the name of the green dinosaur in Toy Story?|Rex|Slinky|Hamm|Bullseye
+1What sort of animal is Bambi?|Deer|Rabbit|Fox|Horse
+1What kind of vehicle is Lightning McQueen?|Racing car|Train|Plane|Tractor
+2Which film has a robot called R2-D2?|Star Wars|WALL-E|Transformers|I, Robot
+2Who is Luke Skywalker's father?|Darth Vader|Obi-Wan Kenobi|Han Solo|Yoda
+2Who is Batman's butler?|Alfred|Jarvis|Jeeves|Lurch
+2What is Superman's everyday name?|Clark Kent|Bruce Wayne|Peter Parker|Tony Stark
+2What is Iron Man's real name?|Tony Stark|Steve Rogers|Bruce Banner|Peter Parker
+2Which fictional metal coats Wolverine's skeleton?|Adamantium|Vibranium|Titanium|Kryptonite
+2Who played Harry Potter in the original films?|Daniel Radcliffe|Rupert Grint|Tom Felton|Robert Pattinson
+2Who played Captain Jack Sparrow?|Johnny Depp|Orlando Bloom|Geoffrey Rush|Javier Bardem
+2Which actor played Forrest Gump?|Tom Hanks|Kevin Costner|Tom Cruise|Robin Williams
+2Which film has the characters Jack, Rose and a sinking ship?|Titanic|Poseidon|Moana|Pearl Harbor
+2Which actor voiced the Genie in Disney's 1992 Aladdin?|Robin Williams|Eddie Murphy|Jim Carrey|Billy Crystal
+2What does Mary Poppins use to fly?|An umbrella|A broom|A carpet|A balloon
+2Which wizard has a pet owl called Hedwig?|Harry Potter|Ron Weasley|Gandalf|Merlin
+2In The Wizard of Oz, what does the Scarecrow want?|A brain|A heart|Courage|A home
+2In The Wizard of Oz, what does the Tin Man want?|A heart|A brain|Courage|A dog
+2Which town does the Grinch live above?|Whoville|Bedford Falls|Hill Valley|Smallville
+2Which TV baking contest takes place in a white tent?|The Great British Bake Off|MasterChef|Come Dine with Me|Saturday Kitchen
+2Which TV show has celebrities dancing with professionals on the BBC?|Strictly Come Dancing|The X Factor|Dancing on Ice|The Masked Singer
+2Which square is the setting of EastEnders?|Albert Square|Coronation Square|Trafalgar Square|Leicester Square
+2What is the name of the pub in EastEnders?|The Queen Vic|Rovers Return|The Woolpack|The Nag's Head
+2What is written on the bottom of Woody's boot in Toy Story?|Andy|Woody|Buzz|Sid
+3Who directed the 2009 film Avatar?|James Cameron|Peter Jackson|Ridley Scott|Michael Bay
+3Which actor starred in Gladiator as Maximus?|Russell Crowe|Mel Gibson|Gerard Butler|Joaquin Phoenix
+3Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|Guy Ritchie|Joel Coen
+3Which film has a bar owner called Rick and a pianist called Sam?|Casablanca|Citizen Kane|Gone with the Wind|The Third Man
+3Who played the first James Bond in the film series, in Dr. No?|Sean Connery|Roger Moore|George Lazenby|David Niven
+3Which film studio made Spirited Away?|Studio Ghibli|Toei|Pixar|Aardman
+3Which studio made Wallace and Gromit?|Aardman|Pixar|DreamWorks|Studio Ghibli
+3What is the name of the paper company in the American version of The Office?|Dunder Mifflin|Wernham Hogg|Initech|Vandelay Industries`,
 food:`1What are chips made from?|Potatoes|Carrots|Apples|Bread
 1Which fruit is yellow and grows in bunches?|Banana|Lemon|Pear|Pineapple
 1What is the main ingredient in cheese?|Milk|Flour|Eggs|Sugar
@@ -341,7 +643,51 @@ food:`1What are chips made from?|Potatoes|Carrots|Apples|Bread
 3What kind of plant is a banana plant, in botany?|A giant herb|A palm tree|A shrub|A fern
 3Which meat is in a traditional shepherd's pie?|Lamb|Beef|Pork|Chicken
 3What is the Japanese horseradish served with sushi?|Wasabi|Miso|Nori|Dashi
-3What is the flavouring in the drink pastis?|Aniseed|Mint|Orange|Cherry`,
+3What is the flavouring in the drink pastis?|Aniseed|Mint|Orange|Cherry
+1What colour is a ripe strawberry?|Red|Blue|Green|Purple
+1Which vegetable is orange and crunchy?|Carrot|Cabbage|Pea|Potato
+1What do you spread on toast that is made from cream?|Butter|Jam|Honey|Marmite
+1Which food do people often toss on Shrove Tuesday?|Pancakes|Pies|Pizzas|Puddings
+1What is ketchup made from?|Tomatoes|Strawberries|Beetroot|Red peppers
+1What is inside an egg that is yellow?|Yolk|Shell|Pip|Cream
+1Which fruit is orange and shares its name with a colour?|Orange|Apple|Grape|Pear
+1What is ice cream mostly made from?|Milk and cream|Flour and water|Ice and salt|Bread and butter
+1Which fruit do people make cider and crumble from?|Apple|Banana|Melon|Grape
+1Which small round green vegetables come in a pod?|Peas|Sprouts|Olives|Grapes
+1What food is spaghetti?|Pasta|Rice|Bread|Cheese
+1Which fruit has a spiky skin and a leafy crown?|Pineapple|Mango|Plum|Lemon
+1What do you dip into a boiled egg?|Soldiers|Sailors|Pilots|Knights
+1Which fruit tastes very sour and is yellow?|Lemon|Banana|Mango|Peach
+2Which country does paella come from?|Spain|Italy|Portugal|Mexico
+2In which country did the modern croissant develop?|France|Germany|Belgium|Italy
+2Which country is best known for moussaka?|Greece|France|India|Japan
+2Which country do tacos come from?|Mexico|Spain|Brazil|Peru
+2Which country is famous for maple syrup?|Canada|Norway|New Zealand|Ireland
+2Which country is best known for haggis?|Scotland|Wales|Ireland|Iceland
+2What is pesto traditionally made green with?|Basil|Mint|Parsley|Spinach
+2What fruit is dried to make a sultana?|Grape|Plum|Fig|Apricot
+2Which vegetable is in tzatziki?|Cucumber|Aubergine|Courgette|Carrot
+2What type of pastry are profiteroles made with?|Choux|Puff|Filo|Shortcrust
+2What type of pastry is baklava made with?|Filo|Choux|Shortcrust|Suet
+2Which cheese is used in a traditional margherita pizza?|Mozzarella|Cheddar|Brie|Stilton
+2Which blue cheese comes from France?|Roquefort|Stilton|Gorgonzola|Danablu
+2Which Italian dessert is layered with coffee and mascarpone?|Tiramisu|Panna cotta|Cannoli|Gelato
+2What is the main ingredient of a meringue, apart from sugar?|Egg white|Milk|Butter|Flour
+2Which root gives ginger beer its taste?|Ginger|Turmeric|Horseradish|Liquorice
+2What is calamari?|Squid|Octopus|Prawn|Mussel
+2What is the main vegetable in a traditional coleslaw?|Cabbage|Lettuce|Celery|Spinach
+2What is naan?|A flatbread|A curry|A drink|A pudding
+2Which spice gives curry its yellow colour?|Turmeric|Paprika|Cumin|Nutmeg
+2What do you call someone who eats no animal products at all?|Vegan|Pescatarian|Carnivore|Omnivore
+2What meat is Parma ham made from?|Pork|Beef|Lamb|Turkey
+3What is the main spirit in a mojito?|Rum|Gin|Vodka|Tequila
+3What nut is marzipan made from?|Almond|Walnut|Cashew|Peanut
+3Which grain is used to make traditional risotto?|Rice|Barley|Wheat|Oats
+3What is the French name for a cook's bundle of herbs?|Bouquet garni|Mise en place|Crème fraîche|Petit four
+3What is tahini made from?|Sesame seeds|Chickpeas|Pine nuts|Sunflower seeds
+3What is the chewy ingredient in bubble tea?|Tapioca pearls|Jelly beans|Rice grains|Marshmallows
+3Which cheese traditionally tops French onion soup?|Gruyère|Feta|Mozzarella|Parmesan
+3Which country does the cheese halloumi come from?|Cyprus|Italy|Lebanon|Bulgaria`,
 books:`1Who wrote Charlie and the Chocolate Factory?|Roald Dahl|Enid Blyton|David Walliams|Jacqueline Wilson
 1What does the Very Hungry Caterpillar become?|A butterfly|A bee|A bird|A beetle
 1Which boy never grows up and lives in Neverland?|Peter Pan|Tom Thumb|Pinocchio|Oliver Twist
@@ -383,7 +729,51 @@ books:`1Who wrote Charlie and the Chocolate Factory?|Roald Dahl|Enid Blyton|Davi
 3Who wrote The War of the Worlds?|H.G. Wells|Jules Verne|Isaac Asimov|Aldous Huxley
 3What is the first name of Agatha Christie's Miss Marple?|Jane|Agnes|Joan|Mary
 3In Greek myth, who flew too close to the Sun?|Icarus|Perseus|Theseus|Orpheus
-3What nationality is Hercule Poirot?|Belgian|French|Swiss|Dutch`,
+3What nationality is Hercule Poirot?|Belgian|French|Swiss|Dutch
+1Who was in Grandma's bed when Little Red Riding Hood came in?|A wolf|A bear|A fox|A lion
+1What did Hansel and Gretel find in the woods?|A gingerbread house|A castle|A boat|A pot of gold
+1How many dwarfs did Snow White meet?|Seven|Three|Five|Ten
+1What did Humpty Dumpty fall off?|A wall|A horse|A roof|A tree
+1What did Jack and Jill go up the hill to fetch?|Water|Milk|Bread|Firewood
+1Who lives in the Hundred Acre Wood?|Winnie-the-Pooh|Peter Rabbit|The Gruffalo|Paddington
+1What does Aladdin rub to meet a genie?|A lamp|A ring of keys|A carpet|A mirror
+1What did the ugly duckling grow into?|A swan|A goose|A peacock|An eagle
+1What is Peter Rabbit's coat colour?|Blue|Red|Green|Yellow
+1Which bear came from Peru to London?|Paddington|Baloo|Rupert|Pooh
+1Who wrote The Cat in the Hat?|Dr Seuss|Roald Dahl|Eric Carle|Julia Donaldson
+1What does Sleeping Beauty prick her finger on?|A spindle|A rose|A needle in hay|A crown
+1What did the big bad wolf do to the straw house?|Blew it down|Painted it|Bought it|Climbed it
+1Which animal came to tea in Judith Kerr's book?|A tiger|A lion|A leopard|A bear
+2Who wrote The BFG?|Roald Dahl|David Walliams|Dr Seuss|Enid Blyton
+2Who wrote the Famous Five books?|Enid Blyton|Arthur Ransome|E. Nesbit|Roald Dahl
+2Who wrote Gangsta Granny?|David Walliams|Roald Dahl|Michael Rosen|Francesca Simon
+2Who wrote War Horse?|Michael Morpurgo|Philip Pullman|Anna Sewell|Dick King-Smith
+2Who wrote Black Beauty?|Anna Sewell|Beatrix Potter|E. Nesbit|Louisa May Alcott
+2Who wrote Diary of a Wimpy Kid?|Jeff Kinney|Dav Pilkey|Tom Gates|Rick Riordan
+2Who wrote Matilda?|Roald Dahl|Jacqueline Wilson|Enid Blyton|J.K. Rowling
+2What house is Harry Potter in at Hogwarts?|Gryffindor|Slytherin|Hufflepuff|Ravenclaw
+2Who is the caretaker's cat at Hogwarts?|Mrs Norris|Crookshanks|Hedwig|Scabbers
+2What is the name of Hermione's cat?|Crookshanks|Mrs Norris|Trevor|Fang
+2What sport is played on broomsticks at Hogwarts?|Quidditch|Broomball|Snitchball|Hurling
+2Who wrote Treasure Island?|Robert Louis Stevenson|Daniel Defoe|Jules Verne|Walter Scott
+2Who wrote Robinson Crusoe?|Daniel Defoe|Jonathan Swift|Robert Louis Stevenson|Herman Melville
+2Who wrote The Jungle Book?|Rudyard Kipling|Edgar Rice Burroughs|Jack London|Lewis Carroll
+2Who wrote Alice's Adventures in Wonderland?|Lewis Carroll|Edward Lear|J.M. Barrie|Kenneth Grahame
+2Who wrote Dracula?|Bram Stoker|Mary Shelley|Edgar Allan Poe|Oscar Wilde
+2Which Dickens character asks for more food?|Oliver Twist|David Copperfield|Pip|Tiny Tim
+2Which Shakespeare character asks 'to be, or not to be'?|Hamlet|Macbeth|Romeo|Othello
+2In which Italian city is Romeo and Juliet set?|Verona|Venice|Rome|Florence
+2Who wrote The Hunger Games?|Suzanne Collins|Veronica Roth|Stephenie Meyer|Cassandra Clare
+2Who wrote Twilight?|Stephenie Meyer|Suzanne Collins|J.K. Rowling|Anne Rice
+2What is the name of the bear in The Jungle Book?|Baloo|Bagheera|Kaa|Shere Khan
+3Who wrote Wuthering Heights?|Emily Brontë|Charlotte Brontë|Jane Austen|Anne Brontë
+3Who wrote Jane Eyre?|Charlotte Brontë|Emily Brontë|Jane Austen|Elizabeth Gaskell
+3Who wrote Nineteen Eighty-Four?|George Orwell|Aldous Huxley|H.G. Wells|Ray Bradbury
+3Who wrote The Great Gatsby?|F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|William Faulkner
+3Who wrote To Kill a Mockingbird?|Harper Lee|Toni Morrison|Truman Capote|John Steinbeck
+3Who wrote War and Peace?|Leo Tolstoy|Fyodor Dostoevsky|Anton Chekhov|Ivan Turgenev
+3Who wrote The Three Musketeers?|Alexandre Dumas|Victor Hugo|Jules Verne|Voltaire
+3Which of these is not one of the original Three Musketeers?|D'Artagnan|Athos|Porthos|Aramis`,
 xmas:`1What colour is Rudolph's nose?|Red|Blue|Black|Green
 1What do people often hang by the fireplace for Father Christmas to fill?|Stockings|Gloves|Hats|Scarves
 1What do you traditionally kiss under?|Mistletoe|Holly|Ivy|Tinsel
@@ -423,5 +813,49 @@ xmas:`1What colour is Rudolph's nose?|Red|Blue|Black|Green
 3In which country was the carol Silent Night written?|Austria|Germany|Switzerland|Denmark
 3In the story of the Nutcracker, who is the Nutcracker's enemy?|The Mouse King|The Snow Queen|The Sugar Plum Fairy|The Toy Soldier
 3Who invented the Christmas cracker in London?|Tom Smith|John Cadbury|Henry Cole|Charles Dickens
-3Which ocean is Christmas Island in?|Indian|Pacific|Atlantic|Southern`
+3Which ocean is Christmas Island in?|Indian|Pacific|Atlantic|Southern
+1What colour is Father Christmas's suit?|Red|Blue|Yellow|Purple
+1What does Father Christmas climb down?|The chimney|The drainpipe|The ladder|The stairs
+1What do children leave out for the reindeer?|Carrots|Chips|Cheese|Chocolate
+1What do we hang on a Christmas tree?|Baubles|Shoes|Plates|Books
+1What is the date of Christmas Day?|25 December|24 December|26 December|1 January
+1What do you build outside with three snowballs?|A snowman|An igloo|A sledge|A tree
+1Which bird is on many British Christmas cards?|Robin|Parrot|Owl|Flamingo
+1Which bird do many British families eat for Christmas dinner?|Turkey|Pigeon|Swan|Ostrich
+1What do you wear on your head from a cracker?|A paper crown|A helmet|A wig|A bow
+1Where does Father Christmas live, in most stories?|The North Pole|The South Pole|London|The Moon
+1What is Father Christmas's vehicle called?|A sleigh|A scooter|A tractor|A carriage
+1What are pigs in blankets wrapped in?|Bacon|Pastry|Lettuce|Cheese
+1What jingles in the famous Christmas song?|Bells|Keys|Coins|Spoons
+1What was baby Jesus laid in?|A manger|A cradle of gold|A basket boat|A hammock
+2Which green plant with red berries has prickly leaves?|Holly|Ivy|Mistletoe|Fern
+2What is a Christmas pudding traditionally set alight with?|Brandy|Milk|Vinegar|Lemonade
+2What was traditionally hidden in a Christmas pudding for luck?|A sixpence|A button|A ring pull|A marble
+2What sauce is usually served with roast turkey?|Cranberry|Mint|Apple|Tartare
+2Which angel told Mary she would have a baby?|Gabriel|Michael|Raphael|Uriel
+2What did the shepherds have with them on the hillside?|Sheep|Cattle|Camels|Pigs
+2What did the wise men follow?|A star|A map|A river|A dove
+2Which reindeer's name means thunder in the famous team?|Donner|Dasher|Comet|Vixen
+2In the song, how many lords are leaping?|Ten|Nine|Eleven|Twelve
+2In the song, how many swans are swimming?|Seven|Six|Eight|Nine
+2In the song, how many turtle doves are there?|Two|Three|Four|One
+2In the song, how many maids are milking?|Eight|Nine|Seven|Ten
+2What was the first gift in The Twelve Days of Christmas?|A partridge in a pear tree|Two turtle doves|A gold ring|A French hen
+2Which film has a boy called Kevin left behind at Christmas?|Home Alone|Elf|The Polar Express|Jingle All the Way
+2Who plays Buddy in the film Elf?|Will Ferrell|Jim Carrey|Tim Allen|Adam Sandler
+2Which singer recorded All I Want for Christmas Is You in 1994?|Mariah Carey|Whitney Houston|Celine Dion|Madonna
+2Which group recorded Last Christmas?|Wham!|Slade|Wizzard|Bananarama
+2Which group recorded Merry Xmas Everybody in 1973?|Slade|Wizzard|Mud|T. Rex
+2What is Father Christmas often called in the USA?|Santa Claus|Jack Frost|Kris Mouse|Old Nick
+2What is the French for Merry Christmas?|Joyeux Noël|Bon anniversaire|Bonne nuit|Bon voyage
+2Who is Tiny Tim's father?|Bob Cratchit|Jacob Marley|Ebenezer Scrooge|Mr Fezziwig
+2How many ghosts visit Scrooge if you count Marley?|Four|Three|Two|Five
+3What does the Italian greeting Buon Natale mean?|Merry Christmas|Happy New Year|Good night|Happy birthday
+3Which group banned Christmas celebrations in England in the 1640s?|The Puritans|The Tudors|The Vikings|The Jacobites
+3By what name is the poem A Visit from St Nicholas better known?|'Twas the Night Before Christmas|The Snowman|A Christmas Carol|The Holly and the Ivy
+3Who wrote The Snowman picture book?|Raymond Briggs|Quentin Blake|Shirley Hughes|John Burningham
+3Which composer wrote the tune now used for Hark! The Herald Angels Sing?|Felix Mendelssohn|Johannes Brahms|George Frideric Handel|Franz Schubert
+3In the Netherlands, who brings children presents in early December?|Sinterklaas|La Befana|Krampus|Olentzero
+3In Italy, which kind witch brings gifts at Epiphany?|La Befana|Baba Yaga|Strega Nona|Lucia
+3Which country's KFC restaurants are famously busy at Christmas?|Japan|Brazil|Sweden|India`
 };

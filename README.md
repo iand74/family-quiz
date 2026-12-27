@@ -1,6 +1,6 @@
 # Family quiz night
 
-A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 1,697 questions in 14 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
+A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 2,702 questions in 14 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
 
 ## Put it online (once)
 
@@ -10,7 +10,7 @@ A quiz for the whole family. Everyone plays on their own phone, answers the same
 
 ## Play
 
-After each answer the phones wait for everyone, then move on together. The host can skip someone who has gone, and nobody is waited for longer than the question allows.
+The quiz master picks the subjects, one to three rounds, and how many questions are in each round. After each answer the phones wait for everyone, then move on together. The host can skip someone who has gone, and nobody is waited for longer than the question allows.
 
 One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
 Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
