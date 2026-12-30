@@ -27,11 +27,20 @@ const hero=()=>{const pod=(x,y,w,m,c)=>`<ellipse cx="${x}" cy="258" rx="${w*.72}
 let ac,hush,mute=ls('fq.mute')||false;
 const quietTrack=()=>{const n=4410,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),t=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8820,true);v.setUint32(28,17640,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
 const isApple=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const wake=()=>{if(mute)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
- try{if(!ac||ac.state==='closed'){ac=new(window.AudioContext||window.webkitAudioContext)();const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0)}if(ac.state!=='running')ac.resume?.()?.catch?.(()=>{})}catch{}
+/* An iPhone can leave the sound "running" but silent (after a lock, a call, or another app). So on a tap we start a fresh one whenever
+   the page was hidden, the sound is not running, its clock has stopped, or a game is about to begin. */
+let stale=true,born=0,seenAt=0,seenClock=0;
+const fresh=()=>{const old=ac;try{const s=navigator.audioSession;if(s){if(old)s.type='auto';s.type='playback'}}catch{}
+ ac=new(window.AudioContext||window.webkitAudioContext)();born=performance.now();seenAt=0;stale=false;
+ const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);ac.resume?.()?.catch?.(()=>{});try{if(old&&old.state!=='closed')old.close()?.catch?.(()=>{})}catch{}};
+const wake=ev=>{if(mute)return;try{const now=performance.now(),young=now-born<1000,starting=ev?.type==='click'&&ev.target.closest?.('[data-do=create],[data-do=start],[data-do=solo],[data-do=again],[data-do=enter],[data-do=resume],#jf button,#pf .go');
+  const stuck=ac&&seenAt&&now-seenAt>500&&ac.currentTime-seenClock<(now-seenAt)/4000;
+  if(!ac||(!young&&(stale||stuck||starting||ac.state!=='running')))fresh();else if(ac.state!=='running')ac.resume?.()?.catch?.(()=>{});
+  seenAt=now;seenClock=ac.currentTime}catch{}
  if(isApple&&!navigator.audioSession){try{if(!hush){hush=new Audio(quietTrack());hush.loop=true;hush.setAttribute('playsinline','')}if(hush.paused)hush.play()?.catch?.(()=>{})}catch{}}};
 for(const k of['touchend','click','keydown'])document.addEventListener(k,wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hush?.pause();else if(ac)wake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stale=true;hush?.pause()}else if(ac&&!mute)ac.resume?.()?.catch?.(()=>{})});
+addEventListener('pageshow',ev=>{if(ev.persisted)stale=true});
 const beep=(f,t,d,type,v)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t+.01;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)};
 const note=(f,t=0,d=.13,type='triangle',v=.3)=>{if(mute||!ac)return;try{if(ac.state==='running')beep(f,t,d,type,v);else ac.resume().then(()=>beep(f,t,d,type,v)).catch(()=>{})}catch{}};
 const sfx={yes(){note(660);note(880,.1);note(1175,.2,.25)},no(){note(220,0,.2,'sawtooth',.14);note(165,.16,.3,'sawtooth',.14)},tick(){note(520,0,.06)},go(){note(990,0,.35)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.13,.22))},tap(){note(400,0,.05)}};
@@ -166,7 +175,7 @@ const answer=i=>{const n=run.now;if(!n||n.done||(i>=0&&!n.t0))return;n.done=true
  const last=run.i>=run.ids.length;const a=document.getElementById('after');a.innerHTML=`<div class="card"><div class="say">${mon(me.av,ok?'yay':'sad')}<div class="fill"><h3>${ok?['Yes!','Spot on!','You got it!','Nice one!'][run.i%4]+' +'+pts:i<0?'Out of time!':'Not this time'}</h3>${ok||n.q.kind==='flags'?'':`<p>It was ${e(n.q.right)}.</p>`}</div></div>${!last&&together()?'<div id="gate" style="display:grid;gap:8px"></div>':`<button class="go" id="next" data-do="next">${last?'See the results':roundOver()?'See the round scores':'Next question'}</button>`}<div data-live="race5"></div></div>`;live();if(document.getElementById('gate'))cd=setInterval(gate,250);a.scrollIntoView({block:'end',behavior:'smooth'});document.getElementById('next')?.focus({preventScroll:true})};
 
 const act={
- mute(b){mute=!mute;ls('fq.mute',mute);if(mute)hush?.pause();else{wake();sfx.yes()}toast(mute?'Sound off':'Sound on. If you hear nothing, turn the volume up.');b.innerHTML=ico(mute?'mute':'sound');b.setAttribute('aria-label',mute?'Turn sound on':'Turn sound off')},
+ mute(b){mute=!mute;ls('fq.mute',mute);if(mute)hush?.pause();else{try{fresh()}catch{}wake();sfx.yes()}toast(mute?'Sound off':'Sound on. If you hear nothing, turn the volume up.');b.innerHTML=ico(mute?'mute':'sound');b.setAttribute('aria-label',mute?'Turn sound on':'Turn sound off')},
  home(){form=null;S.home()},profile(){form=null;S.profile()},setup:()=>S.setup(),board:()=>S.board(),finish:()=>S.finish(),review:()=>S.review(),
  av(b){form.av=+b.dataset.i;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)},
  junior(){form.name=document.getElementById('name').value;form.junior=!form.junior;S.profile()},
