@@ -45,8 +45,21 @@ const who=s=>{const p=N.players[s.pid];return{name:p?.name||s.name,av:p?.av??s.a
 const push=()=>{const s={g:code,pid:me.id,name:me.name,av:me.av,score:run.score,right:run.right,n:run.i,of:run.over?run.i:run.ids.length,best:run.best,done:run.over||run.i>=run.ids.length?1:0,created:Date.now(),t:run.t||0,...(isGloop(code)?{w:run.w||0,out:run.out||0,ok:run.ok||0,ms:run.ms??-1,fi:run.fi||0,f:run.f||''}:{})};mine[code]=s;const keep=Object.entries(mine).slice(-80);mine=Object.fromEntries(keep);ls('fq.mine',mine);N.put('scores',code+'_'+me.id,s)};
 const connected=()=>N.mode==='db'?N.canWrite:N.mode==='phones'?(N.hosting===code||N.online>0):false;
 const saveRun=()=>ls('fq.run',run&&!run.over&&run.i<run.ids.length?{code,w:run.w||0,i:run.i,score:run.score,right:run.right,streak:run.streak,best:run.best,solo:run.solo,from:run.from,fromRight:run.fromRight,pid:me.id}:null);
+/* scanning from inside the game: a phone's own camera app always opens the browser, never the home screen icon */
+let cam=null,camRun=0;
+const camOff=()=>{camRun++;cam?.getTracks().forEach(t=>t.stop());cam=null};
+const codeIn=t=>{const m=String(t).split('#').pop(),g=B.decode(m);return g&&!g.old?g.code:null};
+const camOn=async()=>{camOff();const turn=camRun,say=t=>{const n=document.getElementById('scansay');if(n)n.textContent=t};
+ try{if(!navigator.mediaDevices?.getUserMedia)throw{name:'none'};const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});if(turn!==camRun||screen!=='scan'){st.getTracks().forEach(t=>t.stop());return}cam=st;
+  const v=document.getElementById('cam');v.srcObject=st;await v.play().catch(()=>{});say('Point it at the QR code on the host\'s phone.');
+  if(!window.jsQR)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='lib/jsqr.js';x.onload=ok;x.onerror=()=>no({name:'load'});document.head.append(x)});
+  const c=document.createElement('canvas'),q=c.getContext('2d',{willReadFrequently:true});let old=0;
+  const look=()=>{if(turn!==camRun)return;if(v.videoWidth){const k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight)),w=c.width=v.videoWidth*k|0,h=c.height=v.videoHeight*k|0;q.drawImage(v,0,0,w,h);const f=jsQR(q.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
+    if(f?.data){const g=codeIn(f.data);if(g){camOff();sfx.yes();return enter(g)}if(!old){old=1;say(/family-quiz/.test(f.data)?'That code is from an older version. Ask the host to refresh and start a new game.':'That is not a quiz code. Try the one on the host\'s phone.');setTimeout(()=>old=0,2500)}}}
+   setTimeout(look,140)};look();
+ }catch(e){camOff();say(e?.name==='NotAllowedError'?'The camera is not allowed. Allow it in your phone\'s settings for this page, or go back and type the game code.':e?.name==='load'?'The scanner could not load. Go back and type the game code.':'The camera could not start. Go back and type the game code.')}};
 const stop=()=>{cancelAnimationFrame(loop);clearInterval(cd)};
-const show=(name,html)=>{stop();screen=name;app.innerHTML=html;scrollTo(0,0);live()};
+const show=(name,html)=>{stop();if(name!=='scan')camOff();screen=name;app.innerHTML=html;scrollTo(0,0);live()};
 const top=(left='')=>`<div class="row top">${left||'<span></span>'}<div class="row"><button class="ico" id="mute" data-do="sound" aria-label="Sound settings, sound is ${SOUND.mute?'off':'on'}">${ico(SOUND.mute?'mute':'sound')}</button>${me?`<button class="me" id="who" data-do="profile" aria-label="Change player: ${e(me.name)}">${mon(me.av)}${e(me.name)}</button>`:''}</div></div>`;
 const back=(to='home')=>`<button class="ico" id="back" data-do="${to}" aria-label="Back">${ico('back')}</button>`;
 
@@ -108,7 +121,7 @@ N.on(live);
 /* ---- screens ---- */
 const S={
 profile(){form??={name:me?.name||'',av:me?.av??B.int(Math.random,0,11),junior:me?.junior||false,isNew:!me};
- show('profile',`${me?top(back()):hero()}<h1 style="font-size:40px">${me?'Who is playing?':'Family quiz night'}</h1>
+ show('profile',`${me?top(back()):hero()}<h1 style="font-size:40px">${me?'Who is playing?':'Family quiz night'}</h1>${!me&&navigator.standalone===false&&hashCode()?'<p class="note">Already have the game on your home screen? Open it there and tap <strong>Scan a QR code to join</strong>, so your scores stay together.</p>':''}
  <form class="card" id="pf"><label for="name">Your name</label><input id="name" maxlength="14" autocomplete="off" autocapitalize="words" value="${e(form.name)}">
  <span id="ml">Pick your monster</span><div class="mons" role="group" aria-labelledby="ml">${MC.map((_,i)=>`<button type="button" data-do="av" data-i="${i}" aria-pressed="${form.av===i}" aria-label="Monster ${i+1}">${mon(i)}</button>`).join('')}</div>
  <button type="button" id="jr" data-do="junior" aria-pressed="${form.junior}" style="background:var(--soft);text-align:left">Junior player${form.junior?' is on':''}<br><span style="font-size:14px;font-weight:700">More time, and one wrong answer taken away</span></button>
@@ -120,7 +133,7 @@ home(){code=null;run=null;const old=ls('fq.run'),ok=old&&old.pid===me.id&&B.deco
  show('home',`${top()}${hero()}<h1 style="text-align:center">Family quiz night</h1>
  ${ok?`<button class="alt" data-do="resume">Carry on with question ${old.i+1}</button>`:''}
  <button class="go" data-do="setup">Start a new game</button>
- <form class="row" id="jf"><label class="sr" for="jc">Game code</label><input class="fill" id="jc" placeholder="Game code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="alt" style="min-height:54px">Join</button></form>
+ <form class="row" id="jf"><label class="sr" for="jc">Game code</label><input class="fill" id="jc" placeholder="Game code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="alt" style="min-height:54px">Join</button></form>${N.mode==='phones'&&navigator.mediaDevices?.getUserMedia?'<button id="scanbtn" data-do="scan">Scan a QR code to join</button>':''}
  <div data-live="open"></div><button class="link" data-do="sound">No sound? Test it here</button><div class="card"><div class="row top"><h3>Family leaderboard</h3><button class="link" data-do="board">See all</button></div><div data-live="board5"></div></div>
  <p class="small" style="color:var(--ink)">${fmt(B.total)} questions in ${B.SUBJECTS.length} subjects. Picture art by Twemoji (CC BY 4.0), flags by flag-icons, map outlines from Natural Earth.</p>`);
  document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const g=B.decode(document.getElementById('jc').value);if(!g||g.old)return toast('That code is not right. Check its eight letters and numbers. If it still fails, refresh this page on both phones.');enter(g.code)}},
@@ -131,9 +144,10 @@ setup(){const n=B.SUBJECTS.filter((_,i)=>setup.mask>>i&1).length;
  <h3>How hard?</h3><div class="seg">${['Easy','Mixed','Tricky'].map((x,i)=>`<button data-do="level" data-i="${i}" aria-pressed="${setup.level===i}">${x}</button>`).join('')}</div></div>
  <p style="text-align:center">${setup.game==='gloop'?'Up to 40 questions, until one player is left':B.count(setup)+' questions in total'}</p><button class="go" data-do="create">${n?'Create game':'Pick a subject'}</button>`)},
 lobby(){const g=B.decode(code);const url=N.mode==='phones'&&/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#'+code:'';
- show('lobby',`${top(back())}<div class="card"><p style="text-align:center">Game code</p><p class="code">${code}</p><p class="small" style="text-align:center">${sizeOf(g)}, ${['easy','mixed','tricky'][g.level]}.<br><strong>Subjects: ${names(g.mask)}</strong><br>${url?'Scan, or open the link, to join.':'Others open this same page and type the code, or tap your game on their front screen.'}</p>${url?`<img class="qr" id="qr" alt="QR code for the join link" hidden><button data-do="share" data-url="${e(url)}" style="background:var(--soft)">Share the link</button>`:''}</div>
+ show('lobby',`${top(back())}<div class="card"><p style="text-align:center">Game code</p><p class="code">${code}</p><p class="small" style="text-align:center">${sizeOf(g)}, ${['easy','mixed','tricky'][g.level]}.<br><strong>Subjects: ${names(g.mask)}</strong><br>${url?'Scan to join. If you have the game on your home screen, open it there and tap Scan a QR code.':'Others open this same page and type the code, or tap your game on their front screen.'}</p>${url?`<img class="qr" id="qr" alt="QR code for the join link" hidden><button data-do="share" data-url="${e(url)}" style="background:var(--soft)">Share the link</button>`:''}</div>
  <div data-live="link"></div><div class="card"><h3>Players ready</h3><div class="crew" data-live="crew"></div></div><button class="go" id="startbtn" data-do="start">Start for everyone</button><button class="link" data-do="solo">Start on this phone only</button>`);
  if(url){const s=document.createElement('script');s.src='lib/qrcode.js';s.onload=()=>{const q=window.qrcode(0,'M');q.addData(url);q.make();const i=document.getElementById('qr');if(i){i.src=q.createDataURL(6,8);i.hidden=false}};document.head.append(s)}},
+scan(){show('scan',`<div class="row top">${back()}<span></span></div><h1>Scan to join</h1><div class="media" style="aspect-ratio:1;max-height:60vh;background:var(--ink)"><video id="cam" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover"></video></div><p class="note" id="scansay" role="status" style="text-align:center">Starting the camera…</p>`);camOn()},
 sound(){const q=(a,b)=>`<div class="row"><button class="fill alt" data-do="heardyes">${a}</button><button class="fill" data-do="heardno" style="background:var(--soft)">${b}</button></div>`;
  show('sound',`<div class="row top">${back('soundback')}<span></span></div><h1>Sound check</h1><div class="card"><div class="row top"><h3>Sound is ${SOUND.mute?'off':'on'}</h3><button data-do="soundon" style="background:var(--soft)">Turn ${SOUND.mute?'on':'off'}</button></div>
  <button class="go" id="testbtn" data-do="test">Play a test sound</button>
@@ -197,6 +211,7 @@ const answer=i=>{const n=run.now;if(!n||n.done||(i>=0&&!n.t0))return;n.done=true
  const last=run.over||run.i>=run.ids.length,wait=together()&&(gl||!last);const a=document.getElementById('after');a.innerHTML=`<div class="card"><div class="say">${mon(me.av,ok?'yay':'sad')}<div class="fill"><h3>${ok?['Yes!','Spot on!','You got it!','Nice one!'][run.i%4]+' +'+pts:i<0?'Out of time!':'Not this time'}</h3>${ok||n.q.kind==='flags'?'':`<p>It was ${e(n.q.right)}.</p>`}</div></div>${gl?'<div id="tower"></div><p id="gsay" role="status" style="text-align:center"></p>':''}${wait?'<div id="gate" style="display:grid;gap:8px"></div>':`<button class="go" id="next" data-do="next">${last?'See the results':roundOver()?'See the round scores':'Next question'}</button>`}${gl?'':'<div data-live="race5"></div>'}</div>`;if(gl)GLOOP.draw(document.getElementById('tower'),n.held,mon);live();if(gl&&!wait)setTimeout(()=>{if(run?.now===n){reveal();const b=document.getElementById('next');if(b&&run.over)b.textContent='See the result'}},450);if(document.getElementById('gate'))cd=setInterval(gate,40);a.scrollIntoView({block:'end',behavior:'smooth'});document.getElementById('next')?.focus({preventScroll:true})};
 
 const act={
+ scan:()=>S.scan(),
  sound(){if(screen!=='sound'){soundFrom=['lobby','board','setup','finish'].includes(screen)?screen:'home';heard=''}S.sound()},
  soundon(){SOUND.mute=!SOUND.mute;heard='';if(!SOUND.mute)SOUND.play('yes');S.sound()},
  test(){SOUND.mute=false;SOUND.play('win');heard='ask';S.sound()},
@@ -226,6 +241,7 @@ const act={
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-do]');if(!b||b.disabled)return;const k=b.dataset.do;if(!['pick','sound','soundon','test','heardyes','heardno','creepy'].includes(k))sfx.tap();act[k](b)});
 document.addEventListener('keydown',ev=>{if(screen==='play'&&!run.now.done&&/^[1-4a-d]$/i.test(ev.key)){const i='1234'.indexOf(ev.key)>=0?ev.key-1:'abcd'.indexOf(ev.key.toLowerCase());if(i<run.now.opts.length)answer(i)}});
+document.addEventListener('visibilitychange',()=>{if(screen==='scan'){document.hidden?camOff():camOn()}});
 addEventListener('hashchange',()=>{const c=hashCode();if(c&&me&&screen!=='play')enter(c)});
 N.on(()=>{const c=app.querySelector('[data-live=chips]');if(c)c.hidden=!c.innerHTML});
 N.start();const c=hashCode();if(!me)S.profile();else if(c&&!mine[c]?.done)enter(c);else S.home();

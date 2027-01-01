@@ -14,7 +14,7 @@ The quiz master picks the subjects, one to three rounds, and how many questions 
 
 **Gloop drop** is a second game: the first player with the right answer stays still and everyone else goes up a ledge. The last ledge tips, and one more step drops you in the gloop. Everyone has eight lives unless the host picks between six and ten. The last one standing wins.
 
-One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
+One person taps **Start a new game** and shows the QR code. Everyone else scans it with their camera, or opens the game from their home screen icon and taps Scan a QR code to join. (A phone's camera app always opens the browser, not the icon, and the two keep separate scores.) No accounts are needed.
 Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
 
 ## How it works
@@ -29,4 +29,4 @@ Every phone keeps a copy of the scores, and the copies merge whenever phones pla
 
 ## Credits
 
-Twemoji (CC BY 4.0), flag-icons (MIT), Natural Earth via world-atlas (public domain), PeerJS (MIT), MQTT.js (MIT), qrcode-generator (MIT).
+Twemoji (CC BY 4.0), flag-icons (MIT), Natural Earth via world-atlas (public domain), PeerJS (MIT), MQTT.js (MIT), qrcode-generator (MIT), jsQR (Apache 2.0).
