@@ -1031,5 +1031,113 @@ shop:`1What do you push round a supermarket to hold your shopping?|Trolley|Pram|
 2What does RRP mean on a price label?|Recommended retail price|Really reduced price|Return receipt please|Regular rate paid
 2In which city is the shopping street Las Ramblas?|Barcelona|Madrid|Lisbon|Rome
 3Which fashion house has a logo of two interlocking letter Cs?|Chanel|Gucci|Cartier|Celine
-3Which fashion brand is known for a beige, black, white and red check?|Burberry|Barbour|Mulberry|Paul Smith`
+3Which fashion brand is known for a beige, black, white and red check?|Burberry|Barbour|Mulberry|Paul Smith`,
+logos:`1Which company's logo is a fruit with a bite taken out?|Apple|BlackBerry|Orange|Samsung
+1Which restaurant is known for its golden arches?|McDonald's|KFC|Burger King|Subway
+1Which video site has a red logo with a white play triangle?|YouTube|Netflix|TikTok|Twitch
+1Which app's logo is a white ghost on a yellow background?|Snapchat|WhatsApp|Instagram|Pinterest
+1Which app's logo is a white telephone in a green speech bubble?|WhatsApp|Snapchat|Spotify|Skype
+1Which app's logo looks like a simple camera on a pink, purple and orange background?|Instagram|TikTok|Facebook|YouTube
+1Which app's logo looks like a musical note?|TikTok|WhatsApp|Snapchat|Pinterest
+1Which car maker's badge is four rings linked in a row?|Audi|BMW|Toyota|Ford
+1Which car maker's badge is a prancing black horse on yellow?|Ferrari|Lamborghini|Jaguar|Peugeot
+1Which chicken restaurant shows a smiling man with glasses and a white beard?|KFC|Nando's|Subway|Burger King
+1Which crisps come in a tube showing a man with a big moustache?|Pringles|Walkers|Doritos|Quavers
+1Which pizza chain's logo shows a domino?|Domino's|Pizza Hut|Papa Johns|PizzaExpress
+1Which pizza chain's logo has a red roof?|Pizza Hut|Domino's|Papa Johns|PizzaExpress
+1Which furniture shop has a yellow oval on a blue rectangle?|IKEA|Argos|DFS|Habitat
+1Which toy brand has white bubbly letters on a red square?|Lego|Playmobil|Barbie|Hot Wheels
+1Which drink is famous for swirly white writing on red?|Coca-Cola|Pepsi|Fanta|Sprite
+1Which drink's adverts say that it gives you wings?|Red Bull|Monster|Lucozade|Relentless
+1Which wildlife charity has a panda logo?|WWF|RSPCA|RSPB|Dogs Trust
+1Which sportswear brand's logo is a leaping big cat?|Puma|Nike|Adidas|Reebok
+1Which cereal has a tiger called Tony?|Frosties|Coco Pops|Weetabix|Cheerios
+1Which cereal has a monkey on the box?|Coco Pops|Frosties|Rice Krispies|Shreddies
+1Which cereal has Snap, Crackle and Pop?|Rice Krispies|Corn Flakes|Cheerios|Shredded Wheat
+1Which language app has a green owl?|Duolingo|Babbel|Busuu|Memrise
+1Which batteries are advertised by a pink bunny?|Duracell|Panasonic|Ever Ready|Sony
+1Which coffee chain's logo is a green and white mermaid-like figure?|Starbucks|Costa|Caffè Nero|Pret A Manger
+1Which streaming service uses a red letter N?|Netflix|Disney+|Prime Video|Apple TV+
+1Which search engine has a letter G in red, yellow, green and blue?|Google|Bing|Yahoo|DuckDuckGo
+1Which insurance company has a nodding bulldog?|Churchill|Admiral|Aviva|Direct Line
+1Which loo roll brand is famous for a Labrador puppy?|Andrex|Cushelle|Charmin|Nicky
+1Which comparison website has talking meerkats?|Compare the Market|GoCompare|MoneySuperMarket|Confused.com
+1Which shoe brand with holes in its clogs has a crocodile logo?|Crocs|Clarks|Vans|Birkenstock
+1Which tyre company has a white man made of tyres?|Michelin|Pirelli|Dunlop|Goodyear
+1Which paint brand is famous for an Old English sheepdog?|Dulux|Crown|Farrow & Ball|Valspar
+1Which music app has a green circle with three curved lines?|Spotify|Apple Music|SoundCloud|Shazam
+2Which car maker's badge is a three-pointed star in a circle?|Mercedes-Benz|Mitsubishi|Subaru|Volvo
+2Which car maker's round badge has blue and white quarters?|BMW|Volkswagen|Ford|Mini
+2Which car maker's badge is a charging bull?|Lamborghini|Ferrari|Maserati|Bugatti
+2Which car maker's badge is a lion?|Peugeot|Renault|Citroën|Fiat
+2Which car maker's badge is two upside-down V shapes?|Citroën|Renault|Peugeot|Seat
+2Which car maker's badge is a diamond shape and comes from France?|Renault|Peugeot|Citroën|Bugatti
+2Which car maker's badge is three red diamonds?|Mitsubishi|Mazda|Honda|Suzuki
+2Which car maker's badge is a cluster of stars?|Subaru|Hyundai|Kia|Lexus
+2Which car maker's badge is a trident?|Maserati|Alfa Romeo|Lancia|Aston Martin
+2Which car maker writes its name in white on a blue oval?|Ford|Vauxhall|Honda|Kia
+2Which car maker's badge is made of three overlapping ovals?|Toyota|Nissan|Mazda|Honda
+2Which car maker's badge is the letter V above a W?|Volkswagen|Volvo|Vauxhall|Skoda
+2Which British car brand's badge is a griffin?|Vauxhall|Rover|Lotus|Jaguar
+2Which car brand is famous for the Spirit of Ecstasy statue on its bonnet?|Rolls-Royce|Bentley|Jaguar|Aston Martin
+2Which car brand's badge is a letter B with wings?|Bentley|Bugatti|BMW|Mini
+2Which operating system's logo is a window made of four squares?|Windows|Android|Linux|macOS
+2Which phone system's mascot is a green robot?|Android|iOS|Windows|BlackBerry
+2Which web browser's logo is a fiery fox curled round a globe?|Firefox|Chrome|Safari|Opera
+2Which social network used a blue bird as its logo until 2023?|Twitter|Facebook|Myspace|LinkedIn
+2Which online shop's logo has an arrow pointing from A to Z?|Amazon|eBay|Etsy|Asos
+2Which online encyclopedia's logo is a globe made of jigsaw pieces?|Wikipedia|Britannica|Encarta|Wikihow
+2Which payment card's logo is a red circle overlapping a yellow one?|Mastercard|Visa|American Express|PayPal
+2Which delivery company's logo hides an arrow between two letters?|FedEx|DHL|UPS|Evri
+2Which delivery company is known for brown vans and a shield logo?|UPS|DHL|FedEx|DPD
+2Which games console logo is a letter P standing on a letter S?|PlayStation|Xbox|Nintendo Switch|Sega Saturn
+2Which games console logo is a sphere with an X cut across it?|Xbox|PlayStation|Nintendo Switch|Atari
+2Which travel review site has an owl logo?|Tripadvisor|Booking.com|Expedia|Airbnb
+2Which fuel company's logo is a yellow and red scallop?|Shell|BP|Esso|Texaco
+2Which fuel company's logo is a green and yellow sunburst?|BP|Shell|Total|Gulf
+2Which bank is famous for a black horse?|Lloyds|Barclays|HSBC|NatWest
+2Which bank has a blue eagle logo?|Barclays|Lloyds|Halifax|Santander
+2Which Australian airline has a kangaroo logo?|Qantas|Emirates|Jetstar|Virgin Atlantic
+2Which Irish airline has a shamrock logo?|Aer Lingus|Ryanair|Flybe|Loganair
+2Which film company's logo is a boy fishing from the Moon?|DreamWorks|Pixar|Disney|Paramount
+2Which film company's logo has a hopping desk lamp?|Pixar|DreamWorks|Aardman|Illumination
+2Which film company's logo is a roaring lion?|MGM|Universal|Paramount|Columbia
+2Which film company's logo is a mountain ringed by stars?|Paramount|Universal|MGM|Columbia
+2Which film company's logo is a spinning globe with its name across it?|Universal|Paramount|MGM|Lionsgate
+2Which film company's logo is a castle with a shooting star above it?|Disney|Universal|DreamWorks|Warner Bros.
+2Which band's logo is a pair of red lips with the tongue out?|The Rolling Stones|Queen|Kiss|AC/DC
+2Which cheese brand has a red cow wearing earrings?|The Laughing Cow|Babybel|Dairylea|Philadelphia
+2Which chocolate bar's packaging shows a mountain that once hid a bear?|Toblerone|Milka|Lindt|Ritter Sport
+2Which food company's logo shows birds in a nest?|Nestlé|Kellogg's|Heinz|Cadbury
+2Which cereal has a cockerel on the box?|Corn Flakes|Bran Flakes|Special K|Weetabix
+2Which restaurant chain has a colourful cockerel from Portugal as its logo?|Nando's|KFC|Las Iguanas|Chiquito
+2Which sweetcorn brand's mascot is a huge man dressed in leaves?|Green Giant|Birds Eye|Del Monte|Heinz
+2Which clothing brand's logo is a man on a horse playing polo?|Ralph Lauren|Lacoste|Tommy Hilfiger|Fred Perry
+2Which boot brand's logo is a tree?|Timberland|Dr. Martens|Caterpillar|Ugg
+2Which crystal company's logo is a swan?|Swarovski|Pandora|Waterford|Tiffany
+2Which trust looks after old houses in England and has an oak leaf logo?|National Trust|English Heritage|Woodland Trust|The Wildlife Trusts
+2Which magazine and TV channel is known for its yellow frame?|National Geographic|Time|Discovery|Hello!
+2Which book publisher has a small black and white bird in an orange oval?|Penguin|Puffin|Macmillan|Collins
+2Which transport network's logo is a red ring with a blue bar across it?|London Underground|Paris Métro|Glasgow Subway|Tyne and Wear Metro
+3Which Italian car maker's badge includes a snake?|Alfa Romeo|Fiat|Lancia|Maserati
+3Which Italian car tuning brand has a scorpion badge?|Abarth|Ducati|Pagani|Pirelli
+3Which car maker's badge shows an arrow with wings?|Skoda|Seat|Opel|Dacia
+3Which artist designed the Chupa Chups lollipop logo?|Salvador Dalí|Pablo Picasso|Andy Warhol|Joan Miró
+3Which Viking king gave Bluetooth its name and its rune logo?|Harald|Erik the Red|Canute|Ragnar
+3What sort of animal is Tux, the mascot of Linux?|Penguin|Cat|Fox|Gecko
+3What was the name of the dog looking into a gramophone on the HMV logo?|Nipper|Rover|Patch|Buster
+3Which rum brand has a bat as its logo?|Bacardi|Captain Morgan|Havana Club|Malibu
+3Which fashion house's logo is the head of Medusa?|Versace|Gucci|Prada|Fendi
+3Which French luxury brand's logo is a horse and carriage?|Hermès|Louis Vuitton|Cartier|Dior
+3Which sports brand's logo is two people sitting back to back?|Kappa|Umbro|Fila|Diadora
+3Which tennis-inspired brand has a laurel wreath logo?|Fred Perry|Sergio Tacchini|Slazenger|Lacoste
+3Which outdoor brand's logo is based on a rock face called Half Dome?|The North Face|Patagonia|Berghaus|Columbia
+3Which German airline's logo is a crane in flight?|Lufthansa|Condor|Eurowings|Air Berlin
+3Which American TV network has a peacock logo?|NBC|CBS|ABC|Fox
+3Which jeans brand's label shows two horses pulling a pair of trousers apart?|Levi's|Wrangler|Lee|Diesel
+3Which ice cream chain hides the number 31 in its logo?|Baskin-Robbins|Häagen-Dazs|Ben & Jerry's|Dairy Queen
+3Which car maker was named after the Latin for 'listen'?|Audi|Volvo|Fiat|Acura
+3Which car maker's name means 'I roll' in Latin?|Volvo|Audi|Astra|Rover
+3Which company began in 1889 making playing cards in Kyoto?|Nintendo|Sony|Sega|Panasonic
+3Which drinks brand's five-pointed red star is on its green bottles?|Heineken|Carlsberg|Stella Artois|San Miguel`
 };

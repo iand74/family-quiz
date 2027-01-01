@@ -1,6 +1,6 @@
 # Family quiz night
 
-A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 3,238 questions in 15 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
+A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 3,346 questions in 16 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
 
 ## Put it online (once)
 
@@ -12,6 +12,8 @@ A quiz for the whole family. Everyone plays on their own phone, answers the same
 
 The quiz master picks the subjects, one to three rounds, and how many questions are in each round. After each answer the phones wait for everyone, then move on together. The host can skip someone who has gone, and nobody is waited for longer than the question allows.
 
+**Gloop drop** is a second game: each wrong answer raises your ledge a step, the third step tips, and the fourth wrong answer drops you in the gloop. The last one standing wins.
+
 One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
 Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
 
@@ -20,6 +22,7 @@ Every phone keeps a copy of the scores, and the copies merge whenever phones pla
 - `questions.js`: written questions, one per line. Add new ones at the end of a subject.
 - `pics.js`: picture art, flags, map outlines and picture puzzles.
 - `clips.js`: the animated clips. `bank.js`: subjects, sums and game codes.
+- `gloop.js`: the picture for the gloop game.
 - `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones. When a network blocks direct links, scores also travel through free public MQTT relays (Eclipse, EMQX and HiveMQ), encrypted with a key made from the game code.
 - `app.js`, `index.html`: screens and play.
 
