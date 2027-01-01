@@ -8,7 +8,7 @@ const id=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slic
 const fmt=n=>Math.round(+n||0).toLocaleString('en-GB');
 const ICON={sound:'<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',mute:'<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',back:'<path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',num:'<rect x="3" y="3" width="30" height="30" rx="7" fill="#2257e7"/><path d="M10 13h8M14 9v8M21 13h6M10 24h8M22 21l5 5M27 21l-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const subIcon=k=>k==='numbers'?`<svg viewBox="0 0 36 36" aria-hidden="true">${ICON.num}</svg>`:em({science:'🚀',geo:'🗼',xmas:'🎄',film:'👻',food:'🍓',books:'📖',animals:'🦒',history:'🏰',sport:'🏆',music:'🎸',world:'🗽',pics:'🔍',clips:'🚗'}[k]);
+const subIcon=k=>k==='numbers'?`<svg viewBox="0 0 36 36" aria-hidden="true">${ICON.num}</svg>`:em({science:'🚀',geo:'🗼',xmas:'🎄',film:'👻',food:'🍓',books:'📖',animals:'🦒',history:'🏰',sport:'🏆',music:'🎸',world:'🗽',pics:'🔍',clips:'🚗',shop:'🛒'}[k]);
 
 /* ---- monsters ---- */
 const MC=[['#2257e7','#173fae'],['#d91f5a','#9d0f3d'],['#0f9d63','#08704a'],['#ff7a1a','#c65300'],['#8a3ffc','#5f1fc0'],['#0fa3b1','#087380'],['#e8447f','#ad1f55'],['#6b4a2f','#4a3120'],['#3b3b58','#24243c'],['#5f9e1c','#3f7010'],['#e02b3c','#a01424'],['#c08a00','#8c6400']];
@@ -48,7 +48,8 @@ const confetti=n=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 let tt;const toast=s=>{const t=document.getElementById('toast');t.textContent=s;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',3800)};
 
 /* ---- state ---- */
-let me=ls('fq.me'),screen='',code=null,run=null,loop=0,cd=0,period='week',setup={rounds:0,mask:16383,len:1,level:1,...ls('fq.setup')},form=null,armed='',mine=ls('fq.mine')||{},joinMsg='';
+let me=ls('fq.me'),screen='',code=null,run=null,loop=0,cd=0,period='week',setup={rounds:0,mask:B.ALL,len:1,level:1,...ls('fq.setup')},form=null,armed='',mine=ls('fq.mine')||{},joinMsg='';
+if(setup.v!==2){if(setup.mask===16383)setup.mask=B.ALL;setup.v=2}
 const seenLocal=ls('fq.seen')||{};
 const seen=()=>{const s={...seenLocal};for(const c of Object.keys(N.games).slice(-400)){const g=B.decode(c);if(g)for(const q of B.list(g))s[q]=(s[q]||0)+1}return s};
 const games=()=>Object.entries(N.games).map(([c,g])=>({code:c,...g})).filter(g=>B.decode(g.code)).sort((a,b)=>(b.created||0)-(a.created||0));
@@ -110,10 +111,10 @@ home(){code=null;run=null;const old=ls('fq.run'),ok=old&&old.pid===me.id&&B.deco
  <button class="go" data-do="setup">Start a new game</button>
  <form class="row" id="jf"><label class="sr" for="jc">Game code</label><input class="fill" id="jc" placeholder="Game code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="alt" style="min-height:54px">Join</button></form>
  <div data-live="open"></div><div class="card"><div class="row top"><h3>Family leaderboard</h3><button class="link" data-do="board">See all</button></div><div data-live="board5"></div></div>
- <p class="small" style="color:var(--ink)">${fmt(B.total)} questions in 14 subjects. Picture art by Twemoji (CC BY 4.0), flags by flag-icons, map outlines from Natural Earth.</p>`);
+ <p class="small" style="color:var(--ink)">${fmt(B.total)} questions in ${B.SUBJECTS.length} subjects. Picture art by Twemoji (CC BY 4.0), flags by flag-icons, map outlines from Natural Earth.</p>`);
  document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const g=B.decode(document.getElementById('jc').value);if(!g||g.old)return toast('That code is not right. It has eight letters and numbers. If the host has a shorter code, they need to refresh their page.');enter(g.code)}},
 setup(){const n=B.SUBJECTS.filter((_,i)=>setup.mask>>i&1).length;
- show('setup',`${top(back())}<h1>New game</h1><div class="card"><div class="row top"><h3>Subjects</h3>${n===14?'':'<button class="link" data-do="allsubs">Pick all</button>'}</div><p class="small" role="status">${n===14?'All subjects are on. Tap one to play only that, then tap any others to add them.':n===0?'Pick at least one subject.':`${n} chosen: ${names(setup.mask)}`}</p><div class="subs">${B.SUBJECTS.map(([k,t],i)=>`<button data-do="sub" data-i="${i}" aria-pressed="${!!(setup.mask>>i&1)}">${subIcon(k)}${t}</button>`).join('')}</div></div>
+ show('setup',`${top(back())}<h1>New game</h1><div class="card"><div class="row top"><h3>Subjects</h3>${n===B.SUBJECTS.length?'':'<button class="link" data-do="allsubs">Pick all</button>'}</div><p class="small" role="status">${n===B.SUBJECTS.length?'All subjects are on. Tap one to play only that, then tap any others to add them.':n===0?'Pick at least one subject.':`${n} chosen: ${names(setup.mask)}`}</p><div class="subs">${B.SUBJECTS.map(([k,t],i)=>`<button data-do="sub" data-i="${i}" aria-pressed="${!!(setup.mask>>i&1)}">${subIcon(k)}${t}</button>`).join('')}</div></div>
  <div class="card"><h3>How many rounds?</h3><div class="seg">${[1,2,3].map((x,i)=>`<button data-do="rounds" data-i="${i}" aria-pressed="${setup.rounds===i}">${x}</button>`).join('')}</div>
  <h3>Questions in each round</h3><div class="seg">${B.LENS.map((x,i)=>`<button data-do="len" data-i="${i}" aria-pressed="${setup.len===i}">${x}</button>`).join('')}</div>
  <h3>How hard?</h3><div class="seg">${['Easy','Mixed','Tricky'].map((x,i)=>`<button data-do="level" data-i="${i}" aria-pressed="${setup.level===i}">${x}</button>`).join('')}</div></div>
@@ -146,7 +147,7 @@ const enter=async c=>{code=c;run=null;if(mine[c]?.done&&mine[c].pid===me.id){ret
  if(!mine[c]||mine[c].pid!==me.id){run={ids:B.list(B.decode(c)),i:0,score:0,right:0,best:0};push();run=null}
  S.lobby();const ok=await N.join(c);if(!ok&&screen==='lobby'&&code===c)toast('Cannot reach the host phone. You can still play with this code.')};
 const create=()=>{const last=games()[0],g=B.choose(setup,seen(),c=>!!N.games[c],last?B.decode(last.code).deck:undefined);code=g.code;ls('fq.setup',setup);N.put('games',code,{by:me.name,av:me.av,pid:me.id,created:Date.now(),live:0});N.host(code);enter(code)};
-const names=m=>m===16383?'all subjects':B.SUBJECTS.filter((_,i)=>m>>i&1).map(s=>s[1]).join(', ');
+const names=m=>m===B.ALL?'all subjects':B.SUBJECTS.filter((_,i)=>m>>i&1).map(s=>s[1]).join(', ');
 const sizeOf=g=>g.rounds?`${g.rounds+1} rounds of ${B.LENS[g.len]} questions`:`${B.LENS[g.len]} questions`;
 const per=()=>B.LENS[B.decode(code).len],rounds=()=>B.decode(code).rounds+1;
 const countdown=(solo=false)=>{run={solo,ids:B.list(B.decode(code)),i:0,from:0,fromRight:0,score:0,right:0,streak:0,best:0,log:[]};let n=3;show('count','<div class="count" aria-live="assertive"><span>3</span></div>');sfx.tick();cd=setInterval(()=>{n--;if(n){app.querySelector('.count').innerHTML=`<span>${n}</span>`;sfx.tick()}else{clearInterval(cd);sfx.go();play()}},850)};
@@ -181,10 +182,10 @@ const act={
  junior(){form.name=document.getElementById('name').value;form.junior=!form.junior;S.profile()},
  fresh(){form={name:'',av:B.int(Math.random,0,11),junior:false,isNew:true};S.profile();document.getElementById('name').focus()},
  be(b){const p=N.players[b.dataset.id];if(!p)return;me={id:b.dataset.id,name:p.name,av:p.av,junior:!!p.junior};ls('fq.me',me);form=null;const c=hashCode();c&&!mine[c]?enter(c):S.home()},
- sub(b){const bit=1<<b.dataset.i;setup.mask=setup.mask===16383?bit:setup.mask^bit;const y=scrollY;S.setup();scrollTo(0,y)},allsubs(){setup.mask=16383;S.setup()},
+ sub(b){const bit=1<<b.dataset.i;setup.mask=setup.mask===B.ALL?bit:setup.mask^bit;const y=scrollY;S.setup();scrollTo(0,y)},allsubs(){setup.mask=B.ALL;S.setup()},
  rounds(b){setup.rounds=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
  len(b){setup.len=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},level(b){setup.level=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
- create(){setup.mask?create():toast('Pick at least one subject')},again(){const g=B.decode(code);setup={mask:g.mask,len:g.len,level:g.level,rounds:g.rounds};create()},
+ create(){setup.mask?create():toast('Pick at least one subject')},again(){const g=B.decode(code);setup={v:2,mask:g.mask,len:g.len,level:g.level,rounds:g.rounds};create()},
  enter(b){enter(b.dataset.code)},
  start(){const g=N.games[code];if(g)N.put('games',code,{by:g.by,av:g.av,pid:g.pid,created:g.created,live:Date.now()});if(!run)countdown()},solo(){countdown(true)},
  skip(){const g=N.games[code];if(g)N.put('games',code,{...g,skip:run.i});gate()},

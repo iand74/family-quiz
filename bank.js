@@ -7,7 +7,7 @@ const shuffle=(L,r)=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=r()*(i+1)|0
 const int=(r,a,b)=>a+(r()*(b-a+1)|0);
 const others=(L,not,n,r)=>shuffle([...new Set(L)].filter(x=>x!==not),r).slice(0,n);
 
-const SUBJECTS=[['animals','Animals','🦒'],['geo','Geography','🌕'],['science','Science and space','🚀'],['history','History','🏰'],['sport','Sport','🏆'],['music','Music','🎸'],['film','Film and TV','👻'],['food','Food and drink','🍓'],['books','Books and stories','📖'],['xmas','Christmas','🎄'],['world','Flags and maps','🗽'],['pics','Picture puzzles','🔍'],['clips','Watch the clip','🚗'],['numbers','Numbers','🔢']];
+const SUBJECTS=[['animals','Animals','🦒'],['geo','Geography','🌕'],['science','Science and space','🚀'],['history','History','🏰'],['sport','Sport','🏆'],['music','Music','🎸'],['film','Film and TV','👻'],['food','Food and drink','🍓'],['books','Books and stories','📖'],['xmas','Christmas','🎄'],['world','Flags and maps','🗽'],['pics','Picture puzzles','🔍'],['clips','Watch the clip','🚗'],['numbers','Numbers','🔢'],['shop','Shopping','🛒']];
 
 const near=(right,r,step=1)=>{const s=new Set();let k=0;while(s.size<3&&k++<60){const v=right+int(r,-4,4)*step;if(v!==right&&v>=0)s.add(v)}return[...s]};
 const roman=n=>[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((o,[v,c])=>{while(n>=v){o+=c;n-=v}return o},'');
@@ -34,6 +34,21 @@ NUM.push(
  [2,r=>{const b=int(r,3,12),q=int(r,4,15);return[`What is ${b*q} ÷ ${b}?`,q,[q+1,q-1,q+3]]}],
  [2,r=>{const h=int(r,2,9),m=int(r,1,3)*15;return[`How many minutes are in ${h} hours and ${m} minutes?`,h*60+m,[h*60+m+10,h*100+m,(h+1)*60+m]]}],
  [3,r=>{const a=int(r,3,9),b=int(r,4,12),c=int(r,2,9);return[`What is ${a} + ${b} × ${c}?`,a+b*c,[(a+b)*c,a+b*c+c,a+b*c-2]]}]);
+/* shopping: goods with price tags to add up, compare and haggle over */
+const GOODS=[['🍎','Apple',30,90],['🍌','Banana',20,60],['🍓','Strawberries',150,350],['🥕','Carrot',10,50],['🍍','Pineapple',90,250],['🥐','Croissant',80,220],['🍦','Ice cream',150,400],['🧁','Cupcake',120,300],['🍔','Burger',350,900],['🎈','Balloon',50,200],['🧦','Socks',200,600],['🧤','Gloves',400,1200],['☂️','Umbrella',600,1800],['🎩','Top hat',900,2500],['🧸','Teddy bear',800,2400],['⚽','Football',500,1900],['🕯️','Candle',200,900],['👓','Glasses',1500,6000],['🪁','Kite',700,1800],['🎮','Game controller',2000,5500]];
+const cash=p=>p<100?p+'p':'£'+(p/100).toFixed(2);
+const pick=(r,n,lo=0,hi=99999,step=10)=>shuffle(GOODS.filter(g=>g[2]>=lo&&g[3]<=hi),r).slice(0,n).map(([e,n,a,b])=>({e,n,p:Math.round((a+r()*(b-a))/step)*step}));
+const shelf=L=>{const w=360/L.length,s=Math.min(96,w-14);return`<svg viewBox="0 0 360 200" role="img" aria-label="Shop shelf: ${L.map(g=>`${g.n} ${g.tag||cash(g.p)}`).join(', ')}"><path fill="#ffe1ea" d="M0 0h360v200H0z"/><path fill="#d91f5a" d="M0 0h360v22H0z"/>${[...Array(9)].map((_,i)=>`<path fill="${i%2?'#fff':'#d91f5a'}" d="M${i*40} 20h40v10a20 14 0 0 1-40 0z"/>`).join('')}<path fill="#a96232" d="M0 142h360v12H0z"/><path fill="#8a4b22" d="M0 154h360v46H0z"/>${L.map((g,i)=>{const x=w*(i+.5);return`<svg x="${x-s/2}" y="${142-s}" width="${s}" height="${s}" viewBox="0 0 36 36">${P.em[g.e]}</svg><rect x="${x-w/2+5}" y="159" width="${w-10}" height="31" rx="7" fill="#fff"/><text x="${x}" y="181" text-anchor="middle" font-size="${L.length>3?17:20}" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#22123f">${g.tag||cash(g.p)}</text>`}).join('')}</svg>`};
+const off=(v,r,max=1e9,step=10)=>{const s=new Set;let k=0;while(s.size<3&&k++<99){const x=v+[-10,-5,-3,-2,-1,1,2,3,5,10][int(r,0,9)]*step;if(x>0&&x!==v&&x<max)s.add(x)}return[...s].map(cash)};
+const SHOP=[
+ [1,r=>{const L=pick(r,2,0,600,10),v=L[0].p+L[1].p;return['How much do these cost altogether?',cash(v),off(v,r),shelf(L)]}],
+ [1,r=>{const top=r()<.5,L=pick(r,4);const S=[...L].sort((a,b)=>a.p-b.p),w=S[top?3:0];if(S[0].p===S[1].p)S[1].p+=20;if(S[3].p===S[2].p)S[3].p+=50;return[`Which costs the ${top?'most':'least'}?`,w.n,S.filter(g=>g!==w).map(g=>g.n),shelf(L)]}],
+ [1,r=>{const L=pick(r,1,0,400,10),n=L[0].p<100?100:500,v=n-L[0].p;return[`You pay with ${n===100?'a £1 coin':'a £5 note'}. How much change do you get?`,cash(v),off(v,r,n),shelf(L)]}],
+ [2,r=>{const L=pick(r,3,0,900,10),v=L.reduce((a,g)=>a+g.p,0);return['How much do all three cost?',cash(v),off(v,r),shelf(L)]}],
+ [2,r=>{const L=pick(r,1,200,6000,100),d=[10,20,25,50][int(r,0,3)],was=Math.max(4,Math.round(L[0].p/400)*4)*100,v=was*(100-d)/100;L[0].tag='Was '+cash(was);return[`The sale takes ${d}% off. What is the new price?`,cash(v),[...new Set([cash(was*d/100),cash(v+100),cash(v+50),cash(Math.max(50,v-100)),cash(v+200)])].filter(x=>x!==cash(v)).slice(0,3),shelf(L)]}],
+ [2,r=>{const L=pick(r,1,0,400,10),g=L[0],n=int(r,3,9),m=Math.ceil(g.p*n/100)*100,v=Math.floor(m/g.p);return[`You have ${cash(m).replace('.00','')}. How many can you buy?`,v,[v+1,v+2,v-1],shelf(L)]}],
+ [3,r=>{const g=pick(r,1,0,400,10)[0],n=int(r,2,4)*3,v=g.p*n*2/3;return[`It is 3 for the price of 2. How much do ${n} cost?`,cash(v),[cash(g.p*n),cash(v+g.p),cash(v-g.p)],shelf([g])]}],
+ [3,r=>{const g=pick(r,1,0,400,10)[0],base=int(r,3,9)*10,S=shuffle([2,3,4,5,6,8],r).slice(0,4),D=shuffle([0,4,7,10],r),L=S.map((c,i)=>[`${c} for ${cash(c*(base+D[i]))}`,D[i]]);return['Which pack is the best value for each one?',L.find(x=>!x[1])[0],L.filter(x=>x[1]).map(x=>x[0]),`<svg viewBox="0 0 36 36" role="img" aria-label="${g.n}">${P.em[g.e]}</svg>`]}]];
 const numKind=i=>i<300?i%10:10+i%6;
 const pool={};
 for(const k in W)pool[k]=W[k].split('\n').map((l,i)=>{const[q,...o]=l.slice(1).split('|');return{id:k+':'+i,lv:+l[0],q,right:o[0],wrong:o.slice(1)}});
@@ -46,11 +61,12 @@ pool.pics=things.flatMap(([L,q])=>L.flatMap(([e,n,lv])=>{const r=rng(n),d=()=>ot
  P.rebus.map(([g,lv,em,a])=>({id:'p:r'+a,lv,q:{f:'Which film do these pictures make?',s:'Which saying do these pictures make?',w:'Which word do these pictures make?'}[g],right:a,wrong:others(P.rebus.filter(x=>x[0]===g).map(x=>x[3]),a,3,rng(a)),pic:{row:em}})));
 pool.clips=[...Array(480)].map((_,i)=>({id:'c:'+i,lv:1+(i>>3)%3,clip:i}));
 pool.numbers=[...Array(480)].map((_,i)=>({id:'n:'+i,lv:NUM[numKind(i)][0],num:i}));
+pool.shop=pool.shop.concat([...Array(160)].map((_,i)=>({id:'h:'+i,lv:SHOP[i%8][0],num:i,till:1})));
 const byId={};for(const k in pool)for(const q of pool[k]){q.sub=k;byId[q.id]=q}
 
 /* full question, ready to show: clips and sums are worked out here from their number */
 const resolve=id=>{const q=byId[id];if(!q)return null;
- if(q.num!=null&&!q.q){const r=rng('num'+q.num),[t,a,w,svg]=NUM[numKind(q.num)][1](r);q.q=t;q.right=String(a);q.wrong=w.map(String);if(svg)q.pic={svg}}
+ if(q.num!=null&&!q.q){const[t,a,w,svg]=q.till?SHOP[q.num%8][1](rng('shop'+q.num)):NUM[numKind(q.num)][1](rng('num'+q.num));q.q=t;q.right=String(a);q.wrong=w.map(String);if(svg)q.pic={svg}}
  if(q.clip!=null&&!q.q){const c=window.makeClip(q.clip,q.lv);q.q=c.q;q.right=c.right;q.wrong=c.wrong;q.play=c}
  return q};
 
@@ -59,21 +75,22 @@ const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LENS=[5,10,15,20];
 const pack=(n,len)=>{let s='';for(let i=0;i<len;i++){s=AB[Number(n&31n)]+s;n>>=5n}return s};
 const unpack=s=>{let n=0n;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}return n};
 const tidy=s=>s.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
-const encode=g=>{const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<18n|BigInt(g.len)<<16n|BigInt(g.level)<<14n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash('k'+n)&63),8)};
-/* eight characters; seven-character codes are from before rounds existed and still open in the score history */
-const decode=s=>{s=tidy(s);const old=s.length===7;if(!old&&s.length!==8)return null;let n=unpack(s);if(n===null)return null;const w=old?3n:6n,m=old?7:63,c=Number(n&BigInt(m));n>>=w;if((hash('k'+n)&m)!==c)return null;
- const b=x=>Number(n>>BigInt(x)),g={block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:old?0:b(32)&3,old,code:s};return g.mask&&g.level<3&&g.rounds<3?g:null};
+const encode=g=>{const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<17n|BigInt(g.len)<<15n|BigInt(g.level)<<13n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash('k3'+n)&63),8)};
+/* eight characters. Codes from earlier versions (14 subjects, or seven characters) are still read, but only for the score history */
+const ALL=(1<<SUBJECTS.length)-1;
+const decode=s=>{s=tidy(s);const seven=s.length===7;if(!seven&&s.length!==8)return null;let n=unpack(s);if(n===null)return null;const m=seven?7:63,c=Number(n&BigInt(m));n>>=seven?3n:6n;
+ const now=!seven&&(hash('k3'+n)&63)===c;if(!now&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:false,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};return g.mask&&g.level<3&&g.rounds<3?g:null};
 const count=g=>LENS[g.len]*((g.rounds||0)+1);
 const perms={};
 const perm=(sub,level,deck,need)=>{let L=pool[sub].filter(q=>level===0?q.lv===1:level===2?q.lv>1:true);const more=L.length<need,key=[sub,level,deck,more].join();return perms[key]??=(()=>{if(more)L=L.concat(pool[sub].filter(q=>!L.includes(q)));return shuffle(L.map(q=>q.id),rng(key))})()};
 const list=g=>{const n=count(g),subs=shuffle(SUBJECTS.map(s=>s[0]).filter((_,i)=>g.mask>>i&1),rng('s'+g.deck)),k=subs.length,need=Math.ceil(n/k);
  return[...Array(n)].map((_,i)=>{const x=g.block*n+i,p=perm(subs[x%k],g.level,g.deck,need);return p[(x/k|0)%p.length]})};
 /* choose the block of questions this family has met least */
-const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Math.random()*64|0,n=count(set);
- for(let d=0;d<64&&cost;d++)for(let b=0;b<256&&cost;b++){const g={...set,deck:(d0+d)%64,block:b};const L=list(g);if(new Set(L).size<n)continue;let c=0;for(const id of L)c+=seen[id]||0;if(c<cost){const code=encode(g);if(taken(code))continue;cost=c;best={...g,code}}if(b*n>2500)break}
+const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Math.random()*32|0,n=count(set);
+ for(let d=0;d<32&&cost;d++)for(let b=0;b<256&&cost;b++){const g={...set,deck:(d0+d)%32,block:b};const L=list(g);if(new Set(L).size<n)continue;let c=0;for(const id of L)c+=seen[id]||0;if(c<cost){const code=encode(g);if(taken(code))continue;cost=c;best={...g,code}}if(b*n>2500)break}
  return best};
 /* short result codes for phones that are not connected */
 const resultCode=(code,score,right)=>pack(BigInt(Math.min(16383,Math.round(score/10)))<<16n|BigInt(right)<<10n|BigInt(hash(code+score+'/'+right)&1023),6);
 const readResult=(s,codes)=>{s=tidy(s);if(s.length!==6)return null;const n=unpack(s);if(n===null)return null;const score=Number(n>>16n)*10,right=Number(n>>10n&63n),c=Number(n&1023n);const code=codes.find(k=>(hash(k+score+'/'+right)&1023)===c);return code?{code,score,right}:null};
-window.BANK={SUBJECTS,LENS,count,pool,resolve,encode,decode,list,choose,resultCode,readResult,tidy,rng,shuffle,int,hash,total:Object.values(pool).reduce((a,b)=>a+b.length,0)};
+window.BANK={SUBJECTS,ALL,LENS,count,pool,resolve,encode,decode,list,choose,resultCode,readResult,tidy,rng,shuffle,int,hash,total:Object.values(pool).reduce((a,b)=>a+b.length,0)};
 }

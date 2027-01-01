@@ -857,5 +857,81 @@ xmas:`1What colour is Rudolph's nose?|Red|Blue|Black|Green
 3Which composer wrote the tune now used for Hark! The Herald Angels Sing?|Felix Mendelssohn|Johannes Brahms|George Frideric Handel|Franz Schubert
 3In the Netherlands, who brings children presents in early December?|Sinterklaas|La Befana|Krampus|Olentzero
 3In Italy, which kind witch brings gifts at Epiphany?|La Befana|Baba Yaga|Strega Nona|Lucia
-3Which country's KFC restaurants are famously busy at Christmas?|Japan|Brazil|Sweden|India`
+3Which country's KFC restaurants are famously busy at Christmas?|Japan|Brazil|Sweden|India`,
+shop:`1What do you push round a supermarket to hold your shopping?|Trolley|Pram|Wheelbarrow|Sledge
+1Where do you pay in a shop?|The till|The window|The shelf|The car park
+1What do we call the paper that shows what you bought?|Receipt|Ticket|Menu|Map
+1Which shop sells meat?|Butcher's|Baker's|Florist's|Jeweller's
+1Which shop sells bread and cakes?|Baker's|Butcher's|Optician's|Chemist's
+1Which shop sells flowers?|Florist's|Fishmonger's|Baker's|Newsagent's
+1Which shop sells rings and necklaces?|Jeweller's|Greengrocer's|Butcher's|Hardware shop
+1Which shop sells fruit and vegetables?|Greengrocer's|Jeweller's|Bookshop|Shoe shop
+1Where would you go to buy new glasses?|Optician's|Florist's|Baker's|Fishmonger's
+1How many pence are in a pound?|100|10|50|1,000
+1What does a SALE sign in a shop window mean?|Prices are lower|The shop is shut|Prices are higher|Everything is free
+1What are the black and white stripes scanned at the till called?|A barcode|A zebra code|A price line|A passcode
+1Which of these is a Bank of England note?|£20|£15|£25|£40
+1What does a shoe shop measure?|Your feet|Your hands|Your head|Your arms
+1What do you call a list of things to buy?|A shopping list|A wish tree|A register|A menu
+1Which machine gives you cash from your bank account?|Cash machine|Washing machine|Vending machine|Ticket machine
+1Where should you put frozen peas when you get home?|The freezer|The oven|The cupboard|The washing basket
+1What do you try clothes on in?|A changing room|A waiting room|A stock room|A cloakroom
+1Which shop would you visit to buy a hammer and nails?|Hardware shop|Sweet shop|Bookshop|Florist's
+1Which coin is worth the most?|£2|£1|50p|20p
+1What do we call a strong bag you use again and again?|Bag for life|Bin bag|Tea bag|Sleeping bag
+1What do you call a place with many shops under one roof?|Shopping centre|Train station|Sports centre|Library
+2What does window shopping mean?|Looking without buying|Buying new windows|Shopping online|Paying by card
+2What does BOGOF stand for on a special offer?|Buy one get one free|Best of goods on Friday|Big offer goes on forever|Bring one, give one for fun
+2In which part of London is Harrods?|Knightsbridge|Camden|Greenwich|Shoreditch
+2On which London street is the famous Selfridges store?|Oxford Street|Baker Street|Downing Street|Fleet Street
+2On which London street is the famous Hamleys toy shop?|Regent Street|Oxford Street|Bond Street|Carnaby Street
+2Which Paris avenue is famous for its shops and the Arc de Triomphe?|Champs-Élysées|Rue de Rivoli|Boulevard Haussmann|Rue Montorgueil
+2In which city is the shopping street Fifth Avenue?|New York|Los Angeles|Chicago|Toronto
+2In which city is the Grand Bazaar?|Istanbul|Cairo|Athens|Dubai
+2Which currency would you use to shop in Japan?|Yen|Yuan|Won|Baht
+2Which currency would you use to shop in India?|Rupee|Rial|Ringgit|Rand
+2Which currency would you use to shop in Switzerland?|Swiss franc|Euro|Krone|Pound
+2Which currency would you use to shop in Poland?|Złoty|Koruna|Forint|Lev
+2Which currency would you use to shop in Turkey?|Lira|Dinar|Drachma|Dirham
+2Which currency would you use to shop in Mexico?|Peso|Real|Dollar|Sol
+2Which currency would you use to shop in South Africa?|Rand|Naira|Shilling|Pula
+2Which country does IKEA come from?|Sweden|Denmark|Norway|Finland
+2Which country does Lego come from?|Denmark|Sweden|Germany|Netherlands
+2Which country do the supermarkets Aldi and Lidl come from?|Germany|Austria|Netherlands|Switzerland
+2Which country does the clothes shop Zara come from?|Spain|Italy|France|Portugal
+2Which country does the clothes shop Uniqlo come from?|Japan|South Korea|China|Singapore
+2What did Amazon sell when it first opened in 1995?|Books|Shoes|Toys|Food
+2Who founded Amazon?|Jeff Bezos|Bill Gates|Elon Musk|Steve Jobs
+2What is the big sale day after American Thanksgiving called?|Black Friday|Boxing Day|Super Saturday|Blue Monday
+2What is the online sale day after the Black Friday weekend called?|Cyber Monday|Web Wednesday|Silver Sunday|Tech Tuesday
+2Which is the most expensive street on a London Monopoly board?|Mayfair|Park Lane|Bond Street|Piccadilly
+2Who is pictured on the plastic £10 note first issued in 2017?|Jane Austen|Florence Nightingale|Elizabeth Fry|Charles Dickens
+2Who is pictured on the plastic £5 note first issued in 2016?|Winston Churchill|Isaac Newton|William Shakespeare|Alan Turing
+2How many sides does the £1 coin issued from 2017 have?|12|10|8|7
+2How many sides does a 50p coin have?|Seven|Eight|Six|Twelve
+2What does the PIN for a bank card stand for?|Personal identification number|Private internet number|Payment in numbers|Public information note
+2What does VAT stand for?|Value added tax|Very average total|Vendor account ticket|Valued at till
+2What is the Nike logo called?|The swoosh|The tick-tock|The dash|The wing
+2Which animal is on the Lacoste logo?|Crocodile|Puma|Horse|Kangaroo
+2How many stripes is Adidas famous for?|Three|Two|Four|Five
+2What colour is a Tiffany jewellery box?|Blue|Red|Purple|Gold
+2What kind of shop is Waterstones?|Bookshop|Shoe shop|Supermarket|Garden centre
+2What kind of shop sells newspapers, sweets and magazines?|Newsagent's|Milliner's|Ironmonger's|Haberdasher's
+3Who founded Tesco?|Jack Cohen|John Sainsbury|Michael Marks|William Morrison
+3In which city did Marks & Spencer begin, on a market stall?|Leeds|London|Glasgow|Bristol
+3In which city did Primark open its first shop, as Penneys?|Dublin|Belfast|Manchester|Liverpool
+3What was the first product scanned with a supermarket barcode, in 1974?|Chewing gum|Baked beans|Milk|Soap powder
+3What does QR stand for in QR code?|Quick Response|Quality Record|Query Reader|Quiet Radar
+3What does a milliner sell?|Hats|Flour|Gloves|Candles
+3What does a haberdasher sell?|Buttons, ribbons and thread|Meat pies|Horse saddles|Clocks
+3Which goods is London's Billingsgate Market famous for?|Fish|Meat|Flowers|Antiques
+3What was Covent Garden's main market famous for selling until 1974?|Fruit, vegetables and flowers|Fish|Cattle|Books
+3Which brand makes the Birkin bag?|Hermès|Gucci|Prada|Chanel
+3Denim is said to be named after which French city?|Nîmes|Nice|Nantes|Lyon
+3What colour are the soles of Christian Louboutin shoes?|Red|Gold|Blue|Green
+3Which currency would you use to shop in Thailand?|Baht|Dong|Kip|Ringgit
+3Which currency would you use to shop in Hungary?|Forint|Euro|Złoty|Leu
+3In which city is the department store Galeries Lafayette's famous glass dome?|Paris|Brussels|Milan|Geneva
+3In which city is the department store KaDeWe?|Berlin|Vienna|Zurich|Munich
+3In which city is the giant store Macy's on Herald Square?|New York|Boston|San Francisco|Philadelphia`
 };

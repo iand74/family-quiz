@@ -1,6 +1,6 @@
 # Family quiz night
 
-A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 2,702 questions in 14 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
+A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 2,938 questions in 15 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
 
 ## Put it online (once)
 
