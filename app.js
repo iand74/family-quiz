@@ -21,41 +21,11 @@ const mon=(i,mood='',x)=>{i=(+i||0)%12;const[c,d]=MC[i],b=BODY[i%4],eyes=[2,1,3]
 const hero=()=>{const pod=(x,y,w,m,c)=>`<ellipse cx="${x}" cy="258" rx="${w*.72}" ry="8" fill="#22123f" opacity=".22"/>${mon(m,'yay',`x="${x-52}" y="${y-98}" width="104" height="114"`)}<path d="M${x-w/2} ${y}h${w}l-6 ${256-y}h${-w+12}z" fill="${c}"/><path d="M${x+w/2-14} ${y}h14l-6 ${256-y}h-12z" fill="#22123f" opacity=".22"/><rect x="${x-w/2-5}" y="${y-7}" width="${w+10}" height="13" rx="6" fill="#fff"/><ellipse cx="${x}" cy="${y-9}" rx="15" ry="7" fill="#d91f5a"/><text x="${x-2}" y="${y+46}" text-anchor="middle" font-family="Lilita One,Arial Black" font-size="36" fill="#fff">?</text>`;
  return`<svg class="stage" viewBox="0 0 400 262" role="img" aria-label="Three cartoon monsters behind quiz podiums"><path fill="#ffc81e" d="M0 0h400v262H0z"/>${[...Array(9)].map((_,i)=>{const a=(i*22.5-90)*Math.PI/180,b=a+.2;return`<path fill="#ffd95c" d="M200 262L${200+420*Math.sin(a)} ${262-420*Math.cos(a)} ${200+420*Math.sin(b)} ${262-420*Math.cos(b)}z"/>`}).join('')}<path d="M-6 20q206 64 412 0" fill="none" stroke="#22123f" stroke-width="4"/>${[...Array(13)].map((_,i)=>{const t=(i+.5)/13,y=20*(1-t)**2+168*t*(1-t)+20*t*t;return`<circle class="lamp" cx="${-6+412*t}" cy="${y+8}" r="7" fill="#fff" stroke="#22123f" stroke-width="3"/>`}).join('')}<path fill="#f0a800" d="M0 236h400v26H0z"/>${pod(76,176,86,0,'#2257e7')}${pod(324,176,86,2,'#0b7a4b')}${pod(200,154,98,1,'#22123f')}</svg>`};
 
-/* ---- sound ---- */
-/* iPhones: sound must be woken inside a tap, falls asleep after calls or a locked screen, and is silenced by the ring switch
-   unless the page counts as media playback. audioSession does that on newer iPhones; a silent looping track does it on older ones. */
-let ac,hush,mute=ls('fq.mute')||false;
-const quietTrack=()=>{const n=4410,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),t=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));t(0,'RIFF');v.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8820,true);v.setUint32(28,17640,true);v.setUint16(32,2,true);v.setUint16(34,16,true);t(36,'data');v.setUint32(40,n*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
-const isApple=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-/* An iPhone can leave the sound "running" but silent (after a lock, a call, or another app). So on a tap we start a fresh one whenever
-   the page was hidden, the sound is not running, its clock has stopped, or a game is about to begin. */
-let stale=true,born=0,seenAt=0,seenClock=0;
-const fresh=()=>{const old=ac;try{const s=navigator.audioSession;if(s){if(old)s.type='auto';s.type='playback'}}catch{}
- ac=new(window.AudioContext||window.webkitAudioContext)();born=performance.now();seenAt=0;stale=false;
- const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);ac.resume?.()?.catch?.(()=>{});try{if(old&&old.state!=='closed')old.close()?.catch?.(()=>{})}catch{}};
-const wake=ev=>{if(mute)return;try{const now=performance.now(),young=now-born<1000,starting=ev?.type==='click'&&ev.target.closest?.('[data-do=create],[data-do=start],[data-do=solo],[data-do=again],[data-do=enter],[data-do=resume],#jf button,#pf .go');
-  const stuck=ac&&seenAt&&now-seenAt>500&&ac.currentTime-seenClock<(now-seenAt)/4000;
-  if(!ac||(!young&&(stale||stuck||starting||ac.state!=='running')))fresh();else if(ac.state!=='running')ac.resume?.()?.catch?.(()=>{});
-  seenAt=now;seenClock=ac.currentTime}catch{}
- if(isApple&&!navigator.audioSession){try{if(!hush){hush=new Audio(quietTrack());hush.loop=true;hush.setAttribute('playsinline','')}if(hush.paused)hush.play()?.catch?.(()=>{})}catch{}}};
-for(const k of['touchend','click','keydown'])document.addEventListener(k,wake,{capture:true,passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stale=true;hush?.pause()}else if(ac&&!mute)ac.resume?.()?.catch?.(()=>{})});
-addEventListener('pageshow',ev=>{if(ev.persisted)stale=true});
-const beep=(f,t,d,type,v)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t+.01;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)};
-const note=(f,t=0,d=.13,type='triangle',v=.3)=>{if(mute||!ac)return;try{if(ac.state==='running')beep(f,t,d,type,v);else ac.resume().then(()=>beep(f,t,d,type,v)).catch(()=>{})}catch{}};
-const slide=(f1,f2,t,d,v=.25)=>{if(mute||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d+.05);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.06)}catch{}};
-const splosh=t=>{if(mute||!ac)return;try{const n=ac.sampleRate*.7|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),at=ac.currentTime+t;s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(2600,at);f.frequency.exponentialRampToValueAtTime(260,at+.6);g.gain.value=.7;s.connect(f).connect(g).connect(ac.destination);s.start(at)}catch{}};
-/* creepy music for the last ledge: a wobbling low drone, a heartbeat and a slow, slightly wrong music box, made up as it goes along */
-let eerie=null,bar=0;
-const gloomy=()=>{const A=ac,t=A.currentTime+.05,out=A.createGain(),L=4;out.gain.setValueAtTime(.9,t);out.connect(A.destination);eerie={A,out,until:performance.now()+L*1000-120};
- const tone=(f,at,d,type,v,slip=0,cut)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t+at);if(slip)o.frequency.linearRampToValueAtTime(f*slip,t+at+d);g.gain.setValueAtTime(.0001,t+at);g.gain.linearRampToValueAtTime(v,t+at+Math.min(.5,d*.2));g.gain.linearRampToValueAtTime(.0001,t+at+d);let n=o;if(cut){const q=A.createBiquadFilter();q.type='lowpass';q.frequency.value=cut;o.connect(q);n=q}n.connect(g).connect(out);o.start(t+at);o.stop(t+at+d+.02)};
- const low=[110,110,103.8,116.5][bar%4];tone(low,0,L+.3,'sawtooth',.1,1.01,520);tone(low*1.007,0,L+.3,'sawtooth',.1,.99,520);tone(low*Math.SQRT2,.4,L-.3,'triangle',.07,1.02);
- for(let b=0;b<4;b++){tone(92,b,.16,'triangle',.4,.6);tone(80,b+.24,.18,'triangle',.28,.6)}
- const box=[880,932.3,1046.5,1244.5,1318.5,830.6];for(let i=0;i<4;i++)if(i===0||Math.random()<.75){const f=box[Math.random()*box.length|0],at=i+(Math.random()<.3?.5:0);tone(f,at,1.1,'sine',.1,.985);tone(f*2.01,at,.5,'sine',.03)}
- if(bar%2)tone(620,2.2,1.7,'sine',.05,1.5);bar++};
-const hushed=()=>{if(!eerie)return;try{const g=eerie.out.gain,n=eerie.A.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(.9,n);g.linearRampToValueAtTime(.0001,n+.15);const o=eerie.out;setTimeout(()=>o.disconnect(),250)}catch{}eerie=null};
-setInterval(()=>{const want=!mute&&!document.hidden&&ac?.state==='running'&&run?.tip&&(screen==='play'||screen==='hold');if(!want){if(eerie)hushed();return}if(eerie&&eerie.A!==ac)eerie=null;if(!eerie||performance.now()>eerie.until)try{gloomy()}catch{}},60);
-const sfx={yes(){note(660);note(880,.1);note(1175,.2,.25)},no(){note(220,0,.2,'sawtooth',.14);note(165,.16,.3,'sawtooth',.14)},tick(){note(520,0,.06)},go(){note(990,0,.35)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.13,.22))},tap(){note(400,0,.05)}};
+/* ---- sound: see sound.js ---- */
+const sfx=Object.fromEntries(['yes','no','tick','go','win','tap','up','first','splash'].map(k=>[k,()=>SOUND.play(k)]));
+let heard='',tries=0,soundFrom='home',creepTest=false;
+setInterval(()=>{if(screen==='sound')live()},600);
+setInterval(()=>SOUND.creep((!!run?.tip&&(screen==='play'||screen==='hold'))||(creepTest&&screen==='sound')),80);
 const confetti=n=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}%;background:${['#d91f5a','#2257e7','#0b7a4b','#fff','#22123f'][i%5]};--dx:${Math.random()*160-80}px;animation-delay:${Math.random()*.7}s`;document.body.append(b);setTimeout(()=>b.remove(),3800)}};
 let tt;const toast=s=>{const t=document.getElementById('toast');t.textContent=s;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',3800)};
 
@@ -77,7 +47,7 @@ const connected=()=>N.mode==='db'?N.canWrite:N.mode==='phones'?(N.hosting===code
 const saveRun=()=>ls('fq.run',run&&!run.over&&run.i<run.ids.length?{code,w:run.w||0,i:run.i,score:run.score,right:run.right,streak:run.streak,best:run.best,solo:run.solo,from:run.from,fromRight:run.fromRight,pid:me.id}:null);
 const stop=()=>{cancelAnimationFrame(loop);clearInterval(cd)};
 const show=(name,html)=>{stop();screen=name;app.innerHTML=html;scrollTo(0,0);live()};
-const top=(left='')=>`<div class="row top">${left||'<span></span>'}<div class="row"><button class="ico" id="mute" data-do="mute" aria-label="${mute?'Turn sound on':'Turn sound off'}">${ico(mute?'mute':'sound')}</button>${me?`<button class="me" id="who" data-do="profile" aria-label="Change player: ${e(me.name)}">${mon(me.av)}${e(me.name)}</button>`:''}</div></div>`;
+const top=(left='')=>`<div class="row top">${left||'<span></span>'}<div class="row"><button class="ico" id="mute" data-do="sound" aria-label="Sound settings, sound is ${SOUND.mute?'off':'on'}">${ico(SOUND.mute?'mute':'sound')}</button>${me?`<button class="me" id="who" data-do="profile" aria-label="Change player: ${e(me.name)}">${mon(me.av)}${e(me.name)}</button>`:''}</div></div>`;
 const back=(to='home')=>`<button class="ico" id="back" data-do="${to}" aria-label="Back">${ico('back')}</button>`;
 
 /* ---- live parts ---- */
@@ -92,7 +62,7 @@ const boardHTML=max=>{const L=table();if(!L.length)return`<p class="small">${per
 const openGames=()=>{const L=games().filter(g=>!B.decode(g.code).old&&Date.now()-(g.created||0)<108e5&&!(mine[g.code]?.pid===me?.id&&mine[g.code]?.done)).slice(0,3);return L.length?`<div class="card"><h3>Games to join</h3>${L.map(g=>`<button class="alt row" data-do="enter" data-code="${e(g.code)}">${mon(g.av,'','width="34" height="38"')}<span class="fill" style="text-align:left">${e(g.by)}'s game, ${sizeOf(B.decode(g.code))}</span><span>Join</span></button>`).join('')}</div>`:''};
 const crewHTML=()=>{const L=rowsOf(code);return L.length?L.map(s=>{const w=who(s);return`<div>${mon(w.av)}${e(w.name)}</div>`}).join(''):'<p class="small">Waiting for players…</p>'};
 const offline=()=>N.mode==='starting'?'':connected()?'':N.mode==='phones'?'Not linked to the host phone yet. You can play now, and your score will catch up when the link is back.':'This phone can play but cannot save to the shared scoreboard. You will get a short score code at the end to give to the host.';
-const LIVE={open:openGames,board5:()=>boardHTML(5),board:()=>boardHTML(50),crew:crewHTML,race:()=>raceHTML(code),podium:()=>podium(code),race5:()=>raceHTML(code,5),
+const LIVE={snd:()=>e(SOUND.info()),open:openGames,board5:()=>boardHTML(5),board:()=>boardHTML(50),crew:crewHTML,race:()=>raceHTML(code),podium:()=>podium(code),race5:()=>raceHTML(code,5),
  link:()=>{const t=offline()||N.note;const w=N.relays?.(),d=w?`<p class="small" style="text-align:center">Connection: ${N.hosting?'game open':'joining'}, ${w[0]} of ${w[1]} relays ready</p>`:'';return(t?`<p class="note">${e(t)}</p>`:N.mode==='phones'?`<p style="text-align:center">${N.online} other ${N.online===1?'phone':'phones'} linked</p>`:'')+d},
  left:()=>{const L=rowsOf(code).filter(s=>!s.done&&s.pid!==me.id);return L.length?`<p class="small">Still playing: ${L.map(s=>e(who(s).name)).join(', ')}</p>`:''},
  rematch:()=>{const g=games()[0];return g&&g.code!==code&&(g.created||0)>(N.games[code]?.created||0)&&!mine[g.code]?.done&&g.pid!==me.id?`<button class="go" style="width:100%" data-do="enter" data-code="${e(g.code)}">Join ${e(g.by)}'s next game</button>`:''},
@@ -114,9 +84,8 @@ const lives=()=>B.livesOf(B.decode(code)),lastStep=()=>lives()-1;
 const perch=()=>{GLOOP.LAST=lastStep();const L=rowsOf(code).filter(s=>+s.n>0||s.pid===me.id||!run||run.i<2);return L.sort((a,b)=>(b.pid===me.id)-(a.pid===me.id)||(+!!a.out)-(+!!b.out)).slice(0,8).sort((a,b)=>a.pid<b.pid?-1:1).map(s=>({id:s.pid,...who(s),w:+s.w||0,out:+s.out||0}))};
 const settle=()=>{const old=run.base||{},B2={};for(const s of rowsOf(code))if(s.pid===me.id||!run.solo){const o=old[s.pid];B2[s.pid]=s.pid===me.id?{w:run.w,out:run.out||0}:o&&(+s.n||0)<run.i?o:{w:+s.w||0,out:+s.out||0}}run.base=B2};
 const stand=T=>perch().map(p=>({...p,...(T[p.id]||{})}));
-const splashSound=n=>{slide(900,160,.1,.75);for(let i=0;i<Math.min(3,n);i++)splosh(.85+i*.12);[1.25,1.5,1.8].forEach((t,i)=>slide(140+i*40,260+i*50,t,.12,.2))};
 const spray=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<46;i++){const b=document.createElement('i'),z=14+Math.random()*46;b.className='goo-bit';b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;background:${i%3?'#8ae234':'#5cb81a'};--gx:${Math.random()*200-100}px;--gy:${-(25+Math.random()*75)}vh;animation-delay:${.85+Math.random()*.25}s`;document.body.append(b);setTimeout(()=>b.remove(),3000)}};
-const climb=el=>{const fell=GLOOP.update(el,perch(),mon);if(fell.length){splashSound(fell.length);if(fell.includes(me?.id))spray()}return fell};
+const climb=el=>{const fell=GLOOP.update(el,perch(),mon);if(fell.length){sfx.splash();if(fell.includes(me?.id))spray()}return fell};
 /* everyone has answered: the first right answer stays still, everybody else goes up, and the last ledge drops its player */
 const verdict=()=>{const rows=rowsOf(code),told=rows.find(s=>s.pid!==me.id&&+s.fi===run.i&&typeof s.f==='string');if(!run.solo&&told)return told.f;
  if(!run.solo&&rows.some(s=>s.pid!==me.id&&(+s.n||0)>run.i))return'';const right=rows.filter(s=>(s.pid===me.id||!run.solo)&&(+s.n||0)===run.i&&s.ok&&+s.ms>=0);return right.sort((a,b)=>a.ms-b.ms||(a.pid<b.pid?-1:1))[0]?.pid||''};
@@ -124,7 +93,7 @@ const reveal=()=>{const el=document.getElementById('tower');if(!el||run.told===r
  for(const pid in run.base){const o=run.base[pid];if(o.out){T[pid]=o;continue}const w=o.w+(pid===first?0:1);T[pid]={w:Math.min(w,L),out:w>=L?run.i:0}}
  const mineNow=T[me.id],others=Object.keys(T).filter(p=>p!==me.id),rows=rowsOf(code),here=others.filter(p=>!T[p].out&&rows.some(s=>s.pid===p&&(+s.n||0)>=run.i));
  run.w=mineNow.w;run.out=mineNow.out;run.fi=run.i;run.f=first;run.now.up=first!==me.id;if(run.out||run.i>=run.ids.length||(together()&&others.length&&!here.length))run.over=true;run.base=T;push();saveRun();
- run.tip=!run.over&&run.w>=lastStep();const fell=GLOOP.update(el,stand(T),mon);if(fell.length){splashSound(fell.length);if(fell.includes(me.id))spray()}else if(run.now.up)slide(220,420,.1,.5,.2);else note(1175,.1,.3);
+ run.tip=!run.over&&run.w>=lastStep();const fell=GLOOP.update(el,stand(T),mon);if(fell.length){sfx.splash();if(fell.includes(me.id))spray()}else if(run.now.up)sfx.up();else sfx.first();
  const fr=rows.find(s=>s.pid===first),nm=fr&&who(fr).name,secs=fr?(fr.ms/1000).toFixed(1)+' seconds':'',alone=run.solo||!others.length;
  const say=document.getElementById('gsay');if(say)say.textContent=(alone?(first?'You stay where you are.':'Your ledge goes up a step.'):first===me.id?`You were first, in ${secs}. You stay still and everyone else goes up!`:first&&nm?`${nm} was first, in ${secs}. Everyone else goes up!`:'Nobody was right in time, so everyone goes up!')+(run.out?' SPLASH! You are in the gloop.':run.over?' You are the last one standing!':run.tip?' You are on the last ledge!':'')};
 /* a phone that missed some questions (locked, or refreshed) goes up a step for each one and joins the others where they are */
@@ -152,7 +121,7 @@ home(){code=null;run=null;const old=ls('fq.run'),ok=old&&old.pid===me.id&&B.deco
  ${ok?`<button class="alt" data-do="resume">Carry on with question ${old.i+1}</button>`:''}
  <button class="go" data-do="setup">Start a new game</button>
  <form class="row" id="jf"><label class="sr" for="jc">Game code</label><input class="fill" id="jc" placeholder="Game code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="alt" style="min-height:54px">Join</button></form>
- <div data-live="open"></div><div class="card"><div class="row top"><h3>Family leaderboard</h3><button class="link" data-do="board">See all</button></div><div data-live="board5"></div></div>
+ <div data-live="open"></div><button class="link" data-do="sound">No sound? Test it here</button><div class="card"><div class="row top"><h3>Family leaderboard</h3><button class="link" data-do="board">See all</button></div><div data-live="board5"></div></div>
  <p class="small" style="color:var(--ink)">${fmt(B.total)} questions in ${B.SUBJECTS.length} subjects. Picture art by Twemoji (CC BY 4.0), flags by flag-icons, map outlines from Natural Earth.</p>`);
  document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const g=B.decode(document.getElementById('jc').value);if(!g||g.old)return toast('That code is not right. Check its eight letters and numbers. If it still fails, refresh this page on both phones.');enter(g.code)}},
 setup(){const n=B.SUBJECTS.filter((_,i)=>setup.mask>>i&1).length;
@@ -165,6 +134,11 @@ lobby(){const g=B.decode(code);const url=N.mode==='phones'&&/^https?:/.test(loca
  show('lobby',`${top(back())}<div class="card"><p style="text-align:center">Game code</p><p class="code">${code}</p><p class="small" style="text-align:center">${sizeOf(g)}, ${['easy','mixed','tricky'][g.level]}.<br><strong>Subjects: ${names(g.mask)}</strong><br>${url?'Scan, or open the link, to join.':'Others open this same page and type the code, or tap your game on their front screen.'}</p>${url?`<img class="qr" id="qr" alt="QR code for the join link" hidden><button data-do="share" data-url="${e(url)}" style="background:var(--soft)">Share the link</button>`:''}</div>
  <div data-live="link"></div><div class="card"><h3>Players ready</h3><div class="crew" data-live="crew"></div></div><button class="go" id="startbtn" data-do="start">Start for everyone</button><button class="link" data-do="solo">Start on this phone only</button>`);
  if(url){const s=document.createElement('script');s.src='lib/qrcode.js';s.onload=()=>{const q=window.qrcode(0,'M');q.addData(url);q.make();const i=document.getElementById('qr');if(i){i.src=q.createDataURL(6,8);i.hidden=false}};document.head.append(s)}},
+sound(){const q=(a,b)=>`<div class="row"><button class="fill alt" data-do="heardyes">${a}</button><button class="fill" data-do="heardno" style="background:var(--soft)">${b}</button></div>`;
+ show('sound',`<div class="row top">${back('soundback')}<span></span></div><h1>Sound check</h1><div class="card"><div class="row top"><h3>Sound is ${SOUND.mute?'off':'on'}</h3><button data-do="soundon" style="background:var(--soft)">Turn ${SOUND.mute?'on':'off'}</button></div>
+ <button class="go" id="testbtn" data-do="test">Play a test sound</button>
+ ${heard==='ask'?'<p role="status">Did you hear a little tune?</p>'+q('Yes','No'):heard==='again'?'<p role="status">Trying another way… did you hear it that time?</p>'+q('Yes','No'):heard==='yes'?'<p role="status"><strong>Sorted.</strong> This phone will remember.</p>':heard==='stuck'?`<p role="status"><strong>Still nothing? Check these, then play the test again:</strong></p><ol style="margin:0;padding-left:22px"><li>Press the volume up button on the side while the tune plays.</li><li>Turn off silent mode (the switch or button on the side).</li><li>See if the phone is connected to headphones, a speaker or a car.</li><li>Close the browser fully and open the game again.</li></ol>`+q('I hear it now','Try the other way'):''}</div>
+ <button data-do="creepy">${creepTest?'Stop the creepy music':'Play the creepy music'}</button><p class="small" style="color:var(--ink)" data-live="snd"></p>`)},
 board(){show('board',`${top(back())}<h1>Family leaderboard</h1><div class="seg">${[['week','This week'],['all','All time']].map(([k,t])=>`<button data-do="period" data-i="${k}" aria-pressed="${period===k}" style="background:#fff">${t}</button>`).join('')}</div><div class="card" data-live="board"></div>
  <form class="card" id="cf"><h3>Add a score code</h3><p class="small">For a phone that played without being linked.</p><label for="cn">Player's name</label><input id="cn" maxlength="14" autocomplete="off"><label for="cc">Score code</label><input id="cc" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="alt">Add score</button></form>
  <details class="card"><summary>Manage players</summary><div data-live="people" style="display:grid;gap:8px;margin-top:12px"></div></details>`);
@@ -223,7 +197,13 @@ const answer=i=>{const n=run.now;if(!n||n.done||(i>=0&&!n.t0))return;n.done=true
  const last=run.over||run.i>=run.ids.length,wait=together()&&(gl||!last);const a=document.getElementById('after');a.innerHTML=`<div class="card"><div class="say">${mon(me.av,ok?'yay':'sad')}<div class="fill"><h3>${ok?['Yes!','Spot on!','You got it!','Nice one!'][run.i%4]+' +'+pts:i<0?'Out of time!':'Not this time'}</h3>${ok||n.q.kind==='flags'?'':`<p>It was ${e(n.q.right)}.</p>`}</div></div>${gl?'<div id="tower"></div><p id="gsay" role="status" style="text-align:center"></p>':''}${wait?'<div id="gate" style="display:grid;gap:8px"></div>':`<button class="go" id="next" data-do="next">${last?'See the results':roundOver()?'See the round scores':'Next question'}</button>`}${gl?'':'<div data-live="race5"></div>'}</div>`;if(gl)GLOOP.draw(document.getElementById('tower'),n.held,mon);live();if(gl&&!wait)setTimeout(()=>{if(run?.now===n){reveal();const b=document.getElementById('next');if(b&&run.over)b.textContent='See the result'}},450);if(document.getElementById('gate'))cd=setInterval(gate,40);a.scrollIntoView({block:'end',behavior:'smooth'});document.getElementById('next')?.focus({preventScroll:true})};
 
 const act={
- mute(b){mute=!mute;ls('fq.mute',mute);if(mute)hush?.pause();else{try{fresh()}catch{}wake();sfx.yes()}toast(mute?'Sound off':'Sound on. If you hear nothing, turn the volume up.');b.innerHTML=ico(mute?'mute':'sound');b.setAttribute('aria-label',mute?'Turn sound on':'Turn sound off')},
+ sound(){if(screen!=='sound'){soundFrom=['lobby','board','setup','finish'].includes(screen)?screen:'home';heard=''}S.sound()},
+ soundon(){SOUND.mute=!SOUND.mute;heard='';if(!SOUND.mute)SOUND.play('yes');S.sound()},
+ test(){SOUND.mute=false;SOUND.play('win');heard='ask';S.sound()},
+ heardyes(){heard='yes';S.sound()},
+ heardno(){tries++;SOUND.way=SOUND.way==='clip'?'live':'clip';setTimeout(()=>SOUND.play('win'),350);heard=tries>1?'stuck':'again';S.sound()},
+ creepy(){SOUND.mute=false;creepTest=!creepTest;S.sound()},
+ soundback(){creepTest=false;tries=0;S[soundFrom]()},
  home(){form=null;S.home()},profile(){form=null;S.profile()},setup:()=>S.setup(),board:()=>S.board(),finish:()=>S.finish(),review:()=>S.review(),
  av(b){form.av=+b.dataset.i;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)},
  junior(){form.name=document.getElementById('name').value;form.junior=!form.junior;S.profile()},
@@ -244,7 +224,7 @@ const act={
  remove(b){const i=b.dataset.id;if(armed!==i){armed=i;live();setTimeout(()=>{armed='';live()},3500);return}armed='';for(const k in N.scores)if(N.scores[k].pid===i)N.del('scores',k);N.del('players',i);for(const c in mine)if(mine[c].pid===i)delete mine[c];ls('fq.mine',mine);if(me.id===i){me=null;ls('fq.me',null);form=null;S.profile()}},
  async share(b){const url=b.dataset.url;try{if(navigator.share)await navigator.share({title:'Family quiz night',text:'Join my quiz: '+code,url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch{}}
 };
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-do]');if(!b||b.disabled)return;const k=b.dataset.do;if(k!=='pick'&&k!=='mute')sfx.tap();act[k](b)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-do]');if(!b||b.disabled)return;const k=b.dataset.do;if(!['pick','sound','soundon','test','heardyes','heardno','creepy'].includes(k))sfx.tap();act[k](b)});
 document.addEventListener('keydown',ev=>{if(screen==='play'&&!run.now.done&&/^[1-4a-d]$/i.test(ev.key)){const i='1234'.indexOf(ev.key)>=0?ev.key-1:'abcd'.indexOf(ev.key.toLowerCase());if(i<run.now.opts.length)answer(i)}});
 addEventListener('hashchange',()=>{const c=hashCode();if(c&&me&&screen!=='play')enter(c)});
 N.on(()=>{const c=app.querySelector('[data-live=chips]');if(c)c.hidden=!c.innerHTML});

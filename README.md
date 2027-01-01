@@ -23,6 +23,7 @@ Every phone keeps a copy of the scores, and the copies merge whenever phones pla
 - `pics.js`: picture art, flags, map outlines and picture puzzles.
 - `clips.js`: the animated clips. `bank.js`: subjects, sums and game codes.
 - `gloop.js`: the picture for the gloop game.
+- `sound.js`: every sound, the creepy music and the two ways of playing them.
 - `net.js`: sharing scores, phone to phone (WebRTC). The free public PeerJS server introduces the phones. When a network blocks direct links, scores also travel through free public MQTT relays (Eclipse, EMQX and HiveMQ), encrypted with a key made from the game code.
 - `app.js`, `index.html`: screens and play.
 
