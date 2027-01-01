@@ -53,15 +53,15 @@ const numKind=i=>i<300?i%10:10+i%6;
 const pool={};
 for(const k in W)pool[k]=W[k].split('\n').map((l,i)=>{const[q,...o]=l.slice(1).split('|');return{id:k+':'+i,lv:+l[0],q,right:o[0],wrong:o.slice(1)}});
 pool.world=P.countries.flatMap(([cc,n,cap,lv,rg])=>{const sim=P.countries.filter(c=>c[4]===rg&&Math.abs(c[3]-lv)<2&&c[0]!==cc),r=rng(cc),three=k=>shuffle(sim,r).slice(0,3).map(c=>c[k]);
- const L=[{id:'w:f'+cc,lv,q:'Which country has this flag?',right:n,wrong:three(1),pic:{flag:cc}},{id:'w:g'+cc,lv,q:`Which is the flag of ${/^(United|Neth|Phil|Baha|Mald)/.test(n)?'the ':''}${n}?`,right:cc,wrong:three(0),kind:'flags'}];
- L.push({id:'w:c'+cc,lv:Math.min(3,lv+(cc==='fr'||cc==='gb'?0:lv<2&&!'es it de ie'.includes(cc)?1:0)),q:`What is the capital of ${/^(United|Neth|Phil|Baha|Mald)/.test(n)?'the ':''}${n}?`,right:cap,wrong:three(2)});
+ const L=[{id:'w:f'+cc,lv,q:'Which country has this flag?',right:n,wrong:three(1),pic:{flag:cc}},{id:'w:g'+cc,lv,q:`Which is the flag of ${/^(United|Neth|Phil|Baha|Mald|Gamb|Seyc)/.test(n)?'the ':''}${n}?`,right:cc,wrong:three(0),kind:'flags'}];
+ L.push({id:'w:c'+cc,lv:Math.min(3,lv+(cc==='fr'||cc==='gb'?0:lv<2&&!'es it de ie'.includes(cc)?1:0)),q:`What is the capital of ${/^(United|Neth|Phil|Baha|Mald|Gamb|Seyc)/.test(n)?'the ':''}${n}?`,right:cap,wrong:three(2)});
  if(P.shapes[cc])L.push({id:'w:s'+cc,lv:lv,q:'Which country is this shape?',right:n,wrong:three(1),pic:{shape:cc}});return L});
 const things=[[P.animals,'What animal is this?'],[P.objects,'What is this?']];
 pool.pics=things.flatMap(([L,q])=>L.flatMap(([e,n,lv])=>{const r=rng(n),d=()=>others(L.map(x=>x[1]),n,3,r);return[{id:'p:s'+n,lv,q:q.replace('is this','casts this shadow').replace('What animal','Which animal').replace('What casts','What makes'),right:n,wrong:d(),pic:{shadow:e}},{id:'p:z'+n,lv,q:'What are we zooming out from?',right:n,wrong:d(),pic:{zoom:e}}]})).concat(
  P.rebus.map(([g,lv,em,a])=>({id:'p:r'+a,lv,q:{f:'Which film do these pictures make?',s:'Which saying do these pictures make?',w:'Which word do these pictures make?'}[g],right:a,wrong:others(P.rebus.filter(x=>x[0]===g).map(x=>x[3]),a,3,rng(a)),pic:{row:em}})));
-pool.clips=[...Array(480)].map((_,i)=>({id:'c:'+i,lv:1+(i>>3)%3,clip:i}));
-pool.numbers=[...Array(480)].map((_,i)=>({id:'n:'+i,lv:NUM[numKind(i)][0],num:i}));
-pool.shop=pool.shop.concat([...Array(160)].map((_,i)=>({id:'h:'+i,lv:SHOP[i%8][0],num:i,till:1})));
+pool.clips=[...Array(528)].map((_,i)=>({id:'c:'+i,lv:1+(i>>3)%3,clip:i}));
+pool.numbers=[...Array(528)].map((_,i)=>({id:'n:'+i,lv:NUM[numKind(i)][0],num:i}));
+pool.shop=pool.shop.concat([...Array(176)].map((_,i)=>({id:'h:'+i,lv:SHOP[i%8][0],num:i,till:1})));
 const byId={};for(const k in pool)for(const q of pool[k]){q.sub=k;byId[q.id]=q}
 
 /* full question, ready to show: clips and sums are worked out here from their number */
@@ -71,15 +71,17 @@ const resolve=id=>{const q=byId[id];if(!q)return null;
  return q};
 
 /* ---- game codes: subjects, length, level, deck and block packed into seven characters ---- */
+/* change STAMP whenever questions are added: phones with a different list then refuse the code instead of showing other questions */
+const STAMP='k4',PAST=['k3'];
 const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LENS=[5,10,15,20];
 const pack=(n,len)=>{let s='';for(let i=0;i<len;i++){s=AB[Number(n&31n)]+s;n>>=5n}return s};
 const unpack=s=>{let n=0n;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}return n};
 const tidy=s=>s.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
-const encode=g=>{const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<17n|BigInt(g.len)<<15n|BigInt(g.level)<<13n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash('k3'+n)&63),8)};
+const encode=g=>{const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<17n|BigInt(g.len)<<15n|BigInt(g.level)<<13n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash(STAMP+n)&63),8)};
 /* eight characters. Codes from earlier versions (14 subjects, or seven characters) are still read, but only for the score history */
 const ALL=(1<<SUBJECTS.length)-1;
 const decode=s=>{s=tidy(s);const seven=s.length===7;if(!seven&&s.length!==8)return null;let n=unpack(s);if(n===null)return null;const m=seven?7:63,c=Number(n&BigInt(m));n>>=seven?3n:6n;
- const now=!seven&&(hash('k3'+n)&63)===c;if(!now&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:false,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};return g.mask&&g.level<3&&g.rounds<3?g:null};
+ const now=!seven&&(hash(STAMP+n)&63)===c,past=!now&&!seven&&PAST.some(k=>(hash(k+n)&63)===c);if(!now&&!past&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now||past?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:past,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};return g.mask&&g.level<3&&g.rounds<3?g:null};
 const count=g=>LENS[g.len]*((g.rounds||0)+1);
 const perms={};
 const perm=(sub,level,deck,need)=>{let L=pool[sub].filter(q=>level===0?q.lv===1:level===2?q.lv>1:true);const more=L.length<need,key=[sub,level,deck,more].join();return perms[key]??=(()=>{if(more)L=L.concat(pool[sub].filter(q=>!L.includes(q)));return shuffle(L.map(q=>q.id),rng(key))})()};

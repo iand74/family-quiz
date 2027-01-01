@@ -88,7 +88,16 @@ animals:`1What is a baby kangaroo called?|Joey|Cub|Kit|Calf
 3What is a scientist who studies insects called?|Entomologist|Ornithologist|Etymologist|Zoologist
 3What is a male swan called?|Cob|Pen|Drake|Tom
 3Which land animals are the closest living relatives of whales?|Hippos|Horses|Elephants|Bears
-3What is a baby platypus often called?|Puggle|Joey|Kit|Pinkie`,
+3What is a baby platypus often called?|Puggle|Joey|Kit|Pinkie
+1What is a baby duck called?|Duckling|Gosling|Chick|Cygnet
+1Which animal has a very long neck and a spotty coat?|Giraffe|Zebra|Hyena|Moose
+1What is a baby pig called?|Piglet|Puppy|Lamb|Calf
+2What is a group of fish swimming together called?|A shoal|A herd|A pride|A flock
+2What is a rabbit's network of burrows called?|A warren|A sett|A lodge|A drey
+2What do you call an animal that eats only meat?|Carnivore|Herbivore|Omnivore|Vegetarian
+2Which bird is known for laying its eggs in other birds' nests?|Cuckoo|Robin|Blackbird|Wren
+3What is a group of ravens often called?|An unkindness|A kindness|A clowder|A tower
+3What is a group of cats called?|A clowder|A cackle|A crash|A kennel`,
 geo:`1What is the capital of France?|Paris|Lyon|Nice|London
 1Which is the largest ocean?|Pacific|Atlantic|Indian|Arctic
 1Which river flows through London?|Thames|Severn|Trent|Mersey
@@ -172,7 +181,16 @@ geo:`1What is the capital of France?|Paris|Lyon|Nice|London
 3Which strait separates Spain from Morocco?|Gibraltar|Bosphorus|Hormuz|Messina
 3Which country has the most islands, by most counts?|Sweden|Greece|Indonesia|Philippines
 3What was Istanbul called just before it was renamed?|Constantinople|Troy|Ankara|Smyrna
-3What is the highest mountain in the Atlas Mountains?|Toubkal|Kilimanjaro|Mount Kenya|Ras Dashen`,
+3What is the highest mountain in the Atlas Mountains?|Toubkal|Kilimanjaro|Mount Kenya|Ras Dashen
+1Which continent is Spain in?|Europe|Africa|Asia|South America
+1What is the capital of Italy?|Rome|Milan|Venice|Naples
+1What do we call water falling over the edge of a cliff?|A waterfall|A whirlpool|A wave|A well
+2Which river flows through Liverpool?|Mersey|Tyne|Severn|Avon
+2Which city is home to the Sagrada Família?|Barcelona|Madrid|Seville|Lisbon
+2In which country is the ancient city of Petra?|Jordan|Egypt|Turkey|Greece
+2What is the highest mountain in Wales?|Snowdon|Ben Nevis|Scafell Pike|Pen y Fan
+3Which is the largest country in South America after Brazil?|Argentina|Peru|Colombia|Bolivia
+3What is the capital of the US state of California?|Sacramento|Los Angeles|San Francisco|San Diego`,
 science:`1Which planet do we live on?|Earth|Mars|Venus|Saturn
 1Which planet is famous for its big rings?|Saturn|Mars|Mercury|Venus
 1What force pulls things down to the ground?|Gravity|Magnetism|Friction|Electricity
@@ -259,7 +277,16 @@ science:`1Which planet do we live on?|Earth|Mars|Venus|Saturn
 3What is the SI unit of force?|Newton|Joule|Pascal|Watt
 3Which part of the brain mainly controls balance?|Cerebellum|Frontal lobe|Hippocampus|Thalamus
 3How many chromosomes do most human cells have?|46|23|48|64
-3Which planet has the shortest day?|Jupiter|Mercury|Earth|Mars`,
+3Which planet has the shortest day?|Jupiter|Mercury|Earth|Mars
+1What is a baby plant grown from?|A seed|A stone|A feather|A shell
+1Which part of a plant is usually green and flat?|Leaf|Root|Seed|Thorn
+1What do we call the Moon when it looks completely round?|Full moon|New moon|Half moon|Crescent moon
+2What is the boiling point of water in degrees Fahrenheit?|212|100|180|250
+2What is the chemical symbol for silver?|Ag|Si|Sv|Au
+2Which organ cleans your blood and makes urine?|Kidney|Lung|Stomach|Heart
+2What are the remains or shapes of ancient living things in rock called?|Fossils|Minerals|Crystals|Gems
+3What is the freezing point of water on the Kelvin scale, to the nearest whole number?|273|0|100|373
+3Which scientist drew up the first widely recognised periodic table?|Dmitri Mendeleev|Niels Bohr|John Dalton|Antoine Lavoisier`,
 history:`1Who lived in castles and wore armour in battle?|Knights|Astronauts|Cowboys|Pirates
 1Which ancient people built the pyramids at Giza?|Egyptians|Romans|Vikings|Aztecs
 1Which ship sank after hitting an iceberg in 1912?|Titanic|Mary Rose|Victory|Cutty Sark
@@ -343,7 +370,16 @@ history:`1Who lived in castles and wore armour in battle?|Knights|Astronauts|Cow
 3Who painted the ceiling of the Sistine Chapel?|Michelangelo|Raphael|Leonardo da Vinci|Botticelli
 3In which year did the Great Fire of London happen?|1666|1605|1588|1707
 3In which city was Archduke Franz Ferdinand assassinated?|Sarajevo|Vienna|Belgrade|Budapest
-3Which treaty of 1919 formally ended war with Germany?|Versailles|Utrecht|Rome|Westphalia`,
+3Which treaty of 1919 formally ended war with Germany?|Versailles|Utrecht|Rome|Westphalia
+1What did knights wear to protect themselves?|Armour|Pyjamas|Togas|Wetsuits
+1What did Vikings carry to protect themselves in battle?|Shields|Umbrellas|Pillows|Mirrors
+1Who lives in Buckingham Palace as an official home?|The King or Queen|The Prime Minister|The Mayor of London|The Pope
+2Which Roman leader was killed on the Ides of March?|Julius Caesar|Augustus|Nero|Hadrian
+2What was the name of the first artificial satellite, launched in 1957?|Sputnik 1|Apollo 11|Voyager 1|Vostok 1
+2Which supersonic passenger plane flew between London and New York?|Concorde|Spitfire|Comet|Jumbo jet
+2Which US President was assassinated in Dallas in 1963?|John F. Kennedy|Abraham Lincoln|Richard Nixon|Lyndon Johnson
+3Which king signed the abdication papers in December 1936?|Edward VIII|George V|George VI|Edward VII
+3Which English king was nicknamed the Lionheart?|Richard I|Henry II|John|Edward I`,
 sport:`1How many players does a football team have on the pitch?|11|9|10|15
 1In which sport do you hit a shuttlecock?|Badminton|Squash|Hockey|Golf
 1In which sport can you score a slam dunk?|Basketball|Volleyball|Cricket|Rugby
@@ -429,7 +465,16 @@ sport:`1How many players does a football team have on the pitch?|11|9|10|15
 3How many holes are played in a standard round of golf?|18|9|12|21
 3How long is a lap of a standard athletics track?|400 m|200 m|500 m|800 m
 3Which country won the first Rugby World Cup in 1987?|New Zealand|Australia|France|England
-3Which sport uses the terms épée, foil and sabre?|Fencing|Archery|Judo|Rowing`,
+3Which sport uses the terms épée, foil and sabre?|Fencing|Archery|Judo|Rowing
+1In which sport do you kick a ball into a net?|Football|Tennis|Cricket|Golf
+1What do you use to row a boat?|Oars|Skis|Bats|Poles
+1How many wheels does a racing bicycle have?|Two|Three|Four|One
+2What do you call three goals by one player in a football match?|A hat-trick|A treble clef|A turkey|A triple crown
+2In which sport would you use a pommel horse?|Gymnastics|Show jumping|Polo|Rodeo
+2How many minutes are in a standard football match, before added time?|90|80|60|100
+2What colour are most tennis balls at professional tournaments?|Yellow|White|Green|Orange
+3Which tennis player won the women's singles at Wimbledon nine times?|Martina Navratilova|Serena Williams|Steffi Graf|Billie Jean King
+3What is the distance of a half marathon, to the nearest kilometre?|21 km|13 km|25 km|18 km`,
 music:`1How many strings does a standard guitar have?|Six|Four|Five|Eight
 1Which instrument has black and white keys?|Piano|Violin|Flute|Drum
 1Which band included John, Paul, George and Ringo?|The Beatles|The Rolling Stones|Queen|Oasis
@@ -514,7 +559,16 @@ music:`1How many strings does a standard guitar have?|Six|Four|Five|Eight
 3Which city is home to La Scala opera house?|Milan|Rome|Venice|Naples
 3What does pizzicato tell a violinist to do?|Pluck the strings|Play loudly|Slide the bow|Play faster
 3Which band recorded The Dark Side of the Moon?|Pink Floyd|Genesis|Led Zeppelin|Yes
-3Which singer's alter ego was Ziggy Stardust?|David Bowie|Marc Bolan|Elton John|Iggy Pop`,
+3Which singer's alter ego was Ziggy Stardust?|David Bowie|Marc Bolan|Elton John|Iggy Pop
+1Which instrument has strings and is strummed?|Guitar|Trumpet|Drum|Flute
+1What do you call the words of a song?|Lyrics|Notes|Chords|Beats
+1How many people are usually in a quartet?|Four|Three|Five|Two
+2Which band sang Wonderwall?|Oasis|Blur|Pulp|The Verve
+2Which singer recorded Like a Virgin?|Madonna|Cher|Kylie Minogue|Cyndi Lauper
+2Which musical is about a New York founding father and uses rap?|Hamilton|Rent|Grease|Cats
+2Which Queen song asks for stamping and clapping?|We Will Rock You|Killer Queen|Radio Ga Ga|Somebody to Love
+3Which composer wrote the Brandenburg Concertos?|Bach|Vivaldi|Handel|Telemann
+3What does the musical term a tempo tell you to do?|Return to the original speed|Play very fast|Stop suddenly|Repeat from the start`,
 film:`1What is the name of the snowman in Frozen?|Olaf|Sven|Kristoff|Hans
 1What kind of fish is Nemo?|Clownfish|Goldfish|Shark|Tuna
 1What is the name of the cowboy in Toy Story?|Woody|Buzz|Rex|Andy
@@ -600,7 +654,16 @@ film:`1What is the name of the snowman in Frozen?|Olaf|Sven|Kristoff|Hans
 3Who played the first James Bond in the film series, in Dr. No?|Sean Connery|Roger Moore|George Lazenby|David Niven
 3Which film studio made Spirited Away?|Studio Ghibli|Toei|Pixar|Aardman
 3Which studio made Wallace and Gromit?|Aardman|Pixar|DreamWorks|Studio Ghibli
-3What is the name of the paper company in the American version of The Office?|Dunder Mifflin|Wernham Hogg|Initech|Vandelay Industries`,
+3What is the name of the paper company in the American version of The Office?|Dunder Mifflin|Wernham Hogg|Initech|Vandelay Industries
+1What kind of animal is Baloo?|Bear|Tiger|Snake|Wolf
+1Which ogre has a friend called Donkey?|Shrek|Hulk|Grinch|Gru
+1What colour is the Incredible Hulk?|Green|Red|Blue|Yellow
+2What is the name of the villain who adopts three girls in Despicable Me?|Gru|Vector|Dr Nefario|Mr Perkins
+2Which city does Batman protect?|Gotham City|Metropolis|Star City|New York
+2Which TV series is set in the land of Westeros?|Game of Thrones|The Witcher|Merlin|Vikings
+2Which film features a board game that brings jungle animals to life?|Jumanji|Clue|Zathura|Hugo
+3Who directed The Lord of the Rings film trilogy?|Peter Jackson|Guillermo del Toro|James Cameron|Chris Columbus
+3Which actress played Mary Poppins in the 1964 film?|Julie Andrews|Audrey Hepburn|Deborah Kerr|Emily Blunt`,
 food:`1What are chips made from?|Potatoes|Carrots|Apples|Bread
 1Which fruit is yellow and grows in bunches?|Banana|Lemon|Pear|Pineapple
 1What is the main ingredient in cheese?|Milk|Flour|Eggs|Sugar
@@ -687,7 +750,16 @@ food:`1What are chips made from?|Potatoes|Carrots|Apples|Bread
 3What is tahini made from?|Sesame seeds|Chickpeas|Pine nuts|Sunflower seeds
 3What is the chewy ingredient in bubble tea?|Tapioca pearls|Jelly beans|Rice grains|Marshmallows
 3Which cheese traditionally tops French onion soup?|Gruyère|Feta|Mozzarella|Parmesan
-3Which country does the cheese halloumi come from?|Cyprus|Italy|Lebanon|Bulgaria`,
+3Which country does the cheese halloumi come from?|Cyprus|Italy|Lebanon|Bulgaria
+1What do you put in a kettle to make tea?|Water|Milk|Juice|Soup
+1Which fruit has fuzzy brown skin and is green inside?|Kiwi|Grape|Lime|Plum
+1What is popcorn made from?|Corn|Rice|Wheat|Potato
+2What is the main ingredient of a traditional French onion soup?|Onions|Leeks|Potatoes|Carrots
+2Which country does the dish kimchi come from?|Korea|Japan|China|Vietnam
+2What is the Italian word for ice cream?|Gelato|Dolce|Panna|Biscotti
+2Which fruit is used to make a traditional banoffee pie, along with toffee?|Banana|Apple|Pear|Peach
+3What type of milk is traditional Roquefort cheese made from?|Sheep's|Cow's|Goat's|Buffalo's
+3Which pulse is dal most often made from?|Lentils|Black beans|Peanuts|Broad beans`,
 books:`1Who wrote Charlie and the Chocolate Factory?|Roald Dahl|Enid Blyton|David Walliams|Jacqueline Wilson
 1What does the Very Hungry Caterpillar become?|A butterfly|A bee|A bird|A beetle
 1Which boy never grows up and lives in Neverland?|Peter Pan|Tom Thumb|Pinocchio|Oliver Twist
@@ -773,7 +845,16 @@ books:`1Who wrote Charlie and the Chocolate Factory?|Roald Dahl|Enid Blyton|Davi
 3Who wrote To Kill a Mockingbird?|Harper Lee|Toni Morrison|Truman Capote|John Steinbeck
 3Who wrote War and Peace?|Leo Tolstoy|Fyodor Dostoevsky|Anton Chekhov|Ivan Turgenev
 3Who wrote The Three Musketeers?|Alexandre Dumas|Victor Hugo|Jules Verne|Voltaire
-3Which of these is not one of the original Three Musketeers?|D'Artagnan|Athos|Porthos|Aramis`,
+3Which of these is not one of the original Three Musketeers?|D'Artagnan|Athos|Porthos|Aramis
+1What kind of house did the first little pig build?|Straw|Bricks|Glass|Stone
+1At what time did Cinderella's magic wear off?|Midnight|Midday|Teatime|Breakfast time
+1What does the Gruffalo have on the end of his nose?|A wart|A ring|A flower|A bell
+2Who wrote The Lion, the Witch and the Wardrobe?|C.S. Lewis|J.R.R. Tolkien|Roald Dahl|Philip Pullman
+2Who wrote Percy Jackson and the Lightning Thief?|Rick Riordan|Jeff Kinney|Anthony Horowitz|Eoin Colfer
+2Who wrote the Alex Rider spy books?|Anthony Horowitz|Charlie Higson|Robert Muchamore|Malorie Blackman
+2What is the first name of Dr Watson in the Sherlock Holmes stories?|John|James|Arthur|Henry
+3Who wrote Middlemarch?|George Eliot|Jane Austen|Thomas Hardy|Elizabeth Gaskell
+3Which Shakespeare play has the character Shylock?|The Merchant of Venice|Othello|The Tempest|Twelfth Night`,
 xmas:`1What colour is Rudolph's nose?|Red|Blue|Black|Green
 1What do people often hang by the fireplace for Father Christmas to fill?|Stockings|Gloves|Hats|Scarves
 1What do you traditionally kiss under?|Mistletoe|Holly|Ivy|Tinsel
@@ -857,7 +938,16 @@ xmas:`1What colour is Rudolph's nose?|Red|Blue|Black|Green
 3Which composer wrote the tune now used for Hark! The Herald Angels Sing?|Felix Mendelssohn|Johannes Brahms|George Frideric Handel|Franz Schubert
 3In the Netherlands, who brings children presents in early December?|Sinterklaas|La Befana|Krampus|Olentzero
 3In Italy, which kind witch brings gifts at Epiphany?|La Befana|Baba Yaga|Strega Nona|Lucia
-3Which country's KFC restaurants are famously busy at Christmas?|Japan|Brazil|Sweden|India`,
+3Which country's KFC restaurants are famously busy at Christmas?|Japan|Brazil|Sweden|India
+1What do reindeer have on their heads?|Antlers|Trunks|Manes|Shells
+1What do you wrap presents in?|Paper|Bread|Leaves|Carpet
+1What is a snow globe filled with?|Liquid and glitter|Sand and shells|Real snow|Sweets
+2Which Christmas film has a train that takes children to the North Pole?|The Polar Express|Elf|The Grinch|Klaus
+2In the song, how many drummers are drumming?|Twelve|Eleven|Ten|Nine
+2Which spice gives gingerbread men their name?|Ginger|Cinnamon|Nutmeg|Cloves
+2What is traditionally hidden inside a Christmas cracker with the hat?|A joke and a small gift|A mince pie|A candle|A sprout
+3Which carol is called Stille Nacht in German?|Silent Night|O Tannenbaum|Away in a Manger|The First Noel
+3In which decade did the Royal Christmas broadcast begin on radio?|1930s|1910s|1950s|1970s`,
 shop:`1What do you push round a supermarket to hold your shopping?|Trolley|Pram|Wheelbarrow|Sledge
 1Where do you pay in a shop?|The till|The window|The shelf|The car park
 1What do we call the paper that shows what you bought?|Receipt|Ticket|Menu|Map
@@ -933,5 +1023,13 @@ shop:`1What do you push round a supermarket to hold your shopping?|Trolley|Pram|
 3Which currency would you use to shop in Hungary?|Forint|Euro|Złoty|Leu
 3In which city is the department store Galeries Lafayette's famous glass dome?|Paris|Brussels|Milan|Geneva
 3In which city is the department store KaDeWe?|Berlin|Vienna|Zurich|Munich
-3In which city is the giant store Macy's on Herald Square?|New York|Boston|San Francisco|Philadelphia`
+3In which city is the giant store Macy's on Herald Square?|New York|Boston|San Francisco|Philadelphia
+1Which shop sells medicines?|Chemist's|Baker's|Toy shop|Florist's
+1What do you get back if you pay too much cash?|Change|A hat|A ticket|A stamp
+1What do you put your trolley shopping on at the supermarket till?|A conveyor belt|A seesaw|A roundabout|A slide
+2Which currency would you use to shop in Denmark?|Krone|Euro|Zloty|Forint
+2What does RRP mean on a price label?|Recommended retail price|Really reduced price|Return receipt please|Regular rate paid
+2In which city is the shopping street Las Ramblas?|Barcelona|Madrid|Lisbon|Rome
+3Which fashion house has a logo of two interlocking letter Cs?|Chanel|Gucci|Cartier|Celine
+3Which fashion brand is known for a beige, black, white and red check?|Burberry|Barbour|Mulberry|Paul Smith`
 };
