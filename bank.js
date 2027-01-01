@@ -72,7 +72,7 @@ const resolve=id=>{const q=byId[id];if(!q)return null;
 
 /* ---- game codes: subjects, length, level, deck and block packed into seven characters ---- */
 /* change STAMP whenever questions are added: phones with a different list then refuse the code instead of showing other questions */
-const STAMP='k5',PAST=['k4','k3'];
+const STAMP='k6',PAST=['k4','k3'];
 const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LENS=[5,10,15,20];
 const pack=(n,len)=>{let s='';for(let i=0;i<len;i++){s=AB[Number(n&31n)]+s;n>>=5n}return s};
 const unpack=s=>{let n=0n;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}return n};
@@ -81,9 +81,9 @@ const encode=g=>{const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<16n|BigInt(g.l
 /* eight characters. Codes from earlier versions (14 subjects, or seven characters) are still read, but only for the score history */
 const ALL=(1<<SUBJECTS.length)-1;
 const decode=s=>{s=tidy(s);const seven=s.length===7;if(!seven&&s.length!==8)return null;let n=unpack(s);if(n===null)return null;const m=seven?7:63,c=Number(n&BigInt(m));n>>=seven?3n:6n;
- const now=!seven&&(hash(STAMP+n)&63)===c,past=!now&&!seven&&PAST.some(k=>(hash(k+n)&63)===c);if(!now&&!past&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now?{block:b(0)&255,deck:b(8)&15,level:b(12)&3,len:b(14)&3,mask:b(16)&65535,rounds:b(32)&3,old:false,code:s}:past?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:true,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};return g.mask&&g.level<3&&(g.rounds<3||now)?g:null};
-/* rounds 0 to 2 mean one to three rounds; 3 means the gloop game, which can last up to 40 questions */
-const GLOOP=3,count=g=>g.rounds===GLOOP?40:LENS[g.len]*((g.rounds||0)+1);
+ const cur=!seven&&(hash(STAMP+n)&63)===c,now=cur||(!seven&&(hash('k5'+n)&63)===c),past=!now&&!seven&&PAST.some(k=>(hash(k+n)&63)===c);if(!now&&!past&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now?{block:b(0)&255,deck:b(8)&15,level:b(12)&3,len:b(14)&3,mask:b(16)&65535,rounds:b(32)&3,old:!cur,code:s}:past?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:true,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};return g.mask&&g.level<3&&(g.rounds<3||now)?g:null};
+/* rounds 0 to 2 mean one to three rounds; 3 means the gloop game, which can last up to 40 questions and keeps its lives (2 to 5) where the length would be */
+const GLOOP=3,livesOf=g=>g.len+2,count=g=>g.rounds===GLOOP?40:LENS[g.len]*((g.rounds||0)+1);
 const perms={};
 const perm=(sub,level,deck,need)=>{let L=pool[sub].filter(q=>level===0?q.lv===1:level===2?q.lv>1:true);const more=L.length<need,key=[sub,level,deck,more].join();return perms[key]??=(()=>{if(more)L=L.concat(pool[sub].filter(q=>!L.includes(q)));return shuffle(L.map(q=>q.id),rng(key))})()};
 const list=g=>{const n=count(g),subs=shuffle(SUBJECTS.map(s=>s[0]).filter((_,i)=>g.mask>>i&1),rng('s'+g.deck)),k=subs.length,need=Math.ceil(n/k);
@@ -95,5 +95,5 @@ const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Mat
 /* short result codes for phones that are not connected */
 const resultCode=(code,score,right)=>pack(BigInt(Math.min(16383,Math.round(score/10)))<<16n|BigInt(right)<<10n|BigInt(hash(code+score+'/'+right)&1023),6);
 const readResult=(s,codes)=>{s=tidy(s);if(s.length!==6)return null;const n=unpack(s);if(n===null)return null;const score=Number(n>>16n)*10,right=Number(n>>10n&63n),c=Number(n&1023n);const code=codes.find(k=>(hash(k+score+'/'+right)&1023)===c);return code?{code,score,right}:null};
-window.BANK={SUBJECTS,ALL,GLOOP,LENS,count,pool,resolve,encode,decode,list,choose,resultCode,readResult,tidy,rng,shuffle,int,hash,total:Object.values(pool).reduce((a,b)=>a+b.length,0)};
+window.BANK={livesOf,SUBJECTS,ALL,GLOOP,LENS,count,pool,resolve,encode,decode,list,choose,resultCode,readResult,tidy,rng,shuffle,int,hash,total:Object.values(pool).reduce((a,b)=>a+b.length,0)};
 }

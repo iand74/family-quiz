@@ -60,7 +60,7 @@ const confetti=n=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 let tt;const toast=s=>{const t=document.getElementById('toast');t.textContent=s;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',3800)};
 
 /* ---- state ---- */
-let me=ls('fq.me'),screen='',code=null,run=null,loop=0,cd=0,period='week',setup={rounds:0,mask:B.ALL,len:1,level:1,...ls('fq.setup')},form=null,armed='',mine=ls('fq.mine')||{},joinMsg='';
+let me=ls('fq.me'),screen='',code=null,run=null,loop=0,cd=0,period='week',setup={rounds:0,lives:3,mask:B.ALL,len:1,level:1,...ls('fq.setup')},form=null,armed='',mine=ls('fq.mine')||{},joinMsg='';
 /* anyone who had every subject on keeps every subject on when new ones arrive */
 if(setup.v!==3){if([16383,32767].includes(setup.mask))setup.mask=B.ALL;setup.v=3}
 const seenLocal=ls('fq.seen')||{};
@@ -108,15 +108,16 @@ const gate=()=>{const box=document.getElementById('gate');if(!box||!run.now?.don
  if(!run.now.open){run.now.open=agreed(isGloop(code)?6000:4000);if(isGloop(code))reveal();box.innerHTML='<p class="note soon" id="next" role="timer"></p>'}
  const ms=run.now.open-performance.now();if(ms<=0)return onward();const t=`${run.over?(run.out?'See who wins':'See the result'):roundOver()?'Round scores':'Next question'} in ${Math.ceil(ms/1000)}`,b=document.getElementById('next');if(b.textContent!==t)b.textContent=t};
 /* ---- the gloop game ---- */
-const perch=()=>{const L=rowsOf(code).filter(s=>+s.n>0||s.pid===me.id||!run||run.i<2);const mineFirst=[...L].sort((a,b)=>(b.pid===me.id)-(a.pid===me.id)||(+!!a.out)-(+!!b.out)).slice(0,8);return mineFirst.sort((a,b)=>a.pid<b.pid?-1:1).map(s=>({id:s.pid,...who(s),w:+s.w||0,out:+s.out||0}))};
+const lives=()=>B.livesOf(B.decode(code)),lastStep=()=>lives()-1;
+const perch=()=>{GLOOP.LAST=lastStep();const L=rowsOf(code).filter(s=>+s.n>0||s.pid===me.id||!run||run.i<2);const mineFirst=[...L].sort((a,b)=>(b.pid===me.id)-(a.pid===me.id)||(+!!a.out)-(+!!b.out)).slice(0,8);return mineFirst.sort((a,b)=>a.pid<b.pid?-1:1).map(s=>({id:s.pid,...who(s),w:+s.w||0,out:+s.out||0}))};
 const splashSound=n=>{slide(900,160,.1,.75);for(let i=0;i<Math.min(3,n);i++)splosh(.85+i*.12);[1.25,1.5,1.8].forEach((t,i)=>slide(140+i*40,260+i*50,t,.12,.2))};
 const spray=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<46;i++){const b=document.createElement('i'),z=14+Math.random()*46;b.className='goo-bit';b.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;background:${i%3?'#8ae234':'#5cb81a'};--gx:${Math.random()*200-100}px;--gy:${-(25+Math.random()*75)}vh;animation-delay:${.85+Math.random()*.25}s`;document.body.append(b);setTimeout(()=>b.remove(),3000)}};
 const climb=el=>{const fell=GLOOP.update(el,perch(),mon);if(fell.length){splashSound(fell.length);if(fell.includes(me?.id))spray()}return fell};
 /* everyone has answered: raise, tip and drop together, then see whether the game is settled */
 const reveal=()=>{const el=document.getElementById('tower');if(!el)return;
  if(!run.over){const all=rowsOf(code).filter(s=>s.pid!==me.id),up=all.filter(s=>!s.out&&!s.done&&(+s.n||0)>=run.i);if(run.i>=run.ids.length||(together()&&all.some(s=>+s.n>0)&&!up.length)){run.over=true;push();saveRun()}}
- run.tip=!run.over&&run.w>=GLOOP.LAST;const fell=climb(el);if(!fell.length)run.now.miss?slide(220,420,.1,.5,.2):0;
- const say=document.getElementById('gsay');if(say)say.textContent=run.out?'SPLASH! You are in the gloop.':run.over?'You are the last one standing!':run.w>=GLOOP.LAST?'You are on the last ledge. One more wrong answer and you are in the gloop!':run.now.miss?'Your ledge goes up a step.':'You stay where you are.'};
+ run.tip=!run.over&&run.w>=lastStep();const fell=climb(el);if(!fell.length)run.now.miss?slide(220,420,.1,.5,.2):0;
+ const say=document.getElementById('gsay');if(say)say.textContent=run.out?'SPLASH! You are in the gloop.':run.over?'You are the last one standing!':run.w>=lastStep()?'You are on the last ledge. One more wrong answer and you are in the gloop!':run.now.miss?'Your ledge goes up a step.':'You stay where you are.'};
 const live=()=>{for(const n of app.querySelectorAll('[data-live]')){const h=LIVE[n.dataset.live](),bare=h.replace(/m\d+[a-z0-9]{3,5}(?=["\)])/g,'');if(n._h!==bare){n._h=bare;n.innerHTML=h}}
  if(screen==='play')gate();
  if(screen==='finish'&&isGloop(code)){const t=document.getElementById('tower');if(t)climb(t)}
@@ -145,7 +146,7 @@ home(){code=null;run=null;const old=ls('fq.run'),ok=old&&old.pid===me.id&&B.deco
  document.getElementById('jf').onsubmit=ev=>{ev.preventDefault();const g=B.decode(document.getElementById('jc').value);if(!g||g.old)return toast('That code is not right. Check its eight letters and numbers. If it still fails, refresh this page on both phones.');enter(g.code)}},
 setup(){const n=B.SUBJECTS.filter((_,i)=>setup.mask>>i&1).length;
  show('setup',`${top(back())}<h1>New game</h1><div class="card"><h3>Which game?</h3><div class="seg">${[['quiz','Classic quiz'],['gloop','Gloop drop']].map(([k,t])=>`<button data-do="game" data-i="${k}" aria-pressed="${(setup.game||'quiz')===k}">${t}</button>`).join('')}</div><p class="small">${setup.game==='gloop'?'Get one wrong and your ledge goes up a step. The last ledge tips, and one more wrong answer drops you in the gloop. The last one standing wins.':'Score points for right answers, with more for quick ones.'}</p></div><div class="card"><div class="row top"><h3>Subjects</h3>${n===B.SUBJECTS.length?'':'<button class="link" data-do="allsubs">Pick all</button>'}</div><p class="small" role="status">${n===B.SUBJECTS.length?'All subjects are on. Tap one to play only that, then tap any others to add them.':n===0?'Pick at least one subject.':`${n} chosen: ${names(setup.mask)}`}</p><div class="subs">${B.SUBJECTS.map(([k,t],i)=>`<button data-do="sub" data-i="${i}" aria-pressed="${!!(setup.mask>>i&1)}">${subIcon(k)}${t}${k==='shop'?' (for Aimee)':''}</button>`).join('')}</div></div>
- <div class="card">${setup.game==='gloop'?'':`<h3>How many rounds?</h3><div class="seg">${[1,2,3].map((x,i)=>`<button data-do="rounds" data-i="${i}" aria-pressed="${setup.rounds===i}">${x}</button>`).join('')}</div>
+ <div class="card">${setup.game==='gloop'?`<h3>How many lives?</h3><div class="seg">${[2,3,4,5].map(x=>`<button data-do="lives" data-i="${x}" aria-pressed="${setup.lives===x}">${x}</button>`).join('')}</div>`:`<h3>How many rounds?</h3><div class="seg">${[1,2,3].map((x,i)=>`<button data-do="rounds" data-i="${i}" aria-pressed="${setup.rounds===i}">${x}</button>`).join('')}</div>
  <h3>Questions in each round</h3><div class="seg">${B.LENS.map((x,i)=>`<button data-do="len" data-i="${i}" aria-pressed="${setup.len===i}">${x}</button>`).join('')}</div>`}
  <h3>How hard?</h3><div class="seg">${['Easy','Mixed','Tricky'].map((x,i)=>`<button data-do="level" data-i="${i}" aria-pressed="${setup.level===i}">${x}</button>`).join('')}</div></div>
  <p style="text-align:center">${setup.game==='gloop'?'Up to 40 questions, until one player is left':B.count(setup)+' questions in total'}</p><button class="go" data-do="create">${n?'Create game':'Pick a subject'}</button>`)},
@@ -176,9 +177,9 @@ const enter=async c=>{code=c;run=null;if(mine[c]?.done&&mine[c].pid===me.id){ret
  const old=ls('fq.run');if(old&&old.code===c&&old.pid===me.id&&old.i>0)return act.resume();
  if(!mine[c]||mine[c].pid!==me.id){run={ids:B.list(B.decode(c)),i:0,score:0,right:0,best:0};push();run=null}
  S.lobby();const ok=await N.join(c);if(!ok&&screen==='lobby'&&code===c)toast('Cannot reach the host phone. You can still play with this code.')};
-const create=()=>{const last=games()[0],g=B.choose(setup.game==='gloop'?{mask:setup.mask,level:setup.level,len:0,rounds:B.GLOOP}:setup,seen(),c=>!!N.games[c],last?B.decode(last.code).deck:undefined);code=g.code;ls('fq.setup',setup);N.put('games',code,{by:me.name,av:me.av,pid:me.id,created:Date.now(),live:0});N.host(code);enter(code)};
+const create=()=>{const last=games()[0],g=B.choose(setup.game==='gloop'?{mask:setup.mask,level:setup.level,len:setup.lives-2,rounds:B.GLOOP}:setup,seen(),c=>!!N.games[c],last?B.decode(last.code).deck:undefined);code=g.code;ls('fq.setup',setup);N.put('games',code,{by:me.name,av:me.av,pid:me.id,created:Date.now(),live:0});N.host(code);enter(code)};
 const names=m=>m===B.ALL?'all subjects':B.SUBJECTS.filter((_,i)=>m>>i&1).map(s=>s[1]).join(', ');
-const sizeOf=g=>g.rounds===B.GLOOP?'Gloop drop, last one standing wins':g.rounds?`${g.rounds+1} rounds of ${B.LENS[g.len]} questions`:`${B.LENS[g.len]} questions`;
+const sizeOf=g=>g.rounds===B.GLOOP?`Gloop drop with ${B.livesOf(g)} lives, last one standing wins`:g.rounds?`${g.rounds+1} rounds of ${B.LENS[g.len]} questions`:`${B.LENS[g.len]} questions`;
 const per=()=>isGloop(code)?40:B.LENS[B.decode(code).len],rounds=()=>isGloop(code)?1:B.decode(code).rounds+1;
 const countdown=(solo=false,ms=3000)=>{run={solo,ids:B.list(B.decode(code)),i:0,from:0,fromRight:0,score:0,right:0,streak:0,best:0,w:0,log:[]};const end=performance.now()+ms;let was=0;
  show('count','<div class="count" aria-live="assertive"></div>');const f=()=>{const left=end-performance.now();if(left<=0){clearInterval(cd);sfx.go();return play()}const n=Math.min(3,Math.ceil(left/1000));if(n!==was){was=n;app.querySelector('.count').innerHTML=`<span>${n}</span>`;sfx.tick()}};f();cd=setInterval(f,40)};
@@ -192,7 +193,7 @@ const play=()=>{const q=B.resolve(run.ids[run.i]);seenLocal[q.id]=(seenLocal[q.i
  let wrong=B.shuffle(q.wrong,Math.random);if(me.junior&&wrong.length>2)wrong=wrong.slice(0,2);const flags=q.kind==='flags';
  const opts=B.LENS&&['Left','Middle','Right'].includes(q.right)&&q.play?['Left','Middle','Right']:!isNaN(q.right)&&[q.right,...wrong].every(x=>!isNaN(x))?[q.right,...wrong].sort((a,b)=>a-b):B.shuffle([q.right,...wrong],Math.random);
  const media=picHTML(q),sub=B.SUBJECTS.find(s=>s[0]===q.sub)[1],T=(me.junior?32:20)*1000;
- show('play',`${isGloop(code)&&run.w>=GLOOP.LAST?'<p class="danger" role="status">Last ledge! Get this right or it is the gloop.</p>':''}<div class="row top"><span>${isGloop(code)?`Question ${run.i+1}, ${run.w>=GLOOP.LAST?'last ledge!':`${GLOOP.LAST+1-run.w} lives left`}`:rounds()>1?`Round ${(run.i/per()|0)+1} of ${rounds()}, question ${run.i%per()+1} of ${per()}`:`Question ${run.i+1} of ${run.ids.length}`}</span><span class="big" id="score" style="font-size:24px">${fmt(run.score)}</span></div><div class="bar" aria-hidden="true"><i id="tm"></i></div>
+ show('play',`${isGloop(code)&&run.w>=lastStep()?'<p class="danger" role="status">Last ledge! Get this right or it is the gloop.</p>':''}<div class="row top"><span>${isGloop(code)?`Question ${run.i+1}, ${run.w>=lastStep()?'last ledge!':`${lives()-run.w} lives left`}`:rounds()>1?`Round ${(run.i/per()|0)+1} of ${rounds()}, question ${run.i%per()+1} of ${per()}`:`Question ${run.i+1} of ${run.ids.length}`}</span><span class="big" id="score" style="font-size:24px">${fmt(run.score)}</span></div><div class="bar" aria-hidden="true"><i id="tm"></i></div>
  ${media?`<div class="media" id="media">${media}</div>`:''}<div><p class="small" style="text-align:center;color:var(--ink)">${sub}${run.streak>1?`, ${run.streak} in a row`:''}</p><h2 class="q">${e(q.q)}</h2></div>
  <div class="opts ${flags?'flags':''} ${q.play?'wait':''}" id="opts">${opts.map((o,i)=>`<button data-do="pick" data-i="${i}" ${q.play?'disabled':''}><b>${'ABCD'[i]}</b>${flags?flag(o,'Flag '+'ABCD'[i]):e(o)}</button>`).join('')}</div><div id="after"></div>`);
  run.now={q,opts,T,t0:0,done:false,limit:performance.now()+(q.play?.dur||0)+32000+(roundOver()?18000:8000)};const tm=document.getElementById('tm'),z=document.getElementById('zoom'),root=document.getElementById('media');const zx=B.rng('z'+q.id),fx=11+zx()*14,fy=11+zx()*14;let c0=0,lastTick=0;
@@ -204,7 +205,7 @@ const play=()=>{const q=B.resolve(run.ids[run.i]);seenLocal[q.id]=(seenLocal[q.i
  if(z)z.setAttribute('viewBox',`${fx-2.5} ${fy-2.5} 5 5`);if(q.play)q.play.frame(0,root);loop=requestAnimationFrame(step)};
 const answer=i=>{const n=run.now;if(!n||n.done||(i>=0&&!n.t0))return;n.done=true;run.t=Date.now();cancelAnimationFrame(loop);const ok=i>=0&&n.opts[i]===n.q.right,p=Math.min(1,(performance.now()-n.t0)/n.T);
  let pts=0;if(ok){run.streak++;run.best=Math.max(run.best,run.streak);run.right++;pts=Math.round((500+500*(1-p)+Math.min(5,run.streak-1)*100)/10)*10;run.score+=pts;sfx.yes();if(run.streak%3===0)confetti(24)}else{run.streak=0;sfx.no()}
- const gl=isGloop(code);n.miss=!ok;n.held=gl?perch():null;(run.log??=[])[run.i]=ok?1:0;run.i++;if(gl&&!ok){run.w++;if(run.w>GLOOP.LAST){run.out=run.i;run.over=true}}push();saveRun();
+ const gl=isGloop(code);n.miss=!ok;n.held=gl?perch():null;(run.log??=[])[run.i]=ok?1:0;run.i++;if(gl&&!ok){run.w++;if(run.w>lastStep()){run.out=run.i;run.over=true}}push();saveRun();
  const o=document.getElementById('opts');o.classList.add('done');[...o.children].forEach((b,j)=>{b.disabled=true;if(n.opts[j]===n.q.right)b.className='right';else if(j===i)b.className='wrong'});
  document.getElementById('media')?.classList.add('shown');document.getElementById('zoom')?.setAttribute('viewBox','0 0 36 36');document.getElementById('score').textContent=fmt(run.score);
  const last=run.over||run.i>=run.ids.length,wait=together()&&(gl||!last);const a=document.getElementById('after');a.innerHTML=`<div class="card"><div class="say">${mon(me.av,ok?'yay':'sad')}<div class="fill"><h3>${ok?['Yes!','Spot on!','You got it!','Nice one!'][run.i%4]+' +'+pts:i<0?'Out of time!':'Not this time'}</h3>${ok||n.q.kind==='flags'?'':`<p>It was ${e(n.q.right)}.</p>`}</div></div>${gl?'<div id="tower"></div><p id="gsay" role="status" style="text-align:center"></p>':''}${wait?'<div id="gate" style="display:grid;gap:8px"></div>':`<button class="go" id="next" data-do="next">${last?'See the results':roundOver()?'See the round scores':'Next question'}</button>`}${gl?'':'<div data-live="race5"></div>'}</div>`;if(gl)GLOOP.draw(document.getElementById('tower'),n.held,mon);live();if(gl&&!wait)setTimeout(()=>{if(run?.now===n){reveal();const b=document.getElementById('next');if(b&&run.over)b.textContent='See the result'}},450);if(document.getElementById('gate'))cd=setInterval(gate,40);a.scrollIntoView({block:'end',behavior:'smooth'});document.getElementById('next')?.focus({preventScroll:true})};
@@ -217,15 +218,16 @@ const act={
  fresh(){form={name:'',av:B.int(Math.random,0,11),junior:false,isNew:true};S.profile();document.getElementById('name').focus()},
  be(b){const p=N.players[b.dataset.id];if(!p)return;me={id:b.dataset.id,name:p.name,av:p.av,junior:!!p.junior};ls('fq.me',me);form=null;const c=hashCode();c&&!mine[c]?enter(c):S.home()},
  sub(b){const bit=1<<b.dataset.i;setup.mask=setup.mask===B.ALL?bit:setup.mask^bit;const y=scrollY;S.setup();scrollTo(0,y)},allsubs(){setup.mask=B.ALL;S.setup()},
+ lives(b){setup.lives=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
  game(b){setup.game=b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
  rounds(b){setup.rounds=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
  len(b){setup.len=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},level(b){setup.level=+b.dataset.i;const y=scrollY;S.setup();scrollTo(0,y)},
- create(){setup.mask?create():toast('Pick at least one subject')},again(){const g=B.decode(code);setup=g.rounds===B.GLOOP?{...setup,mask:g.mask,level:g.level,game:'gloop'}:{v:3,game:'quiz',mask:g.mask,len:g.len,level:g.level,rounds:g.rounds};create()},
+ create(){setup.mask?create():toast('Pick at least one subject')},again(){const g=B.decode(code);setup=g.rounds===B.GLOOP?{...setup,mask:g.mask,level:g.level,lives:B.livesOf(g),game:'gloop'}:{...setup,game:'quiz',mask:g.mask,len:g.len,level:g.level,rounds:g.rounds};create()},
  enter(b){enter(b.dataset.code)},
  start(){const g=N.games[code];if(g)N.put('games',code,{by:g.by,av:g.av,pid:g.pid,created:g.created,live:Date.now()+3600});if(!run)countdown(false,3600)},solo(){countdown(true)},
  skip(){const g=N.games[code];if(g)N.put('games',code,{...g,skip:run.i});gate()},
  pick(b){answer(+b.dataset.i)},next(){onward()},go(){play()},
- resume(){const o=ls('fq.run');code=o.code;run={ids:B.list(B.decode(code)),i:o.i,score:o.score,right:o.right,streak:o.streak||0,best:o.best||0,solo:o.solo,from:o.from||0,fromRight:o.fromRight||0,w:o.w||0,log:[]};run.tip=isGloop(code)&&run.w>=GLOOP.LAST;N.join(code);rejoin()},
+ resume(){const o=ls('fq.run');code=o.code;run={ids:B.list(B.decode(code)),i:o.i,score:o.score,right:o.right,streak:o.streak||0,best:o.best||0,solo:o.solo,from:o.from||0,fromRight:o.fromRight||0,w:o.w||0,log:[]};run.tip=isGloop(code)&&run.w>=lastStep();N.join(code);rejoin()},
  period(b){period=b.dataset.i;S.board()},
  remove(b){const i=b.dataset.id;if(armed!==i){armed=i;live();setTimeout(()=>{armed='';live()},3500);return}armed='';for(const k in N.scores)if(N.scores[k].pid===i)N.del('scores',k);N.del('players',i);for(const c in mine)if(mine[c].pid===i)delete mine[c];ls('fq.mine',mine);if(me.id===i){me=null;ls('fq.me',null);form=null;S.profile()}},
  async share(b){const url=b.dataset.url;try{if(navigator.share)await navigator.share({title:'Family quiz night',text:'Join my quiz: '+code,url});else{await navigator.clipboard.writeText(url);toast('Link copied')}}catch{}}

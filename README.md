@@ -12,7 +12,7 @@ A quiz for the whole family. Everyone plays on their own phone, answers the same
 
 The quiz master picks the subjects, one to three rounds, and how many questions are in each round. After each answer the phones wait for everyone, then move on together. The host can skip someone who has gone, and nobody is waited for longer than the question allows.
 
-**Gloop drop** is a second game: each wrong answer raises your ledge a step, the third step tips, and the fourth wrong answer drops you in the gloop. The last one standing wins.
+**Gloop drop** is a second game: each wrong answer raises your ledge a step, the last ledge tips, and one more wrong answer drops you in the gloop. Everyone has three lives unless the host picks two, four or five. The last one standing wins.
 
 One person taps **Start a new game** and shows the QR code. Everyone else scans it. No accounts are needed.
 Every phone keeps a copy of the scores, and the copies merge whenever phones play together. Clearing a browser's data clears that phone's copy.
