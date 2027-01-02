@@ -8,7 +8,7 @@ const id=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slic
 const fmt=n=>Math.round(+n||0).toLocaleString('en-GB');
 const ICON={sound:'<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',mute:'<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',back:'<path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',num:'<rect x="3" y="3" width="30" height="30" rx="7" fill="#2257e7"/><path d="M10 13h8M14 9v8M21 13h6M10 24h8M22 21l5 5M27 21l-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
-const subIcon=k=>k==='numbers'?`<svg viewBox="0 0 36 36" aria-hidden="true">${ICON.num}</svg>`:em({science:'🚀',geo:'🗼',xmas:'🎄',film:'👻',food:'🍓',books:'📖',animals:'🦒',history:'🏰',sport:'🏆',music:'🎸',world:'🗽',pics:'🔍',clips:'🚗',shop:'🛒',logos:'🏷️'}[k]);
+const subIcon=k=>k==='numbers'?`<svg viewBox="0 0 36 36" aria-hidden="true">${ICON.num}</svg>`:em({science:'🚀',geo:'🗼',xmas:'🎄',film:'👻',food:'🍓',books:'📖',animals:'🦒',history:'🏰',sport:'🏆',music:'🎸',world:'🗽',pics:'🔍',clips:'🚗',shop:'🛒',logos:'🏷️',langs:'💬'}[k]);
 
 /* ---- monsters ---- */
 const MC=[['#2257e7','#173fae'],['#d91f5a','#9d0f3d'],['#0f9d63','#08704a'],['#ff7a1a','#c65300'],['#8a3ffc','#5f1fc0'],['#0fa3b1','#087380'],['#e8447f','#ad1f55'],['#6b4a2f','#4a3120'],['#3b3b58','#24243c'],['#5f9e1c','#3f7010'],['#e02b3c','#a01424'],['#c08a00','#8c6400']];
@@ -32,7 +32,7 @@ let tt;const toast=s=>{const t=document.getElementById('toast');t.textContent=s;
 /* ---- state ---- */
 let me=ls('fq.me'),screen='',code=null,run=null,loop=0,cd=0,period='week',setup={rounds:0,lives:8,mask:B.ALL,len:1,level:1,...ls('fq.setup')},form=null,armed='',mine=ls('fq.mine')||{},joinMsg='';
 /* anyone who had every subject on keeps every subject on when new ones arrive */
-if(setup.v!==3){if([16383,32767].includes(setup.mask))setup.mask=B.ALL;setup.v=3}
+if(setup.v!==4){if([16383,32767,65535].includes(setup.mask))setup.mask=B.ALL;setup.v=4}
 if(!B.LIVES.includes(setup.lives))setup.lives=8;
 const seenLocal=ls('fq.seen')||{};
 const seen=()=>{const s={...seenLocal};for(const c of Object.keys(N.games).slice(-400)){const g=B.decode(c);if(g)for(const q of B.list(g))s[q]=(s[q]||0)+1}return s};
@@ -182,7 +182,7 @@ const sizeOf=g=>g.rounds===B.GLOOP?`Gloop drop with ${B.livesOf(g)} lives, last 
 const per=()=>isGloop(code)?40:B.LENS[B.decode(code).len],rounds=()=>isGloop(code)?1:B.decode(code).rounds+1;
 const countdown=(solo=false,ms=3000)=>{run={solo,ids:B.list(B.decode(code)),i:0,from:0,fromRight:0,score:0,right:0,streak:0,best:0,w:0,log:[]};const end=performance.now()+ms;let was=0;
  show('count','<div class="count" aria-live="assertive"></div>');const f=()=>{const left=end-performance.now();if(left<=0){clearInterval(cd);sfx.go();return play()}const n=Math.min(3,Math.ceil(left/1000));if(n!==was){was=n;app.querySelector('.count').innerHTML=`<span>${n}</span>`;sfx.tick()}};f();cd=setInterval(f,40)};
-const picHTML=q=>{const p=q.pic;if(q.play)return q.play.svg;if(!p)return'';if(p.flag)return flag(p.flag,'A flag');if(p.shape)return`<svg viewBox="0 0 240 180" role="img" aria-label="A country outline" style="padding:8px"><path d="${PICS.shapes[p.shape]}" fill="#22123f" fill-rule="evenodd"/></svg>`;if(p.shadow)return`<svg class="shadow" viewBox="-4 -4 44 44" role="img" aria-label="A shadow">${PICS.em[p.shadow]}</svg>`;if(p.zoom)return`<svg id="zoom" viewBox="0 0 36 36" role="img" aria-label="A close-up picture">${PICS.em[p.zoom]}</svg>`;if(p.row)return`<div class="rowp">${p.row.map(em).join('')}</div>`;return p.svg||''};
+const picHTML=q=>{const p=q.pic;if(q.play)return q.play.svg;if(!p)return'';if(p.flag)return flag(p.flag,'A flag');if(p.shape)return`<svg viewBox="0 0 240 180" role="img" aria-label="A country outline" style="padding:8px"><path d="${PICS.shapes[p.shape]}" fill="#22123f" fill-rule="evenodd"/></svg>`;if(p.shadow)return`<svg class="shadow" viewBox="-4 -4 44 44" role="img" aria-label="A shadow">${PICS.em[p.shadow]}</svg>`;if(p.show)return`<svg viewBox="-3 -3 42 42" role="img" aria-label="A picture">${PICS.em[p.show]}</svg>`;if(p.zoom)return`<svg id="zoom" viewBox="0 0 36 36" role="img" aria-label="A close-up picture">${PICS.em[p.zoom]}</svg>`;if(p.row)return`<div class="rowp">${p.row.map(em).join('')}</div>`;return p.svg||''};
 const rejoin=()=>{if(run.solo||!N.games[code]?.live)return play();let caught=false;const t0=performance.now(),gap=isGloop(code)?6000:4000;show('hold','<h1 style="text-align:center">Welcome back</h1><p class="note" style="text-align:center" role="status">Waiting to join the next question with everyone else…</p>');
  cd=setInterval(()=>{const now=performance.now(),rest=rowsOf(code).filter(s=>s.pid!==me.id&&!s.done);if(!caught&&now-t0>1100){caught=true;catchUp();if(run.over)return S.finish()}if(now-t0<1200||(rest.some(s=>(+s.n||0)===run.i-1)&&now-t0<42000))return;
   const left=Math.max(0,...rowsOf(code).filter(s=>(+s.n||0)===run.i&&+s.t>0).map(s=>+s.t))+gap-Date.now();if(!rest.length||left<=0||left>gap+300)play()},40)};

@@ -7,7 +7,7 @@ const shuffle=(L,r)=>{L=[...L];for(let i=L.length-1;i>0;i--){const j=r()*(i+1)|0
 const int=(r,a,b)=>a+(r()*(b-a+1)|0);
 const others=(L,not,n,r)=>shuffle([...new Set(L)].filter(x=>x!==not),r).slice(0,n);
 
-const SUBJECTS=[['animals','Animals','🦒'],['geo','Geography','🌕'],['science','Science and space','🚀'],['history','History','🏰'],['sport','Sport','🏆'],['music','Music','🎸'],['film','Film and TV','👻'],['food','Food and drink','🍓'],['books','Books and stories','📖'],['xmas','Christmas','🎄'],['world','Flags and maps','🗽'],['pics','Picture puzzles','🔍'],['clips','Watch the clip','🚗'],['numbers','Numbers','🔢'],['shop','Shopping','🛒'],['logos','Logos and brands','🏷️']];
+const SUBJECTS=[['animals','Animals','🦒'],['geo','Geography','🌕'],['science','Science and space','🚀'],['history','History','🏰'],['sport','Sport','🏆'],['music','Music','🎸'],['film','Film and TV','👻'],['food','Food and drink','🍓'],['books','Books and stories','📖'],['xmas','Christmas','🎄'],['world','Flags and maps','🗽'],['pics','Picture puzzles','🔍'],['clips','Watch the clip','🚗'],['numbers','Numbers','🔢'],['shop','Shopping','🛒'],['logos','Logos and brands','🏷️'],['langs','Foreign languages','💬']];
 
 const near=(right,r,step=1)=>{const s=new Set();let k=0;while(s.size<3&&k++<60){const v=right+int(r,-4,4)*step;if(v!==right&&v>=0)s.add(v)}return[...s]};
 const roman=n=>[[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((o,[v,c])=>{while(n>=v){o+=c;n-=v}return o},'');
@@ -62,6 +62,12 @@ pool.pics=things.flatMap(([L,q])=>L.flatMap(([e,n,lv])=>{const r=rng(n),d=()=>ot
 pool.clips=[...Array(528)].map((_,i)=>({id:'c:'+i,lv:1+(i>>3)%3,clip:i}));
 pool.numbers=[...Array(528)].map((_,i)=>({id:'n:'+i,lv:NUM[numKind(i)][0],num:i}));
 pool.shop=pool.shop.concat([...Array(176)].map((_,i)=>({id:'h:'+i,lv:SHOP[i%8][0],num:i,till:1})));
+/* each word is asked both ways in both languages, and by picture where there is one; words that are the same in English are left out */
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const grp in window.LANGS){const L=window.LANGS[grp].split('\n').map(l=>l.split('|'));for(const w of L)for(const[c,lang]of[[1,'French'],[2,'Spanish']]){if(plain(w[c])===plain(w[0]))continue;
+ const r=rng(grp+w[0]+lang),three=k=>others(L.filter(x=>plain(x[k])!==plain(w[k])).map(x=>x[k]),w[k],3,r),lv=+w[3],key=grp+'.'+w[0].replace(/\W/g,'')+'.'+lang[0];
+ pool.langs.push({id:'l:m'+key,lv,q:`What does the ${lang} word ${w[c]} mean?`,right:w[0],wrong:three(0)},{id:'l:r'+key,lv:Math.max(2,lv),q:`What is the ${lang} word for ${w[0]}?`,right:w[c],wrong:three(c)});
+ if(w[4])pool.langs.push({id:'l:p'+key,lv:Math.max(2,lv),q:`What is this called in ${lang}?`,right:w[c],wrong:three(c),pic:{show:w[4]}})}}
 const byId={};for(const k in pool)for(const q of pool[k]){q.sub=k;byId[q.id]=q}
 
 /* full question, ready to show: clips and sums are worked out here from their number */
@@ -72,16 +78,19 @@ const resolve=id=>{const q=byId[id];if(!q)return null;
 
 /* ---- game codes: subjects, length, level, deck and block packed into seven characters ---- */
 /* change STAMP whenever questions are added: phones with a different list then refuse the code instead of showing other questions */
-const STAMP='k7',PAST=['k4','k3'];
+const STAMP='k8';
 const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',LENS=[5,10,15,20];
 const pack=(n,len)=>{let s='';for(let i=0;i<len;i++){s=AB[Number(n&31n)]+s;n>>=5n}return s};
 const unpack=s=>{let n=0n;for(const c of s){const i=AB.indexOf(c);if(i<0)return null;n=n<<5n|BigInt(i)}return n};
 const tidy=s=>s.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
-const encode=g=>{if(g.rounds===3)g={...g,len:g.lives&3,block:g.block|(g.lives>>2)<<6};const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<16n|BigInt(g.len)<<14n|BigInt(g.level)<<12n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash(STAMP+n)&63),8)};
+const encode=g=>{if(g.rounds===3)g={...g,len:g.lives&3,block:g.block|(g.lives>>2)<<6};const n=BigInt(g.rounds||0)<<32n|BigInt(g.mask)<<15n|BigInt(g.len)<<13n|BigInt(g.level)<<11n|BigInt(g.deck)<<8n|BigInt(g.block);return pack(n<<6n|BigInt(hash(STAMP+n)&63),8)};
 /* eight characters. Codes from earlier versions (14 subjects, or seven characters) are still read, but only for the score history */
 const ALL=(1<<SUBJECTS.length)-1;
+/* how the numbers were packed in each version: stamps, bits for the deck, bits for the subjects */
+const LAYOUT=[[[STAMP],3,17],[['k7','k6','k5'],4,16],[['k4','k3'],5,15],[['k'],6,14]];
 const decode=s=>{s=tidy(s);const seven=s.length===7;if(!seven&&s.length!==8)return null;let n=unpack(s);if(n===null)return null;const m=seven?7:63,c=Number(n&BigInt(m));n>>=seven?3n:6n;
- const cur=!seven&&(hash(STAMP+n)&63)===c,now=cur||(!seven&&['k5','k6'].some(k=>(hash(k+n)&63)===c)),past=!now&&!seven&&PAST.some(k=>(hash(k+n)&63)===c);if(!now&&!past&&(hash('k'+n)&m)!==c)return null;const b=x=>Number(n>>BigInt(x)),g=now?{block:b(0)&255,deck:b(8)&15,level:b(12)&3,len:b(14)&3,mask:b(16)&65535,rounds:b(32)&3,old:!cur,code:s}:past?{block:b(0)&255,deck:b(8)&31,level:b(13)&3,len:b(15)&3,mask:b(17)&32767,rounds:b(32)&3,old:true,code:s}:{block:b(0)&255,deck:b(8)&63,level:b(14)&3,len:b(16)&3,mask:b(18)&16383,rounds:seven?0:b(32)&3,old:true,code:s};if(g.rounds===3&&now){g.lives=g.len|(g.block>>6&1)<<2;g.block&=63}return g.mask&&g.level<3&&(g.rounds<3||now)?g:null};
+ const at=seven?((hash('k'+n)&7)===c?3:-1):LAYOUT.findIndex(l=>l[0].some(k=>(hash(k+n)&63)===c));if(at<0)return null;const[,d,w]=LAYOUT[at];let p=0;const take=k=>{const v=Number(n>>BigInt(p)&((1n<<BigInt(k))-1n));p+=k;return v};
+ const g={block:take(8),deck:take(d),level:take(2),len:take(2),mask:take(w),rounds:0,old:at>0,code:s};if(!seven)g.rounds=take(2);if(g.rounds===3&&!g.old){g.lives=g.len|(g.block>>6&1)<<2;g.block&=63}return g.mask&&g.level<3&&(g.rounds<3||at<2)?g:null};
 /* rounds 0 to 2 mean one to three rounds; 3 means the gloop game, which can last up to 40 questions and keeps its lives where the length and the two unused top bits of the block would be */
 const GLOOP=3,LIVES=[6,7,8,9,10],livesOf=g=>LIVES[g.lives]||8,count=g=>g.rounds===GLOOP?40:LENS[g.len]*((g.rounds||0)+1);
 const perms={};
@@ -89,8 +98,8 @@ const perm=(sub,level,deck,need)=>{let L=pool[sub].filter(q=>level===0?q.lv===1:
 const list=g=>{const n=count(g),subs=shuffle(SUBJECTS.map(s=>s[0]).filter((_,i)=>g.mask>>i&1),rng('s'+g.deck)),k=subs.length,need=Math.ceil(n/k);
  return[...Array(n)].map((_,i)=>{const x=g.block*n+i,p=perm(subs[x%k],g.level,g.deck,need);return p[(x/k|0)%p.length]})};
 /* choose the block of questions this family has met least */
-const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Math.random()*16|0,n=count(set);
- for(let d=0;d<16&&cost;d++)for(let b=0;b<256&&cost;b++){const g={...set,deck:(d0+d)%16,block:b};const L=list(g);if(new Set(L).size<n)continue;let c=0;for(const id of L)c+=seen[id]||0;if(c<cost){const code=encode(g);if(taken(code))continue;cost=c;best={...g,code}}if(b*n>2500||(g.rounds===3&&b>=63))break}
+const choose=(set,seen,taken,start)=>{let best=null,cost=1e9;const d0=start??Math.random()*8|0,n=count(set);
+ for(let d=0;d<8&&cost;d++)for(let b=0;b<256&&cost;b++){const g={...set,deck:(d0+d)%8,block:b};const L=list(g);if(new Set(L).size<n)continue;let c=0;for(const id of L)c+=seen[id]||0;if(c<cost){const code=encode(g);if(taken(code))continue;cost=c;best={...g,code}}if(b*n>2500||(g.rounds===3&&b>=63))break}
  return best};
 /* short result codes for phones that are not connected */
 const resultCode=(code,score,right)=>pack(BigInt(Math.min(16383,Math.round(score/10)))<<16n|BigInt(right)<<10n|BigInt(hash(code+score+'/'+right)&1023),6);

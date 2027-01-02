@@ -1139,5 +1139,55 @@ logos:`1Which company's logo is a fruit with a bite taken out?|Apple|BlackBerry|
 3Which car maker was named after the Latin for 'listen'?|Audi|Volvo|Fiat|Acura
 3Which car maker's name means 'I roll' in Latin?|Volvo|Audi|Astra|Rover
 3Which company began in 1889 making playing cards in Kyoto?|Nintendo|Sony|Sega|Panasonic
-3Which drinks brand's five-pointed red star is on its green bottles?|Heineken|Carlsberg|Stella Artois|San Miguel`
+3Which drinks brand's five-pointed red star is on its green bottles?|Heineken|Carlsberg|Stella Artois|San Miguel`,
+langs:`1What does the French word bonjour mean?|Hello|Goodbye|Please|Sorry
+1What does the Spanish word hola mean?|Hello|Goodbye|Thank you|Please
+1What does the French word merci mean?|Thank you|Please|Hello|Yes
+1What does the Spanish word gracias mean?|Thank you|Good night|Sorry|Hello
+1What does the French word oui mean?|Yes|No|Maybe|Never
+1What does the Spanish word sí mean?|Yes|No|Maybe|Later
+1What does the Spanish word adiós mean?|Goodbye|Hello|Please|Well done
+1What does the French phrase au revoir mean?|Goodbye|Good morning|Thank you|Help
+1What does the French phrase s'il vous plaît mean?|Please|Sorry|Goodbye|Hurry up
+1What does the Spanish phrase por favor mean?|Please|For free|Goodbye|My favourite
+1Which language do most people speak in France?|French|Spanish|German|Italian
+1Which language do most people speak in Mexico?|Spanish|French|Portuguese|English
+1Which language do most people speak in Brazil?|Portuguese|Spanish|French|Italian
+2What does the French phrase bonne nuit mean?|Good night|Good luck|Good morning|Good food
+2What does the Spanish phrase buenos días mean?|Good morning|Good night|Good luck|Good weather
+2What does the Spanish phrase buenas noches mean?|Good night|Good morning|Good appetite|Good trip
+2What does the French phrase bon anniversaire mean?|Happy birthday|Happy Christmas|Good luck|Well done
+2What does the Spanish phrase feliz cumpleaños mean?|Happy birthday|Happy New Year|Happy holidays|Happy Easter
+2What does the French phrase bon voyage mean?|Have a good trip|Good night|Good luck|Get well soon
+2What does the French phrase comment ça va mean?|How are you?|What time is it?|Where are you?|Who is it?
+2What does the Spanish question ¿cómo estás? mean?|How are you?|How much is it?|Where is it?|What is your name?
+2What does the French phrase je m'appelle mean?|My name is|I am hungry|I live in|I would like
+2What does the Spanish phrase me llamo mean?|My name is|I am hungry|I love|I am from
+2What does the French phrase je t'aime mean?|I love you|I miss you|I see you|I know you
+2What does the Spanish phrase te quiero mean?|I love you|I want tea|I am tired|I hear you
+2What does the Spanish phrase ¿cuánto cuesta? mean?|How much does it cost?|How far is it?|What time is it?|How old are you?
+2What does the French phrase où est la gare ask you?|Where is the station?|Where is the beach?|When is the train?|Who has the ticket?
+2What does the French phrase de rien mean?|You're welcome|Of course not|Never again|Excuse me
+2What does the Spanish phrase lo siento mean?|I'm sorry|I'm sitting|I feel sick|I know
+2Which language does the greeting ciao come from?|Italian|French|Spanish|Greek
+2Which language is guten Tag from?|German|Dutch|Swedish|Polish
+2Which language is the thank you arigato from?|Japanese|Chinese|Korean|Thai
+2Which language is the greeting namaste from?|Hindi|Arabic|Turkish|Japanese
+2What does the German word danke mean?|Thank you|Please|Hello|Goodbye
+2What does the Italian word grazie mean?|Thank you|Hello|Goodbye|Cheers
+2What does the Italian word arrivederci mean?|Goodbye|Good morning|Thank you|Come here
+2What does the German word nein mean?|No|Nine|Yes|Near
+2What does the French phrase bon appétit mean?|Enjoy your meal|You look hungry|The food is ready|Good cooking
+3What does the French phrase il pleut mean?|It is raining|He is crying|It is sunny|It is windy
+3What does the Spanish phrase hace calor mean?|It is hot|It is cold|It is late|It is snowing
+3What does the French phrase j'ai faim mean?|I am hungry|I am thirsty|I am tired|I am cold
+3What does the Spanish phrase tengo sed mean?|I am thirsty|I am hungry|I am sleepy|I am scared
+3What does the French phrase quelle heure est-il mean?|What time is it?|What is it?|How old is he?|Where is he?
+3What does the Spanish phrase ¿dónde está el baño? ask?|Where is the toilet?|Where is the bank?|When is the bath?|How deep is the pool?
+3Which language uses the word hej for hello?|Swedish|Finnish|Hungarian|Greek
+3Which language is obrigado, meaning thank you, from?|Portuguese|Spanish|Italian|Romanian
+3What does the Spanish word mañana mean, apart from tomorrow?|Morning|Apple|Yesterday|Mountain
+3What does the French word pain mean in English?|Bread|Pain|Paint|Pen
+3What does the Spanish word once mean in English?|Eleven|Once|One|Ounce
+3What does the Spanish word embarazada mean?|Pregnant|Embarrassed|Annoyed|Married`
 };

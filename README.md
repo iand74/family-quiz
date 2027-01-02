@@ -1,6 +1,6 @@
 # Family quiz night
 
-A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 3,346 questions in 16 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
+A quiz for the whole family. Everyone plays on their own phone, answers the same questions, and climbs one leaderboard. 4,316 questions in 17 subjects, including flags, map outlines, shadow pictures, emoji puzzles and animated clips.
 
 ## Put it online (once)
 
@@ -21,6 +21,7 @@ Every phone keeps a copy of the scores, and the copies merge whenever phones pla
 
 - `questions.js`: written questions, one per line. Add new ones at the end of a subject.
 - `pics.js`: picture art, flags, map outlines and picture puzzles.
+- `langs.js`: French and Spanish words, which become questions by themselves. Add new ones at the end of a group.
 - `clips.js`: the animated clips. `bank.js`: subjects, sums and game codes.
 - `gloop.js`: the picture for the gloop game.
 - `sound.js`: every sound, the creepy music and the two ways of playing them.
